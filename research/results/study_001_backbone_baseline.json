@@ -1,0 +1,215 @@
+{
+  "study_id": "STUDY-001",
+  "phase": 0,
+  "timestamp_utc": "2026-12-14T15:35:18Z",
+  "git_commit": "no-git",
+  "config_hash": "30a942d11623c1e6",
+  "seed": 42,
+  "cli_command": "E:\\GAi\\scripts\\run_gates.py --phase 0",
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "transformers": "5.27.1",
+    "cpu_logical": 32,
+    "ram_total_gb": 63.22,
+    "ram_available_gb": 41.09,
+    "disk_path": "E:\\GAi",
+    "disk_free_gb": 252.15,
+    "disk_total_gb": 1907.71,
+    "torch_cuda": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_bytes": 16501702656,
+        "reserved_bytes": 16519266304,
+        "peak_allocated_bytes": 18734890496,
+        "allocated_gb": 15.3684,
+        "reserved_gb": 15.3848,
+        "peak_allocated_gb": 17.4482,
+        "free_gb": 7.2266,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0,
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "peak_allocated_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ],
+    "nvidia_smi": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "memory_used_mib": 17923,
+        "memory_free_mib": 6400,
+        "memory_total_mib": 24576,
+        "driver_version": "610.47"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_used_mib": 138,
+        "memory_free_mib": 22093,
+        "memory_total_mib": 22528,
+        "driver_version": "610.47"
+      }
+    ]
+  },
+  "ok": true,
+  "gates": {
+    "load_under_12s": true,
+    "gpu1_zero_gb": true,
+    "decode_short_ok": true,
+    "decode_long_ok": true,
+    "zero_nans": true,
+    "prefix_gpu_hit_ok": true,
+    "prefix_cpu_hit_ok": true,
+    "prefix_zero_extra_vram": true
+  },
+  "nan_count": 0,
+  "nan_sentinel": {
+    "watched_modules": 84,
+    "tripped": [],
+    "eager_finite": true,
+    "max_abs_logit": 26.0156
+  },
+  "load": {
+    "backbone_quant": "moe8",
+    "loaded_from_prequantized": true,
+    "prequantized_path": "E:\\GAi\\models\\MiniCPM5-15B-A2.5B\\bnb\\moe8",
+    "weight_load_seconds": 7.448,
+    "fast_decode_kernels": {
+      "rmsnorm": 57,
+      "moe_router": 27
+    },
+    "quantized_moe_experts_count": 27,
+    "attn_implementation": "sdpa",
+    "sdpa_flags": {
+      "flash_enabled": false,
+      "mem_efficient_enabled": true,
+      "math_enabled": true,
+      "cudnn_enabled": false
+    },
+    "dtype_k_proj": "torch.float16",
+    "dtype_moe_gate": "torch.float32",
+    "dtype_moe_experts": "torch.int8",
+    "fp32_router_params_cast": 0,
+    "device_map_counts": {
+      "0": 1
+    },
+    "parameters": 15002552320,
+    "all_frozen": true,
+    "gpu0_allocated_gb": 15.3605,
+    "gpu0_reserved_gb": 15.3652,
+    "gpu1_allocated_gb": 0.0,
+    "vram_after_load": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_gb": 15.3605,
+        "reserved_gb": 15.3652,
+        "free_gb": 7.4199,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ]
+  },
+  "decode": {
+    "primary_buckets": [
+      512,
+      2048,
+      8192,
+      32768,
+      65536
+    ],
+    "primary_capture_seconds": 0.689,
+    "vram_after_65k": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_gb": 17.1267,
+        "reserved_gb": 17.623,
+        "free_gb": 4.2179,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ],
+    "short": {
+      "prompt_tokens": 128,
+      "generated_tokens": 64,
+      "prefill_ms": 335.808,
+      "decode_ms": 1526.665,
+      "decode_tok_s": 41.266
+    },
+    "long_primary": {
+      "prompt_tokens": 65488,
+      "generated_tokens": 32,
+      "prefill_ms": 246718.036,
+      "decode_ms": 1219.617,
+      "decode_tok_s": 25.418
+    },
+    "long_extended": null
+  },
+  "prefix_cache": {
+    "context_tokens": 24576,
+    "prefix_tokens": 24512,
+    "delta_tokens": 64,
+    "cold_prefill_ms": 54033.118,
+    "gpu_hit_speedup": 131.651,
+    "cpu_hit_speedup": 104.459,
+    "extra_vram_bytes": 0,
+    "vram_before_bytes": 18389603840,
+    "vram_after_gpu_hit_bytes": 18389603840,
+    "vram_after_cpu_hit_bytes": 18389603840,
+    "cpu_lru_bytes": 704643072,
+    "cpu_lru_sessions_mid": [
+      "sess-A"
+    ],
+    "pinned_ddr5": true,
+    "cold": {
+      "hit_kind": "miss",
+      "reused_tokens": 0,
+      "delta_tokens": 24576,
+      "prefill_ms": 54033.118,
+      "first_token_id": 242
+    },
+    "gpu_hit": {
+      "hit_kind": "gpu",
+      "reused_tokens": 24512,
+      "delta_tokens": 64,
+      "prefill_ms": 410.428,
+      "first_token_id": 242,
+      "top1_match": true
+    },
+    "cpu_hit": {
+      "hit_kind": "cpu",
+      "reused_tokens": 24512,
+      "delta_tokens": 64,
+      "prefill_ms": 517.264,
+      "first_token_id": 242,
+      "top1_match": true
+    }
+  }
+}

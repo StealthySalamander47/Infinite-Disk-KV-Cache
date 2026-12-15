@@ -1,0 +1,610 @@
+{
+  "study_id": "STUDY-008",
+  "phase": 7,
+  "timestamp_utc": "2026-12-14T18:55:25Z",
+  "git_commit": "no-git",
+  "config_hash": "d18a53e0729c43ca",
+  "seed": 42,
+  "cli_command": "E:\\GAi\\scripts\\run_gates.py --phase 7",
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "transformers": "5.27.1",
+    "cpu_logical": 32,
+    "ram_total_gb": 63.22,
+    "ram_available_gb": 42.54,
+    "disk_path": "E:\\GAi",
+    "disk_free_gb": 251.21,
+    "disk_total_gb": 1907.71,
+    "torch_cuda": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_bytes": 8519680,
+        "reserved_bytes": 20971520,
+        "peak_allocated_bytes": 16921915904,
+        "allocated_gb": 0.0079,
+        "reserved_gb": 0.0195,
+        "peak_allocated_gb": 15.7598,
+        "free_gb": 22.6113,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_bytes": 17039360,
+        "reserved_bytes": 41943040,
+        "peak_allocated_bytes": 17719453696,
+        "allocated_gb": 0.0159,
+        "reserved_gb": 0.0391,
+        "peak_allocated_gb": 16.5025,
+        "free_gb": 20.7402,
+        "total_gb": 21.9997
+      }
+    ],
+    "nvidia_smi": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "memory_used_mib": 2171,
+        "memory_free_mib": 22152,
+        "memory_total_mib": 24576,
+        "driver_version": "610.47"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_used_mib": 226,
+        "memory_free_mib": 22005,
+        "memory_total_mib": 22528,
+        "driver_version": "610.47"
+      }
+    ]
+  },
+  "ok": true,
+  "gates": {
+    "unit_tests_green": true,
+    "gate_7a_dspark_cuda1_ok": true,
+    "gate_7b_turing_ampere_kv_ok": true,
+    "gate_7c_live_parallel_ok": true,
+    "gate_7d_serve_dual_gpu_ok": true,
+    "zero_nans": true,
+    "zero_bf16_on_turing": true
+  },
+  "unit_tests": {
+    "ok": true,
+    "returncode": 0,
+    "passed": 53,
+    "failed": 0,
+    "seconds": 21.203,
+    "summary_tail": [
+      "tests\\test_tree_reshard.py ....                                          [100%]",
+      "",
+      "============================= 53 passed in 20.18s ============================="
+    ]
+  },
+  "backbone_gpu0_load": {
+    "backbone_quant": "moe8",
+    "loaded_from_prequantized": true,
+    "prequantized_path": "E:\\GAi\\models\\MiniCPM5-15B-A2.5B\\bnb\\moe8",
+    "weight_load_seconds": 7.53,
+    "fast_decode_kernels": {
+      "rmsnorm": 57,
+      "moe_router": 27
+    },
+    "quantized_moe_experts_count": 27,
+    "attn_implementation": "sdpa",
+    "sdpa_flags": {
+      "flash_enabled": false,
+      "mem_efficient_enabled": true,
+      "math_enabled": true,
+      "cudnn_enabled": false
+    },
+    "dtype_k_proj": "torch.float16",
+    "dtype_moe_gate": "torch.float32",
+    "dtype_moe_experts": "torch.int8",
+    "fp32_router_params_cast": 0,
+    "device_map_counts": {
+      "0": 1
+    },
+    "parameters": 15002552320,
+    "all_frozen": true,
+    "gpu0_allocated_gb": 15.359,
+    "gpu0_reserved_gb": 15.3652,
+    "gpu1_allocated_gb": 0.0,
+    "vram_after_load": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_gb": 15.359,
+        "reserved_gb": 15.3652,
+        "free_gb": 7.4199,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ]
+  },
+  "runtime_yaml_update": {
+    "updated": true,
+    "checkpoint_path": "E:\\GAi\\data\\prod\\checkpoints\\memory_v2.pt",
+    "dspark_model_path": "E:\\GAi\\models\\MiniCPM5-15B-A2.5B-DSpark",
+    "sleep_background_device": "cuda:1",
+    "sleep_shadow_mode": "on_demand",
+    "sleep_enable_background_gpu1": true
+  },
+  "gate_7a_dspark_cuda1": {
+    "ok": true,
+    "dspark_loaded_on_cuda1": true,
+    "backend": "dspark_cuda1_fp16",
+    "architecture": "Qwen3DSparkModel",
+    "architecture_case": "Case 2 (Qwen3DSparkModel draft/confidence head over MiniCPM5 layers [1,7,13,19,25], no standalone embed/lm_head)",
+    "dspark_params": 428633601,
+    "dspark_load_seconds": 1.823,
+    "bf16_tensor_count": 0,
+    "gpu1_vram_allocated_gb": 0.8069,
+    "gpu1_vram_reserved_gb": 0.8203,
+    "num_cases": 16,
+    "correct": 16,
+    "accuracy_pct": 100.0,
+    "per_class": {
+      "respond": {
+        "correct": 4,
+        "total": 4
+      },
+      "write_quarantine": {
+        "correct": 4,
+        "total": 4
+      },
+      "call_tool": {
+        "correct": 4,
+        "total": 4
+      },
+      "trigger_sleep": {
+        "correct": 4,
+        "total": 4
+      }
+    },
+    "dspark_p50_ms": 5.625,
+    "dspark_p99_ms": 6.028,
+    "dspark_mean_ms": 5.589,
+    "dspark_confidence_min": 0.0425,
+    "dspark_confidence_mean": 0.2367,
+    "dspark_confidence_max": 0.4007,
+    "nan_count": 0,
+    "details": [
+      {
+        "expected": "respond",
+        "predicted": "respond",
+        "correct": true,
+        "latency_ms": 5.4689,
+        "dspark_confidence": 0.1193,
+        "dspark_finite": true
+      },
+      {
+        "expected": "respond",
+        "predicted": "respond",
+        "correct": true,
+        "latency_ms": 5.7765,
+        "dspark_confidence": 0.0989,
+        "dspark_finite": true
+      },
+      {
+        "expected": "respond",
+        "predicted": "respond",
+        "correct": true,
+        "latency_ms": 6.0283,
+        "dspark_confidence": 0.2264,
+        "dspark_finite": true
+      },
+      {
+        "expected": "respond",
+        "predicted": "respond",
+        "correct": true,
+        "latency_ms": 5.4927,
+        "dspark_confidence": 0.1549,
+        "dspark_finite": true
+      },
+      {
+        "expected": "write_quarantine",
+        "predicted": "write_quarantine",
+        "correct": true,
+        "latency_ms": 5.5204,
+        "dspark_confidence": 0.3352,
+        "dspark_finite": true
+      },
+      {
+        "expected": "write_quarantine",
+        "predicted": "write_quarantine",
+        "correct": true,
+        "latency_ms": 5.9686,
+        "dspark_confidence": 0.2113,
+        "dspark_finite": true
+      },
+      {
+        "expected": "write_quarantine",
+        "predicted": "write_quarantine",
+        "correct": true,
+        "latency_ms": 5.6249,
+        "dspark_confidence": 0.4007,
+        "dspark_finite": true
+      },
+      {
+        "expected": "write_quarantine",
+        "predicted": "write_quarantine",
+        "correct": true,
+        "latency_ms": 5.521,
+        "dspark_confidence": 0.0425,
+        "dspark_finite": true
+      },
+      {
+        "expected": "call_tool",
+        "predicted": "call_tool",
+        "correct": true,
+        "latency_ms": 5.7561,
+        "dspark_confidence": 0.2019,
+        "dspark_finite": true
+      },
+      {
+        "expected": "call_tool",
+        "predicted": "call_tool",
+        "correct": true,
+        "latency_ms": 5.3516,
+        "dspark_confidence": 0.3522,
+        "dspark_finite": true
+      },
+      {
+        "expected": "call_tool",
+        "predicted": "call_tool",
+        "correct": true,
+        "latency_ms": 5.3977,
+        "dspark_confidence": 0.2717,
+        "dspark_finite": true
+      },
+      {
+        "expected": "call_tool",
+        "predicted": "call_tool",
+        "correct": true,
+        "latency_ms": 5.7272,
+        "dspark_confidence": 0.3609,
+        "dspark_finite": true
+      },
+      {
+        "expected": "trigger_sleep",
+        "predicted": "trigger_sleep",
+        "correct": true,
+        "latency_ms": 5.1885,
+        "dspark_confidence": 0.2016,
+        "dspark_finite": true
+      },
+      {
+        "expected": "trigger_sleep",
+        "predicted": "trigger_sleep",
+        "correct": true,
+        "latency_ms": 5.7131,
+        "dspark_confidence": 0.3001,
+        "dspark_finite": true
+      },
+      {
+        "expected": "trigger_sleep",
+        "predicted": "trigger_sleep",
+        "correct": true,
+        "latency_ms": 5.6574,
+        "dspark_confidence": 0.2958,
+        "dspark_finite": true
+      },
+      {
+        "expected": "trigger_sleep",
+        "predicted": "trigger_sleep",
+        "correct": true,
+        "latency_ms": 5.2319,
+        "dspark_confidence": 0.2131,
+        "dspark_finite": true
+      }
+    ]
+  },
+  "gate_7b_turing_ampere_kv": {
+    "ok": true,
+    "shadow_load_seconds": 6.57,
+    "shadow_bf16_tensor_count": 0,
+    "gpu1_combined_vram_gb": 16.1658,
+    "gpu1_free_headroom_gb": 4.6133,
+    "num_short_episodes": 8,
+    "mean_cosine_sim": 0.999591,
+    "min_cosine_sim": 0.999324,
+    "mean_cosine_sim_raw_fp16": 0.999657,
+    "long_4096_tokens": 4096,
+    "long_4096_cosine_sim": 0.999739,
+    "long_4096_cosine_sim_raw_fp16": 0.999783,
+    "long_4096_gpu0_seconds": 4.332,
+    "long_4096_gpu1_seconds": 5.821,
+    "long_4096_peak_gpu1_vram_gb": 16.4896,
+    "ampere_read_on_gpu0": {
+      "ppl": 1.016,
+      "exact_recall_pct": 100.0,
+      "exact_recall_count": 8,
+      "token_accuracy_pct": 100.0
+    },
+    "turing_read_on_gpu0": {
+      "ppl": 1.017,
+      "exact_recall_pct": 100.0,
+      "exact_recall_count": 8,
+      "token_accuracy_pct": 100.0
+    },
+    "nan_count": 0
+  },
+  "gate_7c_live_parallel": {
+    "ok": true,
+    "solo_bursts": 3,
+    "parallel_bursts": 10,
+    "post_flip_bursts": 2,
+    "solo_mean_tok_s": 42.754,
+    "parallel_mean_tok_s": 42.23,
+    "post_flip_mean_tok_s": 41.708,
+    "parallel_drop_pct": 1.226,
+    "total_deadline_misses": 0,
+    "total_nans": 0,
+    "lock_errors": 0,
+    "bg_compute_seconds": 14.31,
+    "bg_commit_ms": 58.799,
+    "bg_report": {
+      "ok": true,
+      "elapsed_seconds": 15.972,
+      "flushed_write_buffer_nodes": [],
+      "artifacts_checked": 1,
+      "artifacts_changed": 0,
+      "purged_stale": 1,
+      "purged_rejected": 0,
+      "distilled_verified_rules": 1,
+      "distiller_skipped_unverified": 0,
+      "distiller_identifier_blocks": 0,
+      "shared_chunks_written": 1,
+      "shared_coherence_version": 1,
+      "shared_unverified_count": 0,
+      "reshard_splits": 2,
+      "reshard_merges": 0,
+      "reshard_empty_removed": 0,
+      "reprefilled_nodes": {
+        "102": 2,
+        "103": 2,
+        "104": 2,
+        "106": 1,
+        "107": 1,
+        "108": 1
+      },
+      "removed_nodes": [
+        101
+      ],
+      "manifest_commit_seq": 9,
+      "tree_leaves_after": 10,
+      "remaining_stale": 0,
+      "remaining_rejected": 0
+    },
+    "v2_coherence_version": 2,
+    "v2_post_flip_ppl": 1.0039,
+    "v1_stale_ppl": 326841.4072,
+    "v2_post_flip_exact": true,
+    "timeline": [
+      {
+        "burst_idx": 1,
+        "t_s": 1.68,
+        "phase": "solo_baseline",
+        "gpu0_tok_s": 42.732,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.1711,
+        "bg_state": "idle",
+        "swaps_completed": 24,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 2,
+        "t_s": 3.363,
+        "phase": "solo_baseline",
+        "gpu0_tok_s": 42.762,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.1711,
+        "bg_state": "idle",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 3,
+        "t_s": 5.036,
+        "phase": "solo_baseline",
+        "gpu0_tok_s": 42.769,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.1711,
+        "bg_state": "idle",
+        "swaps_completed": 6,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 4,
+        "t_s": 6.751,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.247,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.3457,
+        "bg_state": "running",
+        "swaps_completed": 6,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 5,
+        "t_s": 8.514,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.458,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.37,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 6,
+        "t_s": 10.295,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.358,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.3779,
+        "bg_state": "running",
+        "swaps_completed": 6,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 7,
+        "t_s": 12.059,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.198,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.3391,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 8,
+        "t_s": 13.836,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.326,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.3618,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 9,
+        "t_s": 15.609,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.116,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.3675,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 10,
+        "t_s": 17.382,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.145,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.3818,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 11,
+        "t_s": 19.189,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.099,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.2522,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 12,
+        "t_s": 20.949,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.173,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.1819,
+        "bg_state": "running",
+        "swaps_completed": 15,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 13,
+        "t_s": 22.699,
+        "phase": "parallel_gpu1_sleep",
+        "gpu0_tok_s": 42.182,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.179,
+        "bg_state": "idle",
+        "swaps_completed": 1,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 14,
+        "t_s": 24.927,
+        "phase": "post_flip",
+        "gpu0_tok_s": 41.393,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.179,
+        "bg_state": "idle",
+        "swaps_completed": 7,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      {
+        "burst_idx": 15,
+        "t_s": 26.623,
+        "phase": "post_flip",
+        "gpu0_tok_s": 42.023,
+        "gpu0_vram_gb": 15.5139,
+        "gpu1_vram_gb": 16.179,
+        "bg_state": "idle",
+        "swaps_completed": 6,
+        "deadline_misses": 0,
+        "nan_count": 0
+      }
+    ]
+  },
+  "gate_7d_serve_dual_gpu": {
+    "ok": true,
+    "run1_exit_code": 0,
+    "run2_exit_code": 0,
+    "checkpoint_path": "E:\\GAi\\data\\prod\\checkpoints\\memory_v2.pt",
+    "gpu1_dspark_active": true,
+    "gpu1_vram_init_gb": 0.8069,
+    "gpu1_vram_after_ondemand_sleep_gb": 0.8148,
+    "bg_sleep_jobs_completed": 1,
+    "bg_sleep_ok": true,
+    "bg_sleep_compute_s": 0.784,
+    "bg_sleep_commit_ms": 31.609,
+    "mid_sleep_decode_tok_s": 43.762,
+    "run1_commit_seq": 2,
+    "run2_commit_seq": 2,
+    "run1_decode_tok_s": 43.711,
+    "run2_decode_tok_s": 44.18,
+    "run1_reply": "KX-808-818? X-808-808",
+    "run2_reply": "KX-808-818? X-808-808",
+    "system1_backend": "dspark_cuda1_fp16",
+    "system1_last_action": "respond",
+    "system1_latency_ms": 14.9532,
+    "restart_persisted": true,
+    "total_nans": 0,
+    "gpu0_after_stop_gb": 0.0079,
+    "gpu1_after_stop_gb": 0.0159,
+    "nvidia_smi_after_stop_mb": [
+      2175.0,
+      226.0
+    ],
+    "both_gpus_released": true
+  }
+}

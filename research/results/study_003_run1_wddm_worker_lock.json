@@ -1,0 +1,4614 @@
+{
+  "study_id": "STUDY-003",
+  "phase": 2,
+  "timestamp_utc": "2026-12-14T16:05:33Z",
+  "git_commit": "no-git",
+  "config_hash": "543d9acb947dfc0a",
+  "seed": 42,
+  "cli_command": "E:\\GAi\\scripts\\run_gates.py --phase 2",
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "transformers": "5.27.1",
+    "cpu_logical": 32,
+    "ram_total_gb": 63.22,
+    "ram_available_gb": 42.64,
+    "disk_path": "E:\\GAi",
+    "disk_free_gb": 252.15,
+    "disk_total_gb": 1907.71,
+    "torch_cuda": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_bytes": 16587116032,
+        "reserved_bytes": 16611540992,
+        "peak_allocated_bytes": 16864385024,
+        "allocated_gb": 15.448,
+        "reserved_gb": 15.4707,
+        "peak_allocated_gb": 15.7062,
+        "free_gb": 7.1641,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0,
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "peak_allocated_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ],
+    "nvidia_smi": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "memory_used_mib": 17963,
+        "memory_free_mib": 6360,
+        "memory_total_mib": 24576,
+        "driver_version": "610.47"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_used_mib": 138,
+        "memory_free_mib": 22093,
+        "memory_total_mib": 22528,
+        "driver_version": "610.47"
+      }
+    ]
+  },
+  "ok": false,
+  "gates": {
+    "unit_tests_ok": true,
+    "gpu1_zero_gb": true,
+    "zero_init_identity_ok": true,
+    "decode_overhead_ok": true,
+    "vram_budget_ok": true,
+    "live_trace_switch_ok": true,
+    "zero_stalls_ok": false,
+    "zero_nans": true
+  },
+  "nan_count": 0,
+  "cleaned_up": true,
+  "unit_tests": {
+    "ok": true,
+    "returncode": 0,
+    "passed": 26,
+    "failed": 0,
+    "seconds": 3.308,
+    "summary_tail": [
+      "tests\\test_tree_reshard.py ....                                          [100%]",
+      "",
+      "============================= 26 passed in 2.63s =============================="
+    ]
+  },
+  "load": {
+    "weight_load_seconds": 7.164,
+    "gpu0_allocated_gb": 15.3578,
+    "gpu1_allocated_gb": 0.0,
+    "bridge_capture_seconds": 0.481
+  },
+  "vram": {
+    "extra_vram_mb": 84.207,
+    "hooks_mb": 0.01,
+    "router_mb": 5.461,
+    "memory_heads_mb": 64.063,
+    "staging_mb": 10.064,
+    "tree_mb": 0.004,
+    "gpu1_allocated_gb": 0.0
+  },
+  "domain_ingestion": {
+    "domains": [
+      {
+        "node_id": 1,
+        "chunks_written": 4,
+        "tokens_written": 256,
+        "coherence_version": 1,
+        "bytes_written": 540672,
+        "domain": "python_sys"
+      },
+      {
+        "node_id": 2,
+        "chunks_written": 4,
+        "tokens_written": 256,
+        "coherence_version": 1,
+        "bytes_written": 540672,
+        "domain": "finance"
+      },
+      {
+        "node_id": 3,
+        "chunks_written": 4,
+        "tokens_written": 256,
+        "coherence_version": 1,
+        "bytes_written": 540672,
+        "domain": "biology"
+      },
+      {
+        "node_id": 4,
+        "chunks_written": 4,
+        "tokens_written": 256,
+        "coherence_version": 1,
+        "bytes_written": 540672,
+        "domain": "hardware"
+      }
+    ],
+    "shared_node_id": 5,
+    "pairwise_l4_expert_jaccard_dist": {
+      "biology_vs_finance": 0.7692,
+      "biology_vs_hardware": 0.7692,
+      "biology_vs_python_sys": 0.9091,
+      "finance_vs_hardware": 0.8293,
+      "finance_vs_python_sys": 0.9091,
+      "hardware_vs_python_sys": 0.7692
+    }
+  },
+  "zero_init": {
+    "tokens_checked": 32,
+    "matching_tokens": 32,
+    "exact_match": true,
+    "alpha_values": {
+      "12": 0.0,
+      "16": 0.0,
+      "20": 0.0,
+      "24": 0.0
+    }
+  },
+  "throughput": {
+    "prompt_tokens": 128,
+    "generated_tokens": 64,
+    "baseline_phase0_tok_s": 41.266,
+    "baseline_live_tok_s": 41.621,
+    "bridge_tok_s": 39.676,
+    "min_required_tok_s": 37.965,
+    "overhead_vs_phase0_pct": 3.853,
+    "overhead_vs_live_pct": 4.673,
+    "deadline_misses": 25,
+    "ablation_cadence4_tok_s": 40.283,
+    "ablation_cadence4_overhead_pct": 2.382
+  },
+  "overlap_timing": {
+    "layer_5_to_11_p50_ms": 5.5214,
+    "layer_5_to_11_mean_ms": 5.7063,
+    "fetch_ddr5_p50_ms": 0.2101,
+    "fetch_nvme_cold_p50_ms": 0.5389,
+    "bridge_per_token_overhead_ms": 1.1778
+  },
+  "live_trace": {
+    "total_steps": 119,
+    "domain_labels": {
+      "1": "python_sys",
+      "2": "finance",
+      "3": "biology",
+      "4": "hardware"
+    },
+    "distinct_partitions_routed": 4,
+    "distinct_domain_names": [
+      "python_sys",
+      "finance",
+      "biology",
+      "hardware"
+    ],
+    "partition_switches": 12,
+    "swaps_completed": 12,
+    "deadline_misses": 11,
+    "ddr5_fetches": 13,
+    "nvme_fetches": 0,
+    "hit_front_count": 95,
+    "switch_excerpts": [
+      {
+        "step": 7,
+        "prev_node_id": 1,
+        "new_node_id": 3,
+        "prev_domain": "python_sys",
+        "new_domain": "biology",
+        "top_experts_l2": [
+          13,
+          17,
+          18,
+          21
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          6,
+          14
+        ],
+        "top_experts_l4": [
+          11,
+          36,
+          49,
+          56
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.623,
+        "token_preview": "_buffer"
+      },
+      {
+        "step": 9,
+        "prev_node_id": 3,
+        "new_node_id": 1,
+        "prev_domain": "biology",
+        "new_domain": "python_sys",
+        "top_experts_l2": [
+          6,
+          10,
+          17,
+          22
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          13,
+          15
+        ],
+        "top_experts_l4": [
+          36,
+          49,
+          56,
+          67
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.8569,
+        "token_preview": "er"
+      },
+      {
+        "step": 23,
+        "prev_node_id": 1,
+        "new_node_id": 4,
+        "prev_domain": "python_sys",
+        "new_domain": "hardware",
+        "top_experts_l2": [
+          10,
+          24,
+          25,
+          41
+        ],
+        "top_experts_l3": [
+          6,
+          16,
+          17,
+          24
+        ],
+        "top_experts_l4": [
+          17,
+          29,
+          47,
+          63
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.5352,
+        "token_preview": " large"
+      },
+      {
+        "step": 25,
+        "prev_node_id": 4,
+        "new_node_id": 2,
+        "prev_domain": "hardware",
+        "new_domain": "finance",
+        "top_experts_l2": [
+          21,
+          43,
+          53,
+          55
+        ],
+        "top_experts_l3": [
+          15,
+          18,
+          37,
+          55
+        ],
+        "top_experts_l4": [
+          16,
+          30,
+          33,
+          48
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.6563,
+        "token_preview": "\\n"
+      },
+      {
+        "step": 27,
+        "prev_node_id": 2,
+        "new_node_id": 1,
+        "prev_domain": "finance",
+        "new_domain": "python_sys",
+        "top_experts_l2": [
+          3,
+          10,
+          19,
+          25
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          25
+        ],
+        "top_experts_l4": [
+          29,
+          34,
+          36,
+          49
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.4468,
+        "token_preview": " mv"
+      },
+      {
+        "step": 47,
+        "prev_node_id": 1,
+        "new_node_id": 4,
+        "prev_domain": "python_sys",
+        "new_domain": "hardware",
+        "top_experts_l2": [
+          24,
+          25,
+          39,
+          44
+        ],
+        "top_experts_l3": [
+          4,
+          17,
+          20,
+          23
+        ],
+        "top_experts_l4": [
+          13,
+          18,
+          29,
+          38
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.8403,
+        "token_preview": " async"
+      },
+      {
+        "step": 49,
+        "prev_node_id": 4,
+        "new_node_id": 1,
+        "prev_domain": "hardware",
+        "new_domain": "python_sys",
+        "top_experts_l2": [
+          4,
+          25,
+          39,
+          45
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          6,
+          15
+        ],
+        "top_experts_l4": [
+          21,
+          34,
+          36,
+          67
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 23.7516,
+        "token_preview": "/O"
+      },
+      {
+        "step": 110,
+        "prev_node_id": 1,
+        "new_node_id": 2,
+        "prev_domain": "python_sys",
+        "new_domain": "finance",
+        "top_experts_l2": [
+          16,
+          25,
+          26,
+          42
+        ],
+        "top_experts_l3": [
+          18,
+          23,
+          47,
+          54
+        ],
+        "top_experts_l4": [
+          6,
+          33,
+          36,
+          53
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.675,
+        "token_preview": "Part"
+      },
+      {
+        "step": 113,
+        "prev_node_id": 2,
+        "new_node_id": 3,
+        "prev_domain": "finance",
+        "new_domain": "biology",
+        "top_experts_l2": [
+          16,
+          27,
+          38,
+          40
+        ],
+        "top_experts_l3": [
+          18,
+          28,
+          32,
+          37
+        ],
+        "top_experts_l4": [
+          6,
+          15,
+          19,
+          20
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.2151,
+        "token_preview": " ("
+      },
+      {
+        "step": 114,
+        "prev_node_id": 3,
+        "new_node_id": 2,
+        "prev_domain": "biology",
+        "new_domain": "finance",
+        "top_experts_l2": [
+          3,
+          5,
+          10,
+          18
+        ],
+        "top_experts_l3": [
+          3,
+          17,
+          26,
+          27
+        ],
+        "top_experts_l4": [
+          13,
+          20,
+          40,
+          56
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.5478,
+        "token_preview": "Corporate"
+      },
+      {
+        "step": 116,
+        "prev_node_id": 2,
+        "new_node_id": 3,
+        "prev_domain": "finance",
+        "new_domain": "biology",
+        "top_experts_l2": [
+          8,
+          25,
+          32,
+          33
+        ],
+        "top_experts_l3": [
+          19,
+          29,
+          42,
+          47
+        ],
+        "top_experts_l4": [
+          20,
+          21,
+          56,
+          60
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.8062,
+        "token_preview": " Led"
+      },
+      {
+        "step": 118,
+        "prev_node_id": 3,
+        "new_node_id": 1,
+        "prev_domain": "biology",
+        "new_domain": "python_sys",
+        "top_experts_l2": [
+          8,
+          16,
+          17,
+          53
+        ],
+        "top_experts_l3": [
+          29,
+          32,
+          37,
+          58
+        ],
+        "top_experts_l4": [
+          3,
+          6,
+          36,
+          53
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.8342,
+        "token_preview": "):\\n"
+      }
+    ],
+    "generated_preview": "import asyncio\n\nasync def ring_buffer_reader(buffer, index, size):\n    # memoryview avoids copying large slices\n    mv = memoryview(buffer)\n    chunk = mv[index:index + size]\n    # simulate async I/O\n    await asyncio.sleep(0)\n    return bytes(chunk)\n\nasync def main():\n    buf = bytearray(1024)\n    data = await ring_buffer_reader(buf, 0, 256)\n    print(len(data))\n\nasyncio.run(main())\n```\n\nPart 2 (Corporate Finance Ledger):\n-",
+    "events": [
+      {
+        "step": 0,
+        "token_id": 5026,
+        "top_experts_l2": [
+          10,
+          39,
+          42,
+          43
+        ],
+        "top_experts_l3": [
+          18,
+          24,
+          26,
+          27
+        ],
+        "top_experts_l4": [
+          10,
+          16,
+          65,
+          71
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4893
+        ],
+        "active_front_node_ids": [],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.8949,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 1,
+        "token_id": 52955,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 2,
+        "token_id": 1181,
+        "top_experts_l2": [
+          3,
+          39,
+          65,
+          72
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          6,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          20,
+          36,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5666
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 3,
+        "token_id": 130063,
+        "top_experts_l2": [
+          8,
+          43,
+          53,
+          55
+        ],
+        "top_experts_l3": [
+          15,
+          23,
+          43,
+          53
+        ],
+        "top_experts_l4": [
+          10,
+          16,
+          33,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5354
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 4,
+        "token_id": 97098,
+        "top_experts_l2": [
+          7,
+          8,
+          16,
+          19
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          13,
+          18,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5893
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 5,
+        "token_id": 1256,
+        "top_experts_l2": [
+          4,
+          39,
+          43,
+          46
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          15,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          65,
+          79
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5856
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 6,
+        "token_id": 7614,
+        "top_experts_l2": [
+          3,
+          18,
+          19,
+          25
+        ],
+        "top_experts_l3": [
+          3,
+          15,
+          21,
+          26
+        ],
+        "top_experts_l4": [
+          20,
+          21,
+          36,
+          47
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5533
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 7,
+        "token_id": 84529,
+        "top_experts_l2": [
+          13,
+          17,
+          18,
+          21
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          6,
+          14
+        ],
+        "top_experts_l4": [
+          11,
+          36,
+          49,
+          56
+        ],
+        "routed_node_ids": [
+          3
+        ],
+        "route_scores": [
+          0.5717
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.623,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 8,
+        "token_id": 75492,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 9,
+        "token_id": 287,
+        "top_experts_l2": [
+          6,
+          10,
+          17,
+          22
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          13,
+          15
+        ],
+        "top_experts_l4": [
+          36,
+          49,
+          56,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5212
+        ],
+        "active_front_node_ids": [
+          3,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.8569,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 10,
+        "token_id": 6146,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          3,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 11,
+        "token_id": 8067,
+        "top_experts_l2": [
+          3,
+          7,
+          15,
+          19
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          15,
+          23
+        ],
+        "top_experts_l4": [
+          18,
+          29,
+          34,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5712
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 12,
+        "token_id": 33,
+        "top_experts_l2": [
+          6,
+          8,
+          17,
+          18
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          15,
+          23
+        ],
+        "top_experts_l4": [
+          1,
+          22,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5709
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 13,
+        "token_id": 4992,
+        "top_experts_l2": [
+          3,
+          6,
+          10,
+          15
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          15,
+          23
+        ],
+        "top_experts_l4": [
+          29,
+          34,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6441
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 14,
+        "token_id": 33,
+        "top_experts_l2": [
+          1,
+          17,
+          27,
+          41
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          9,
+          15
+        ],
+        "top_experts_l4": [
+          1,
+          22,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4783
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 15,
+        "token_id": 3074,
+        "top_experts_l2": [
+          3,
+          10,
+          15,
+          19
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          31,
+          40
+        ],
+        "top_experts_l4": [
+          4,
+          29,
+          34,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5723
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 16,
+        "token_id": 5826,
+        "top_experts_l2": [
+          8,
+          16,
+          43,
+          53
+        ],
+        "top_experts_l3": [
+          3,
+          9,
+          15,
+          23
+        ],
+        "top_experts_l4": [
+          33,
+          36,
+          52,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5594
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 17,
+        "token_id": 394,
+        "top_experts_l2": [
+          8,
+          16,
+          26,
+          41
+        ],
+        "top_experts_l3": [
+          37,
+          47,
+          61,
+          73
+        ],
+        "top_experts_l4": [
+          8,
+          11,
+          21,
+          52
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5923
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 18,
+        "token_id": 2410,
+        "top_experts_l2": [
+          8,
+          34,
+          37,
+          39
+        ],
+        "top_experts_l3": [
+          31,
+          37,
+          42,
+          47
+        ],
+        "top_experts_l4": [
+          17,
+          24,
+          33,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5119
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 19,
+        "token_id": 5577,
+        "top_experts_l2": [
+          25,
+          28,
+          31,
+          43
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          29,
+          36,
+          49,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5296
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 20,
+        "token_id": 1938,
+        "top_experts_l2": [
+          10,
+          30,
+          48,
+          65
+        ],
+        "top_experts_l3": [
+          4,
+          25,
+          26,
+          31
+        ],
+        "top_experts_l4": [
+          29,
+          36,
+          49,
+          73
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5423
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 21,
+        "token_id": 42644,
+        "top_experts_l2": [
+          25,
+          44,
+          50,
+          61
+        ],
+        "top_experts_l3": [
+          15,
+          17,
+          30,
+          35
+        ],
+        "top_experts_l4": [
+          3,
+          17,
+          42,
+          52
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.412
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 22,
+        "token_id": 38223,
+        "top_experts_l2": [
+          10,
+          18,
+          24,
+          25
+        ],
+        "top_experts_l3": [
+          2,
+          4,
+          17,
+          30
+        ],
+        "top_experts_l4": [
+          29,
+          36,
+          63,
+          80
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4171
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 23,
+        "token_id": 2090,
+        "top_experts_l2": [
+          10,
+          24,
+          25,
+          41
+        ],
+        "top_experts_l3": [
+          6,
+          16,
+          17,
+          24
+        ],
+        "top_experts_l4": [
+          17,
+          29,
+          47,
+          63
+        ],
+        "routed_node_ids": [
+          4
+        ],
+        "route_scores": [
+          0.5153
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.5352,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 24,
+        "token_id": 27955,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 25,
+        "token_id": 220,
+        "top_experts_l2": [
+          21,
+          43,
+          53,
+          55
+        ],
+        "top_experts_l3": [
+          15,
+          18,
+          37,
+          55
+        ],
+        "top_experts_l4": [
+          16,
+          30,
+          33,
+          48
+        ],
+        "routed_node_ids": [
+          2
+        ],
+        "route_scores": [
+          0.4244
+        ],
+        "active_front_node_ids": [
+          4,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.6563,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 26,
+        "token_id": 394,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          4,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 27,
+        "token_id": 99889,
+        "top_experts_l2": [
+          3,
+          10,
+          19,
+          25
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          25
+        ],
+        "top_experts_l4": [
+          29,
+          34,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5098
+        ],
+        "active_front_node_ids": [
+          2,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.4468,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 28,
+        "token_id": 483,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          2,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 29,
+        "token_id": 5577,
+        "top_experts_l2": [
+          3,
+          28,
+          30,
+          41
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          14,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          29,
+          36,
+          80
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5357
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 30,
+        "token_id": 1938,
+        "top_experts_l2": [
+          10,
+          30,
+          65,
+          73
+        ],
+        "top_experts_l3": [
+          4,
+          14,
+          25,
+          26
+        ],
+        "top_experts_l4": [
+          29,
+          36,
+          71,
+          73
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5391
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 31,
+        "token_id": 6146,
+        "top_experts_l2": [
+          3,
+          19,
+          43,
+          62
+        ],
+        "top_experts_l3": [
+          3,
+          14,
+          18,
+          26
+        ],
+        "top_experts_l4": [
+          3,
+          15,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6543
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 32,
+        "token_id": 8067,
+        "top_experts_l2": [
+          3,
+          5,
+          19,
+          30
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          14,
+          23
+        ],
+        "top_experts_l4": [
+          29,
+          36,
+          49,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5919
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 33,
+        "token_id": 747,
+        "top_experts_l2": [
+          5,
+          17,
+          26,
+          43
+        ],
+        "top_experts_l3": [
+          13,
+          15,
+          16,
+          19
+        ],
+        "top_experts_l4": [
+          1,
+          3,
+          16,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5434
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 34,
+        "token_id": 394,
+        "top_experts_l2": [
+          5,
+          16,
+          26,
+          41
+        ],
+        "top_experts_l3": [
+          16,
+          47,
+          52,
+          61
+        ],
+        "top_experts_l4": [
+          1,
+          8,
+          10,
+          11
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.488
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 35,
+        "token_id": 44275,
+        "top_experts_l2": [
+          3,
+          10,
+          19,
+          23
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          14,
+          26
+        ],
+        "top_experts_l4": [
+          29,
+          34,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5748
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 36,
+        "token_id": 483,
+        "top_experts_l2": [
+          0,
+          9,
+          13,
+          17
+        ],
+        "top_experts_l3": [
+          4,
+          6,
+          16,
+          23
+        ],
+        "top_experts_l4": [
+          37,
+          49,
+          52,
+          71
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4947
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 37,
+        "token_id": 99889,
+        "top_experts_l2": [
+          3,
+          17,
+          25,
+          42
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          6,
+          23
+        ],
+        "top_experts_l4": [
+          29,
+          36,
+          49,
+          54
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5032
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 38,
+        "token_id": 58522,
+        "top_experts_l2": [
+          3,
+          30,
+          43,
+          57
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          14,
+          16
+        ],
+        "top_experts_l4": [
+          15,
+          29,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5527
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 39,
+        "token_id": 47,
+        "top_experts_l2": [
+          1,
+          2,
+          17,
+          29
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          14,
+          26
+        ],
+        "top_experts_l4": [
+          1,
+          19,
+          29,
+          31
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5438
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 40,
+        "token_id": 4539,
+        "top_experts_l2": [
+          2,
+          3,
+          7,
+          23
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          26,
+          40
+        ],
+        "top_experts_l4": [
+          29,
+          30,
+          31,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5003
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 41,
+        "token_id": 663,
+        "top_experts_l2": [
+          1,
+          2,
+          44,
+          52
+        ],
+        "top_experts_l3": [
+          4,
+          7,
+          19,
+          26
+        ],
+        "top_experts_l4": [
+          19,
+          29,
+          30,
+          31
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4899
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 42,
+        "token_id": 3074,
+        "top_experts_l2": [
+          3,
+          22,
+          23,
+          43
+        ],
+        "top_experts_l3": [
+          2,
+          4,
+          7,
+          19
+        ],
+        "top_experts_l4": [
+          4,
+          29,
+          31,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5708
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 43,
+        "token_id": 1618,
+        "top_experts_l2": [
+          0,
+          2,
+          22,
+          43
+        ],
+        "top_experts_l3": [
+          4,
+          6,
+          13,
+          15
+        ],
+        "top_experts_l4": [
+          16,
+          27,
+          29,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6079
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 44,
+        "token_id": 394,
+        "top_experts_l2": [
+          5,
+          16,
+          26,
+          41
+        ],
+        "top_experts_l3": [
+          9,
+          16,
+          47,
+          49
+        ],
+        "top_experts_l4": [
+          8,
+          10,
+          11,
+          37
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4949
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 45,
+        "token_id": 2410,
+        "top_experts_l2": [
+          5,
+          34,
+          37,
+          43
+        ],
+        "top_experts_l3": [
+          35,
+          47,
+          52,
+          53
+        ],
+        "top_experts_l4": [
+          24,
+          33,
+          52,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4329
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 46,
+        "token_id": 32665,
+        "top_experts_l2": [
+          25,
+          30,
+          31,
+          43
+        ],
+        "top_experts_l3": [
+          17,
+          23,
+          26,
+          48
+        ],
+        "top_experts_l4": [
+          18,
+          21,
+          49,
+          77
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4135
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 47,
+        "token_id": 52955,
+        "top_experts_l2": [
+          24,
+          25,
+          39,
+          44
+        ],
+        "top_experts_l3": [
+          4,
+          17,
+          20,
+          23
+        ],
+        "top_experts_l4": [
+          13,
+          18,
+          29,
+          38
+        ],
+        "routed_node_ids": [
+          4
+        ],
+        "route_scores": [
+          0.4995
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.8403,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 48,
+        "token_id": 354,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 49,
+        "token_id": 14413,
+        "top_experts_l2": [
+          4,
+          25,
+          39,
+          45
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          6,
+          15
+        ],
+        "top_experts_l4": [
+          21,
+          34,
+          36,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5077
+        ],
+        "active_front_node_ids": [
+          4,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 23.7516,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 50,
+        "token_id": 220,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          4,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 51,
+        "token_id": 394,
+        "top_experts_l2": [
+          5,
+          16,
+          26,
+          39
+        ],
+        "top_experts_l3": [
+          0,
+          8,
+          16,
+          23
+        ],
+        "top_experts_l4": [
+          2,
+          10,
+          11,
+          38
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4929
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 52,
+        "token_id": 33071,
+        "top_experts_l2": [
+          3,
+          8,
+          31,
+          39
+        ],
+        "top_experts_l3": [
+          4,
+          14,
+          17,
+          23
+        ],
+        "top_experts_l4": [
+          18,
+          23,
+          29,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5753
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 53,
+        "token_id": 52955,
+        "top_experts_l2": [
+          3,
+          7,
+          35,
+          37
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          38,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5976
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 54,
+        "token_id": 1181,
+        "top_experts_l2": [
+          3,
+          22,
+          39,
+          65
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          6
+        ],
+        "top_experts_l4": [
+          18,
+          24,
+          33,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6091
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 55,
+        "token_id": 115718,
+        "top_experts_l2": [
+          8,
+          31,
+          39,
+          46
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          15
+        ],
+        "top_experts_l4": [
+          36,
+          73,
+          80,
+          85
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5954
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 56,
+        "token_id": 29,
+        "top_experts_l2": [
+          3,
+          19,
+          39,
+          44
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          16
+        ],
+        "top_experts_l4": [
+          15,
+          21,
+          36,
+          38
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6845
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 57,
+        "token_id": 37,
+        "top_experts_l2": [
+          3,
+          13,
+          14,
+          15
+        ],
+        "top_experts_l3": [
+          0,
+          2,
+          4,
+          31
+        ],
+        "top_experts_l4": [
+          15,
+          29,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6234
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 58,
+        "token_id": 747,
+        "top_experts_l2": [
+          43,
+          44,
+          51,
+          55
+        ],
+        "top_experts_l3": [
+          0,
+          1,
+          4,
+          12
+        ],
+        "top_experts_l4": [
+          16,
+          29,
+          38,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5887
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 59,
+        "token_id": 394,
+        "top_experts_l2": [
+          5,
+          16,
+          21,
+          26
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          12,
+          16
+        ],
+        "top_experts_l4": [
+          8,
+          11,
+          16,
+          37
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4889
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 60,
+        "token_id": 2021,
+        "top_experts_l2": [
+          23,
+          31,
+          35,
+          39
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          6,
+          23
+        ],
+        "top_experts_l4": [
+          6,
+          36,
+          49,
+          51
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5415
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 61,
+        "token_id": 34613,
+        "top_experts_l2": [
+          3,
+          19,
+          22,
+          23
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          23
+        ],
+        "top_experts_l4": [
+          15,
+          18,
+          29,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5945
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 62,
+        "token_id": 90084,
+        "top_experts_l2": [
+          3,
+          6,
+          33,
+          37
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          31
+        ],
+        "top_experts_l4": [
+          15,
+          21,
+          29,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5612
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 63,
+        "token_id": 6133,
+        "top_experts_l2": [
+          3,
+          35,
+          37,
+          43
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          8,
+          26
+        ],
+        "top_experts_l4": [
+          49,
+          54,
+          56,
+          57
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5705
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 64,
+        "token_id": 747,
+        "top_experts_l2": [
+          8,
+          17,
+          43,
+          53
+        ],
+        "top_experts_l3": [
+          4,
+          6,
+          23,
+          34
+        ],
+        "top_experts_l4": [
+          21,
+          52,
+          65,
+          72
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4797
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 65,
+        "token_id": 220,
+        "top_experts_l2": [
+          16,
+          43,
+          53,
+          55
+        ],
+        "top_experts_l3": [
+          18,
+          23,
+          55,
+          59
+        ],
+        "top_experts_l4": [
+          16,
+          17,
+          36,
+          48
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5006
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 66,
+        "token_id": 97098,
+        "top_experts_l2": [
+          0,
+          8,
+          16,
+          19
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          14
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          65,
+          73
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5851
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 67,
+        "token_id": 1256,
+        "top_experts_l2": [
+          4,
+          16,
+          39,
+          46
+        ],
+        "top_experts_l3": [
+          0,
+          4,
+          6,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          30,
+          36,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6145
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 68,
+        "token_id": 1903,
+        "top_experts_l2": [
+          3,
+          4,
+          39,
+          43
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          49,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5881
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 69,
+        "token_id": 34692,
+        "top_experts_l2": [
+          8,
+          43,
+          56,
+          68
+        ],
+        "top_experts_l3": [
+          15,
+          26,
+          37,
+          49
+        ],
+        "top_experts_l4": [
+          36,
+          52,
+          65,
+          72
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4895
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 70,
+        "token_id": 394,
+        "top_experts_l2": [
+          8,
+          9,
+          16,
+          26
+        ],
+        "top_experts_l3": [
+          23,
+          26,
+          37,
+          47
+        ],
+        "top_experts_l4": [
+          11,
+          33,
+          36,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5192
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 71,
+        "token_id": 92052,
+        "top_experts_l2": [
+          3,
+          19,
+          25,
+          39
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          49,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.613
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 72,
+        "token_id": 483,
+        "top_experts_l2": [
+          0,
+          8,
+          10,
+          35
+        ],
+        "top_experts_l3": [
+          4,
+          10,
+          11,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          49,
+          71
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5794
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 73,
+        "token_id": 40982,
+        "top_experts_l2": [
+          3,
+          42,
+          43,
+          54
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          11,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          29,
+          36,
+          73
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.582
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 74,
+        "token_id": 1211,
+        "top_experts_l2": [
+          3,
+          6,
+          8,
+          17
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          31,
+          36,
+          73
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6253
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 75,
+        "token_id": 29,
+        "top_experts_l2": [
+          3,
+          6,
+          8,
+          17
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          34
+        ],
+        "top_experts_l4": [
+          15,
+          31,
+          59,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6561
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 76,
+        "token_id": 4673,
+        "top_experts_l2": [
+          3,
+          6,
+          10,
+          15
+        ],
+        "top_experts_l3": [
+          2,
+          4,
+          31,
+          33
+        ],
+        "top_experts_l4": [
+          1,
+          31,
+          50,
+          59
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5077
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 77,
+        "token_id": 41,
+        "top_experts_l2": [
+          3,
+          15,
+          25,
+          39
+        ],
+        "top_experts_l3": [
+          2,
+          4,
+          15,
+          23
+        ],
+        "top_experts_l4": [
+          2,
+          18,
+          22,
+          29
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6412
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 78,
+        "token_id": 747,
+        "top_experts_l2": [
+          6,
+          8,
+          43,
+          55
+        ],
+        "top_experts_l3": [
+          1,
+          4,
+          6,
+          23
+        ],
+        "top_experts_l4": [
+          16,
+          18,
+          31,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5626
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 79,
+        "token_id": 394,
+        "top_experts_l2": [
+          16,
+          26,
+          41,
+          43
+        ],
+        "top_experts_l3": [
+          12,
+          23,
+          34,
+          40
+        ],
+        "top_experts_l4": [
+          8,
+          10,
+          11,
+          52
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4825
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 80,
+        "token_id": 1397,
+        "top_experts_l2": [
+          3,
+          8,
+          19,
+          22
+        ],
+        "top_experts_l3": [
+          4,
+          23,
+          26,
+          31
+        ],
+        "top_experts_l4": [
+          18,
+          29,
+          49,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6389
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 81,
+        "token_id": 483,
+        "top_experts_l2": [
+          20,
+          42,
+          48,
+          58
+        ],
+        "top_experts_l3": [
+          14,
+          23,
+          42,
+          51
+        ],
+        "top_experts_l4": [
+          1,
+          18,
+          49,
+          52
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4795
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 82,
+        "token_id": 33071,
+        "top_experts_l2": [
+          0,
+          3,
+          39,
+          43
+        ],
+        "top_experts_l3": [
+          14,
+          23,
+          26,
+          42
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          49,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.557
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 83,
+        "token_id": 7614,
+        "top_experts_l2": [
+          3,
+          18,
+          25,
+          35
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          15,
+          21
+        ],
+        "top_experts_l4": [
+          20,
+          21,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6056
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 84,
+        "token_id": 84529,
+        "top_experts_l2": [
+          13,
+          17,
+          21,
+          22
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          6,
+          14
+        ],
+        "top_experts_l4": [
+          11,
+          36,
+          49,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.586
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 85,
+        "token_id": 75492,
+        "top_experts_l2": [
+          6,
+          8,
+          10,
+          13
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          13,
+          34
+        ],
+        "top_experts_l4": [
+          21,
+          34,
+          36,
+          48
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5875
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 86,
+        "token_id": 287,
+        "top_experts_l2": [
+          6,
+          10,
+          17,
+          22
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          13,
+          15
+        ],
+        "top_experts_l4": [
+          36,
+          49,
+          56,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5902
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 87,
+        "token_id": 6146,
+        "top_experts_l2": [
+          3,
+          6,
+          7,
+          8
+        ],
+        "top_experts_l3": [
+          3,
+          5,
+          18,
+          23
+        ],
+        "top_experts_l4": [
+          3,
+          15,
+          18,
+          38
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5452
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 88,
+        "token_id": 2795,
+        "top_experts_l2": [
+          3,
+          7,
+          20,
+          43
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          26,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5325
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 89,
+        "token_id": 33,
+        "top_experts_l2": [
+          6,
+          17,
+          21,
+          35
+        ],
+        "top_experts_l3": [
+          3,
+          10,
+          15,
+          16
+        ],
+        "top_experts_l4": [
+          3,
+          5,
+          18,
+          19
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5777
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 90,
+        "token_id": 242,
+        "top_experts_l2": [
+          3,
+          10,
+          19,
+          22
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          18,
+          23
+        ],
+        "top_experts_l4": [
+          16,
+          27,
+          59,
+          67
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5854
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 91,
+        "token_id": 37,
+        "top_experts_l2": [
+          6,
+          10,
+          14,
+          15
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          27,
+          29,
+          39,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5344
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 92,
+        "token_id": 33,
+        "top_experts_l2": [
+          27,
+          29,
+          35,
+          51
+        ],
+        "top_experts_l3": [
+          1,
+          3,
+          4,
+          12
+        ],
+        "top_experts_l4": [
+          18,
+          19,
+          22,
+          27
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4584
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 93,
+        "token_id": 242,
+        "top_experts_l2": [
+          10,
+          19,
+          25,
+          43
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          18,
+          23
+        ],
+        "top_experts_l4": [
+          16,
+          31,
+          33,
+          36
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4848
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 94,
+        "token_id": 7373,
+        "top_experts_l2": [
+          3,
+          10,
+          15,
+          22
+        ],
+        "top_experts_l3": [
+          2,
+          3,
+          4,
+          12
+        ],
+        "top_experts_l4": [
+          29,
+          31,
+          49,
+          59
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5177
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 95,
+        "token_id": 747,
+        "top_experts_l2": [
+          8,
+          21,
+          43,
+          54
+        ],
+        "top_experts_l3": [
+          1,
+          9,
+          16,
+          23
+        ],
+        "top_experts_l4": [
+          3,
+          16,
+          18,
+          21
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5935
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 96,
+        "token_id": 394,
+        "top_experts_l2": [
+          16,
+          26,
+          41,
+          43
+        ],
+        "top_experts_l3": [
+          16,
+          23,
+          47,
+          61
+        ],
+        "top_experts_l4": [
+          1,
+          10,
+          11,
+          18
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4847
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 97,
+        "token_id": 4792,
+        "top_experts_l2": [
+          10,
+          23,
+          39,
+          43
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          24,
+          36,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5516
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 98,
+        "token_id": 33098,
+        "top_experts_l2": [
+          3,
+          24,
+          39,
+          49
+        ],
+        "top_experts_l3": [
+          23,
+          26,
+          31,
+          40
+        ],
+        "top_experts_l4": [
+          8,
+          15,
+          18,
+          29
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4796
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 99,
+        "token_id": 21151,
+        "top_experts_l2": [
+          2,
+          3,
+          13,
+          18
+        ],
+        "top_experts_l3": [
+          4,
+          23,
+          26,
+          40
+        ],
+        "top_experts_l4": [
+          2,
+          15,
+          29,
+          31
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4624
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 100,
+        "token_id": 6794,
+        "top_experts_l2": [
+          18,
+          35,
+          37,
+          41
+        ],
+        "top_experts_l3": [
+          23,
+          40,
+          42,
+          54
+        ],
+        "top_experts_l4": [
+          10,
+          16,
+          29,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4435
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 101,
+        "token_id": 220,
+        "top_experts_l2": [
+          14,
+          16,
+          43,
+          53
+        ],
+        "top_experts_l3": [
+          8,
+          23,
+          40,
+          52
+        ],
+        "top_experts_l4": [
+          10,
+          16,
+          33,
+          48
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4598
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 102,
+        "token_id": 97098,
+        "top_experts_l2": [
+          0,
+          16,
+          19,
+          39
+        ],
+        "top_experts_l3": [
+          4,
+          14,
+          23,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          65,
+          73
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5209
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 103,
+        "token_id": 1181,
+        "top_experts_l2": [
+          3,
+          16,
+          19,
+          39
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          26
+        ],
+        "top_experts_l4": [
+          18,
+          36,
+          47,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5765
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 104,
+        "token_id": 51136,
+        "top_experts_l2": [
+          8,
+          10,
+          22,
+          31
+        ],
+        "top_experts_l3": [
+          0,
+          3,
+          4,
+          15
+        ],
+        "top_experts_l4": [
+          1,
+          36,
+          80,
+          83
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.6352
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 105,
+        "token_id": 10299,
+        "top_experts_l2": [
+          3,
+          8,
+          43,
+          75
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          12,
+          18
+        ],
+        "top_experts_l4": [
+          15,
+          21,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5583
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 106,
+        "token_id": 472,
+        "top_experts_l2": [
+          3,
+          19,
+          43,
+          48
+        ],
+        "top_experts_l3": [
+          3,
+          4,
+          12,
+          15
+        ],
+        "top_experts_l4": [
+          18,
+          34,
+          36,
+          49
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.5522
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 107,
+        "token_id": 22542,
+        "top_experts_l2": [
+          43,
+          48,
+          55,
+          56
+        ],
+        "top_experts_l3": [
+          21,
+          23,
+          26,
+          49
+        ],
+        "top_experts_l4": [
+          10,
+          16,
+          33,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4628
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 108,
+        "token_id": 2755,
+        "top_experts_l2": [
+          16,
+          40,
+          43,
+          53
+        ],
+        "top_experts_l3": [
+          18,
+          23,
+          47,
+          50
+        ],
+        "top_experts_l4": [
+          33,
+          48,
+          52,
+          65
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.307
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 109,
+        "token_id": 220,
+        "top_experts_l2": [
+          16,
+          26,
+          38,
+          40
+        ],
+        "top_experts_l3": [
+          18,
+          55,
+          62,
+          70
+        ],
+        "top_experts_l4": [
+          16,
+          17,
+          31,
+          33
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4074
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 110,
+        "token_id": 13807,
+        "top_experts_l2": [
+          16,
+          25,
+          26,
+          42
+        ],
+        "top_experts_l3": [
+          18,
+          23,
+          47,
+          54
+        ],
+        "top_experts_l4": [
+          6,
+          33,
+          36,
+          53
+        ],
+        "routed_node_ids": [
+          2
+        ],
+        "route_scores": [
+          0.4646
+        ],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.675,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 111,
+        "token_id": 242,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          1,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 112,
+        "token_id": 39,
+        "top_experts_l2": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "top_experts_l3": [
+          7,
+          11,
+          16,
+          49
+        ],
+        "top_experts_l4": [
+          6,
+          10,
+          18,
+          22
+        ],
+        "routed_node_ids": [
+          2
+        ],
+        "route_scores": [
+          0.3859
+        ],
+        "active_front_node_ids": [
+          2,
+          5
+        ],
+        "fetch_tier": "hit_front",
+        "fetch_ms": 0.0,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 113,
+        "token_id": 343,
+        "top_experts_l2": [
+          16,
+          27,
+          38,
+          40
+        ],
+        "top_experts_l3": [
+          18,
+          28,
+          32,
+          37
+        ],
+        "top_experts_l4": [
+          6,
+          15,
+          19,
+          20
+        ],
+        "routed_node_ids": [
+          3
+        ],
+        "route_scores": [
+          0.3318
+        ],
+        "active_front_node_ids": [
+          2,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.2151,
+        "swapped": false,
+        "deadline_miss": false
+      },
+      {
+        "step": 114,
+        "token_id": 73624,
+        "top_experts_l2": [
+          3,
+          5,
+          10,
+          18
+        ],
+        "top_experts_l3": [
+          3,
+          17,
+          26,
+          27
+        ],
+        "top_experts_l4": [
+          13,
+          20,
+          40,
+          56
+        ],
+        "routed_node_ids": [
+          2
+        ],
+        "route_scores": [
+          0.4615
+        ],
+        "active_front_node_ids": [
+          3,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.5478,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 115,
+        "token_id": 25535,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          3,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 116,
+        "token_id": 49608,
+        "top_experts_l2": [
+          8,
+          25,
+          32,
+          33
+        ],
+        "top_experts_l3": [
+          19,
+          29,
+          42,
+          47
+        ],
+        "top_experts_l4": [
+          20,
+          21,
+          56,
+          60
+        ],
+        "routed_node_ids": [
+          3
+        ],
+        "route_scores": [
+          0.456
+        ],
+        "active_front_node_ids": [
+          2,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 22.8062,
+        "swapped": true,
+        "deadline_miss": false
+      },
+      {
+        "step": 117,
+        "token_id": 2125,
+        "top_experts_l2": [],
+        "top_experts_l3": [],
+        "top_experts_l4": [],
+        "routed_node_ids": [],
+        "route_scores": [],
+        "active_front_node_ids": [
+          2,
+          5
+        ],
+        "fetch_tier": "busy_skip",
+        "fetch_ms": 0.0,
+        "swapped": false,
+        "deadline_miss": true
+      },
+      {
+        "step": 118,
+        "token_id": 5826,
+        "top_experts_l2": [
+          8,
+          16,
+          17,
+          53
+        ],
+        "top_experts_l3": [
+          29,
+          32,
+          37,
+          58
+        ],
+        "top_experts_l4": [
+          3,
+          6,
+          36,
+          53
+        ],
+        "routed_node_ids": [
+          1
+        ],
+        "route_scores": [
+          0.4938
+        ],
+        "active_front_node_ids": [
+          3,
+          5
+        ],
+        "fetch_tier": "ddr5",
+        "fetch_ms": 21.8342,
+        "swapped": true,
+        "deadline_miss": false
+      }
+    ]
+  }
+}

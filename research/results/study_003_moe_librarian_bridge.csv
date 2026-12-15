@@ -1,0 +1,12 @@
+metric,value,unit,passed
+unit_tests_passed,26,count,True
+zero_init_matching_tokens,32,tokens,True
+bridge_decode_128_tok_s,40.125,tok/s,True
+overhead_vs_phase0_pct,2.765,%,True
+ablation_cadence4_tok_s,40.773,tok/s,True
+extra_gpu0_vram_mb,83.519,MiB,True
+layer_5_to_11_window_p50_ms,5.9633,ms,True
+real_kv_fetch_ddr5_p50_ms,0.2182,ms,True
+real_kv_fetch_nvme_cold_p50_ms,0.5877,ms,True
+live_trace_partition_switches,74,count,True
+live_trace_swaps_completed,74,count,True

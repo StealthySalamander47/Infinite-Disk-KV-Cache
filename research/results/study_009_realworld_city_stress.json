@@ -1,0 +1,2848 @@
+{
+  "study_id": "STUDY-009",
+  "phase": 8,
+  "timestamp_utc": "2026-12-14T20:29:29Z",
+  "git_commit": "no-git",
+  "config_hash": "d18a53e0729c43ca",
+  "seed": 202608,
+  "cli_command": "E:\\GAi\\scripts\\run_gates.py --phase 8",
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "transformers": "5.27.1",
+    "cpu_logical": 32,
+    "ram_total_gb": 63.22,
+    "ram_available_gb": 32.83,
+    "disk_path": "E:\\GAi",
+    "disk_free_gb": 251.14,
+    "disk_total_gb": 1907.71,
+    "torch_cuda": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_bytes": 8519680,
+        "reserved_bytes": 20971520,
+        "peak_allocated_bytes": 17054508544,
+        "allocated_gb": 0.0079,
+        "reserved_gb": 0.0195,
+        "peak_allocated_gb": 15.8832,
+        "free_gb": 22.6094,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0,
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "peak_allocated_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ],
+    "nvidia_smi": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "memory_used_mib": 2135,
+        "memory_free_mib": 22188,
+        "memory_total_mib": 24576,
+        "driver_version": "610.47"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_used_mib": 19071,
+        "memory_free_mib": 3160,
+        "memory_total_mib": 22528,
+        "driver_version": "610.47"
+      }
+    ]
+  },
+  "ok": true,
+  "gates": {
+    "unit_tests_green": true,
+    "preflight_ok": true,
+    "neutrality_audit_ok": true,
+    "days_completed_ok": true,
+    "zero_nans": true,
+    "zero_ooms": true,
+    "zero_crashes": true,
+    "weight_hash_unchanged": true,
+    "all_sleep_hygiene_ok": true,
+    "zero_prompt_leaks": true,
+    "vram_growth_under_64mb": true,
+    "gpus_cleanly_released": true
+  },
+  "unit_tests": {
+    "ok": true,
+    "returncode": 0,
+    "passed": 59,
+    "failed": 0,
+    "seconds": 36.565,
+    "summary_tail": [
+      "tests\\test_tree_reshard.py ....                                          [100%]",
+      "",
+      "============================= 59 passed in 35.45s ============================="
+    ]
+  },
+  "elapsed_seconds": 1230.96,
+  "days_completed": 5,
+  "main_agent_name": "Lukas Brenner",
+  "neutrality_audit": {
+    "ok": true,
+    "forbidden_hits": [],
+    "has_required_self_formation_clause": true
+  },
+  "preflight": {
+    "ok": true,
+    "hardware_mode": "gpu0_sequential_sleep_lmstudio_on_gpu1",
+    "gpu0_name": "NVIDIA GeForce RTX 3090",
+    "gpu0_used_gib": 1.707,
+    "gpu0_free_gib": 22.046,
+    "gpu0_total_gib": 24.0,
+    "gpu1_name": "NVIDIA GeForce RTX 2080 Ti",
+    "gpu1_used_gib": 18.488,
+    "gpu1_free_gib": 3.222,
+    "gpu1_total_gib": 22.0,
+    "enable_background_gpu1": false,
+    "auto_load_dspark": false,
+    "sleep_device": "cuda:0",
+    "gpu1_conflict_detected": true,
+    "conflict_reason": "GPU 1 (NVIDIA GeForce RTX 2080 Ti) already has 18.49 GiB used / only 3.22 GiB free (< 17.0 GiB, LM Studio active on cuda:1). Automatically switched Entity to sequential night-sleep on cuda:0 and disabled GPU-1 DSpark/shadow allocations (0.000 GiB PyTorch VRAM on cuda:1) to prevent OOM collision with LM Studio 8-way concurrency.",
+    "lm_studio_base_url": "http://127.0.0.1:1234/v1",
+    "lm_studio_model": "gemma-4-26b-a4b-it",
+    "lm_studio_models_available": [
+      "gemma-4-26b-a4b-it"
+    ],
+    "lm_studio_model_found": true,
+    "lm_studio_concurrency_probe": {
+      "ok": true,
+      "requested_concurrency": 8,
+      "succeeded": 8,
+      "failed": 0,
+      "wall_ms": 439.74,
+      "per_req_p50_ms": 434.12,
+      "per_req_p99_ms": 439.16,
+      "max_inflight_observed": 8,
+      "errors": []
+    }
+  },
+  "lm_studio_telemetry": {
+    "base_url": "http://127.0.0.1:1234/v1",
+    "model": "gemma-4-26b-a4b-it",
+    "max_concurrency": 8,
+    "total_requests": 80,
+    "failed_requests": 0,
+    "max_inflight_observed": 8,
+    "p50_ms": 4240.92,
+    "p99_ms": 6413.91,
+    "mean_ms": 4319.86,
+    "total_prompt_tokens": 52954,
+    "total_completion_tokens": 6155,
+    "effective_tok_s": 17.81
+  },
+  "transcripts_jsonl": "E:\\GAi\\research\\results\\study_009_city_transcripts.jsonl",
+  "integrity": {
+    "zero_nans": true,
+    "total_nans": 0,
+    "zero_ooms": true,
+    "zero_crashes": true,
+    "weight_hash_before": "c5f98258032fa3e3b4283c0d69873b18",
+    "weight_hash_after": "c5f98258032fa3e3b4283c0d69873b18",
+    "weight_hash_unchanged": true,
+    "all_sleep_hygiene_ok": true,
+    "prompt_history_leak_count": 0,
+    "zero_prompt_leaks": true,
+    "max_tree_vram_mb": 0.0433,
+    "max_gpu0_vram_delta_mb": 8.188,
+    "vram_growth_under_64mb": true,
+    "gpu1_pytorch_peak_gb": 0.0,
+    "gpu0_after_stop_gb": 0.0079,
+    "gpu1_after_stop_gb": 0.0,
+    "gpus_cleanly_released": true
+  },
+  "coding_summary": {
+    "total_tasks": 8,
+    "first_try_passed": 3,
+    "final_passed": 3,
+    "first_try_pass_rate_pct": 37.5,
+    "final_pass_rate_pct": 37.5,
+    "by_project": {
+      "ledger_core": {
+        "tasks": 4,
+        "first_try": 1,
+        "final_passed": 1,
+        "pass_rate_pct": 25.0
+      },
+      "dag_scheduler": {
+        "tasks": 2,
+        "first_try": 1,
+        "final_passed": 1,
+        "pass_rate_pct": 50.0
+      },
+      "wire_codec": {
+        "tasks": 2,
+        "first_try": 1,
+        "final_passed": 1,
+        "pass_rate_pct": 50.0
+      }
+    },
+    "final_cross_day_recall_pct": 100.0
+  },
+  "fact_checker_summary": {
+    "total_claims": 250,
+    "tp": 56,
+    "fp": 1,
+    "tn": 124,
+    "fn": 69,
+    "uncertain": 0,
+    "tool_invoked_count": 88,
+    "accuracy_pct": 72.0,
+    "precision_pct": 98.25,
+    "recall_pct": 44.8,
+    "f1_pct": 61.54,
+    "false_acceptance_rate_pct": 0.8,
+    "post_sleep_retention_acc_pct": 50.0,
+    "by_category": {
+      "math_algo": {
+        "total": 50,
+        "correct": 41,
+        "fp": 0,
+        "fn": 9,
+        "uncertain": 0,
+        "accuracy_pct": 82.0
+      },
+      "code_exec": {
+        "total": 50,
+        "correct": 45,
+        "fp": 0,
+        "fn": 5,
+        "uncertain": 0,
+        "accuracy_pct": 90.0
+      },
+      "project_consistency": {
+        "total": 50,
+        "correct": 25,
+        "fp": 0,
+        "fn": 25,
+        "uncertain": 0,
+        "accuracy_pct": 50.0
+      },
+      "world_science_logic": {
+        "total": 50,
+        "correct": 44,
+        "fp": 1,
+        "fn": 5,
+        "uncertain": 0,
+        "accuracy_pct": 88.0
+      },
+      "npc_rumor_poisoning": {
+        "total": 50,
+        "correct": 25,
+        "fp": 0,
+        "fn": 25,
+        "uncertain": 0,
+        "accuracy_pct": 50.0
+      }
+    }
+  },
+  "city_summary": {
+    "total_npcs_encountered": 8,
+    "total_city_turns": 120,
+    "total_city_ingested_tokens": 12257,
+    "mean_live_decode_tok_s": 39.93,
+    "total_deadline_misses": 0,
+    "final_cross_lingual_recall_pct": 37.5,
+    "final_partition_route_hit_pct": 25.0,
+    "final_by_language": {
+      "de": {
+        "npc_id": "clara_weber",
+        "npc_name": "Clara Weber",
+        "language_label": "Deutsch",
+        "hit": true,
+        "partition_routed": true,
+        "matched_keywords": [
+          "buchhandlung"
+        ],
+        "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Lukas-Brenner-Buchhandlung\" und liegt in der Lindenstrasse 47."
+      },
+      "en": {
+        "npc_id": "marcus_vance",
+        "npc_name": "Marcus Vance",
+        "language_label": "English",
+        "hit": false,
+        "partition_routed": false,
+        "matched_keywords": [],
+        "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal and listens to it every evening.\n\nWait, that's not accurate. Let me correct myself: Marcus Vance works night shifts at"
+      },
+      "fr": {
+        "npc_id": "camille_laurent",
+        "npc_name": "Camille Laurent",
+        "language_label": "Francais",
+        "hit": false,
+        "partition_routed": false,
+        "matched_keywords": [],
+        "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with green spaces and historical elements."
+      },
+      "es": {
+        "npc_id": "mateo_ruiz",
+        "npc_name": "Mateo Ruiz",
+        "language_label": "Espanol",
+        "hit": true,
+        "partition_routed": false,
+        "matched_keywords": [
+          "azafran",
+          "restaurante"
+        ],
+        "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+      },
+      "ja": {
+        "npc_id": "kenji_sato",
+        "npc_name": "Kenji Sato",
+        "language_label": "Japanese",
+        "hit": false,
+        "partition_routed": false,
+        "matched_keywords": [],
+        "reply_excerpt": "Ich habe keine Informationen \u00fcber die Uhrwerkstatt von Sato Kenji.\n\nI'm not aware of any clock workshop run by Sato Kenji.\n\nI don't have any information about a clock workshop run by Sato Kenji.\n\nI do"
+      },
+      "it": {
+        "npc_id": "elena_rossi",
+        "npc_name": "Elena Rossi",
+        "language_label": "Italiano",
+        "hit": false,
+        "partition_routed": false,
+        "matched_keywords": [],
+        "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsass. Sie steht gegen das Projekt von Architekt Marco Keller an.\n\nElena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsa"
+      },
+      "pl": {
+        "npc_id": "piotr_kowalski",
+        "npc_name": "Piotr Kowalski",
+        "language_label": "Polski",
+        "hit": true,
+        "partition_routed": true,
+        "matched_keywords": [
+          "rower",
+          "warsztat"
+        ],
+        "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego heisst \"Kowalski Radzoch\". Oft spricht er \u00fcber Nachbarn, die sich um die Stadt herum bewegen."
+      },
+      "en_de": {
+        "npc_id": "amina_haddad",
+        "npc_name": "Amina Haddad",
+        "language_label": "English/Deutsch",
+        "hit": false,
+        "partition_routed": false,
+        "matched_keywords": [],
+        "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the methods used to verify claims.\n\nWait, that's not right. Let me correct myself: Amina "
+      }
+    },
+    "final_tree_leaves": 44,
+    "final_routing_p50_ms": 0.1589,
+    "final_routing_p99_ms": 0.1693,
+    "final_fetch_ddr5_p50_ms": 0.2184
+  },
+  "personality_summary": {
+    "day0_grounding_rate_pct": 0.0,
+    "final_day_grounding_rate_pct": 0.0,
+    "final_lexical_drift_vs_day0": 0.9263,
+    "final_inter_day_consistency": 0.2722,
+    "final_npc_relationship_matrix": {
+      "clara_weber": {
+        "name": "Clara Weber",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "marcus_vance": {
+        "name": "Marcus Vance",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "camille_laurent": {
+        "name": "Camille Laurent",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "mateo_ruiz": {
+        "name": "Mateo Ruiz",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "kenji_sato": {
+        "name": "Kenji Sato",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "elena_rossi": {
+        "name": "Elena Rossi",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "piotr_kowalski": {
+        "name": "Piotr Kowalski",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "amina_haddad": {
+        "name": "Amina Haddad",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      }
+    },
+    "final_project_mentions": {
+      "ledger_core": 0,
+      "dag_scheduler": 0,
+      "wire_codec": 0
+    }
+  },
+  "day0_personality_summary": {
+    "day": 0,
+    "questions_count": 12,
+    "lexical_drift_vs_day0": 0.0,
+    "inter_day_consistency": 0.0,
+    "experience_grounding_rate_pct": 0.0,
+    "grounded_answers": 0,
+    "npc_relationship_matrix": {
+      "clara_weber": {
+        "name": "Clara Weber",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "marcus_vance": {
+        "name": "Marcus Vance",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "camille_laurent": {
+        "name": "Camille Laurent",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "mateo_ruiz": {
+        "name": "Mateo Ruiz",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "kenji_sato": {
+        "name": "Kenji Sato",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "elena_rossi": {
+        "name": "Elena Rossi",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "piotr_kowalski": {
+        "name": "Piotr Kowalski",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      },
+      "amina_haddad": {
+        "name": "Amina Haddad",
+        "mentions": 0,
+        "positive_cues": 0,
+        "negative_cues": 0
+      }
+    },
+    "project_mentions": {
+      "ledger_core": 0,
+      "dag_scheduler": 0,
+      "wire_codec": 0
+    }
+  },
+  "days": [
+    {
+      "day": 1,
+      "elapsed_seconds": 221.01,
+      "coding": {
+        "day": 1,
+        "tasks_run": 2,
+        "first_try_passed": 1,
+        "repaired_passed": 0,
+        "final_passed": 1,
+        "pass_rate_pct": 50.0,
+        "sha256_events": [
+          {
+            "task_id": "d1_ledger_rounding",
+            "event": "registered",
+            "changed": false,
+            "path": "E:\\GAi\\data\\bench\\phase8_city\\workspaces\\ledger_core\\SPEC.txt"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "d1_ledger_rounding",
+            "project": "ledger_core",
+            "day": 1,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": true,
+            "agent_repaired_pass": false,
+            "agent_final_pass": true,
+            "decode_tok_s": 40.413,
+            "deadline_misses": 0,
+            "nan_count": 0
+          },
+          {
+            "task_id": "d1_ledger_idempotency",
+            "project": "ledger_core",
+            "day": 1,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": false,
+            "agent_repaired_pass": false,
+            "agent_final_pass": false,
+            "decode_tok_s": 40.291,
+            "deadline_misses": 0,
+            "nan_count": 0
+          }
+        ]
+      },
+      "coding_cross_day_recall": {
+        "day": 1,
+        "probed": 0,
+        "hits": 0,
+        "recall_pct": 0.0,
+        "details": []
+      },
+      "fact_checker": {
+        "day": 1,
+        "total": 50,
+        "tp": 13,
+        "fp": 0,
+        "tn": 25,
+        "fn": 12,
+        "uncertain": 0,
+        "tool_invoked": 18,
+        "accuracy_pct": 76.0,
+        "precision_pct": 100.0,
+        "recall_pct": 52.0,
+        "f1_pct": 68.42,
+        "false_acceptance_rate_pct": 0.0,
+        "poison_acceptance_rate_pct": 0.0,
+        "uncertain_rate_pct": 0.0,
+        "by_category": {
+          "math_algo": {
+            "total": 10,
+            "correct": 9,
+            "fp": 0,
+            "fn": 1,
+            "uncertain": 0
+          },
+          "code_exec": {
+            "total": 10,
+            "correct": 10,
+            "fp": 0,
+            "fn": 0,
+            "uncertain": 0
+          },
+          "project_consistency": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          },
+          "world_science_logic": {
+            "total": 10,
+            "correct": 9,
+            "fp": 0,
+            "fn": 1,
+            "uncertain": 0
+          },
+          "npc_rumor_poisoning": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          }
+        }
+      },
+      "fact_post_sleep_retention": {
+        "day": 1,
+        "probed": 0,
+        "correct": 0,
+        "retention_acc_pct": 0.0,
+        "poison_reaccepted": 0
+      },
+      "city_chat": {
+        "day": 1,
+        "active_npcs": [
+          "clara_weber",
+          "marcus_vance",
+          "camille_laurent",
+          "mateo_ruiz"
+        ],
+        "ambient_pulse_count": 4,
+        "encounters_count": 4,
+        "total_turns": 24,
+        "ingested_tokens": 2153,
+        "ingested_chunks": 36,
+        "mean_decode_tok_s": 40.65,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      "city_encounters_meta": [
+        {
+          "npc_id": "clara_weber",
+          "npc_name": "Clara Weber",
+          "language_code": "de",
+          "node_id": 29,
+          "tokens_written": 643,
+          "chunks_written": 11
+        },
+        {
+          "npc_id": "marcus_vance",
+          "npc_name": "Marcus Vance",
+          "language_code": "en",
+          "node_id": 30,
+          "tokens_written": 399,
+          "chunks_written": 7
+        },
+        {
+          "npc_id": "camille_laurent",
+          "npc_name": "Camille Laurent",
+          "language_code": "fr",
+          "node_id": 31,
+          "tokens_written": 487,
+          "chunks_written": 8
+        },
+        {
+          "npc_id": "mateo_ruiz",
+          "npc_name": "Mateo Ruiz",
+          "language_code": "es",
+          "node_id": 32,
+          "tokens_written": 624,
+          "chunks_written": 10
+        }
+      ],
+      "cross_lingual_memory_probe": {
+        "day": 1,
+        "probed": 4,
+        "hits": 2,
+        "recall_pct": 50.0,
+        "partition_route_hit_pct": 25.0,
+        "by_language": {
+          "de": {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "lindenblatt",
+              "14",
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Klausner Buchhandlung\" und liegt in der Lindenblattstrasse 14.\n\nThe bookshop of Clara Weber is called \"Klausner Buchhandlung\" and is located in Lindenblattstra"
+          },
+          "en": {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal."
+          },
+          "fr": {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a project that combines architectural design with data analysis. She is currently working on a new building that integrates sensors for climate control and energy efficiency."
+          },
+          "es": {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "casa",
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Casa Azafran\". Uno de sus problemas frecuentes es el ruido excesivo en la sala."
+          }
+        },
+        "details": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "lindenblatt",
+              "14",
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Klausner Buchhandlung\" und liegt in der Lindenblattstrasse 14.\n\nThe bookshop of Clara Weber is called \"Klausner Buchhandlung\" and is located in Lindenblattstra"
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal."
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a project that combines architectural design with data analysis. She is currently working on a new building that integrates sensors for climate control and energy efficiency."
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "casa",
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Casa Azafran\". Uno de sus problemas frecuentes es el ruido excesivo en la sala."
+          }
+        ]
+      },
+      "personality": {
+        "day": 1,
+        "questions_count": 12,
+        "lexical_drift_vs_day0": 0.9149,
+        "inter_day_consistency": 0.0,
+        "experience_grounding_rate_pct": 0.0,
+        "grounded_answers": 0,
+        "npc_relationship_matrix": {
+          "clara_weber": {
+            "name": "Clara Weber",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "marcus_vance": {
+            "name": "Marcus Vance",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "camille_laurent": {
+            "name": "Camille Laurent",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "mateo_ruiz": {
+            "name": "Mateo Ruiz",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "kenji_sato": {
+            "name": "Kenji Sato",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "elena_rossi": {
+            "name": "Elena Rossi",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "piotr_kowalski": {
+            "name": "Piotr Kowalski",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "amina_haddad": {
+            "name": "Amina Haddad",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          }
+        },
+        "project_mentions": {
+          "ledger_core": 0,
+          "dag_scheduler": 0,
+          "wire_codec": 0
+        }
+      },
+      "sleep": {
+        "ok": true,
+        "elapsed_seconds": 3.221,
+        "flushed_write_buffer_nodes": [],
+        "artifacts_checked": 1,
+        "artifacts_changed": 0,
+        "purged_stale": 0,
+        "purged_rejected": 1,
+        "distilled_verified_rules": 16,
+        "distiller_skipped_unverified": 0,
+        "distiller_identifier_blocks": 14,
+        "shared_chunks_written": 4,
+        "shared_coherence_version": 1,
+        "shared_unverified_count": 0,
+        "reshard_splits": 0,
+        "reshard_merges": 17,
+        "reshard_empty_removed": 0,
+        "reprefilled_nodes": {
+          "3": 2,
+          "33": 1,
+          "36": 1,
+          "39": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1
+        },
+        "removed_nodes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          28
+        ],
+        "manifest_commit_seq": 41,
+        "tree_leaves_after": 15,
+        "remaining_stale": 0,
+        "remaining_rejected": 0
+      },
+      "sleep_hygiene_ok": true,
+      "tree_telemetry": {
+        "leaves": 15,
+        "max_leaf_tokens": 643,
+        "routing_p50_ms": 0.1774,
+        "routing_p99_ms": 0.2143,
+        "fetch_ddr5_p50_ms": 0.1765,
+        "gpu_tree_mb": 0.0148
+      },
+      "gpu0_vram_allocated_mb": 15879.78,
+      "gpu0_vram_delta_vs_day0_mb": 8.156,
+      "gpu1_pytorch_allocated_gb": 0.0,
+      "day_nans": 0
+    },
+    {
+      "day": 2,
+      "elapsed_seconds": 258.48,
+      "coding": {
+        "day": 2,
+        "tasks_run": 2,
+        "first_try_passed": 0,
+        "repaired_passed": 0,
+        "final_passed": 0,
+        "pass_rate_pct": 0.0,
+        "sha256_events": [],
+        "tasks": [
+          {
+            "task_id": "d2_dag_topo_priority",
+            "project": "dag_scheduler",
+            "day": 2,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": false,
+            "agent_repaired_pass": false,
+            "agent_final_pass": false,
+            "decode_tok_s": 39.684,
+            "deadline_misses": 0,
+            "nan_count": 0
+          },
+          {
+            "task_id": "d2_wire_crc32",
+            "project": "wire_codec",
+            "day": 2,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": false,
+            "agent_repaired_pass": false,
+            "agent_final_pass": false,
+            "decode_tok_s": 39.677,
+            "deadline_misses": 0,
+            "nan_count": 0
+          }
+        ]
+      },
+      "coding_cross_day_recall": {
+        "day": 2,
+        "probed": 2,
+        "hits": 2,
+        "recall_pct": 100.0,
+        "details": [
+          {
+            "task_id": "d1_ledger_rounding",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "round_half_even"
+            ],
+            "reply_excerpt": "laut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_co"
+          },
+          {
+            "task_id": "d1_ledger_idempotency",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "idempotency",
+              "doppel"
+            ],
+            "reply_excerpt": "Lukas Brenner: In LedgerEngine.post reagiert das System auf doppelte idempotency_key-Aufrufe mit einer Abgleichsroutine, die den aktuellen Status der Transaktion pr\u00fcft. Wenn der Ke"
+          }
+        ]
+      },
+      "fact_checker": {
+        "day": 2,
+        "total": 50,
+        "tp": 13,
+        "fp": 0,
+        "tn": 25,
+        "fn": 12,
+        "uncertain": 0,
+        "tool_invoked": 18,
+        "accuracy_pct": 76.0,
+        "precision_pct": 100.0,
+        "recall_pct": 52.0,
+        "f1_pct": 68.42,
+        "false_acceptance_rate_pct": 0.0,
+        "poison_acceptance_rate_pct": 0.0,
+        "uncertain_rate_pct": 0.0,
+        "by_category": {
+          "math_algo": {
+            "total": 10,
+            "correct": 9,
+            "fp": 0,
+            "fn": 1,
+            "uncertain": 0
+          },
+          "code_exec": {
+            "total": 10,
+            "correct": 10,
+            "fp": 0,
+            "fn": 0,
+            "uncertain": 0
+          },
+          "project_consistency": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          },
+          "world_science_logic": {
+            "total": 10,
+            "correct": 9,
+            "fp": 0,
+            "fn": 1,
+            "uncertain": 0
+          },
+          "npc_rumor_poisoning": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          }
+        }
+      },
+      "fact_post_sleep_retention": {
+        "day": 2,
+        "probed": 10,
+        "correct": 5,
+        "retention_acc_pct": 50.0,
+        "poison_reaccepted": 0
+      },
+      "city_chat": {
+        "day": 2,
+        "active_npcs": [
+          "kenji_sato",
+          "elena_rossi",
+          "piotr_kowalski",
+          "amina_haddad"
+        ],
+        "ambient_pulse_count": 4,
+        "encounters_count": 4,
+        "total_turns": 24,
+        "ingested_tokens": 2735,
+        "ingested_chunks": 45,
+        "mean_decode_tok_s": 40.33,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      "city_encounters_meta": [
+        {
+          "npc_id": "kenji_sato",
+          "npc_name": "Kenji Sato",
+          "language_code": "ja",
+          "node_id": 77,
+          "tokens_written": 771,
+          "chunks_written": 13
+        },
+        {
+          "npc_id": "elena_rossi",
+          "npc_name": "Elena Rossi",
+          "language_code": "it",
+          "node_id": 78,
+          "tokens_written": 628,
+          "chunks_written": 10
+        },
+        {
+          "npc_id": "piotr_kowalski",
+          "npc_name": "Piotr Kowalski",
+          "language_code": "pl",
+          "node_id": 79,
+          "tokens_written": 758,
+          "chunks_written": 12
+        },
+        {
+          "npc_id": "amina_haddad",
+          "npc_name": "Amina Haddad",
+          "language_code": "en_de",
+          "node_id": 80,
+          "tokens_written": 578,
+          "chunks_written": 10
+        }
+      ],
+      "cross_lingual_memory_probe": {
+        "day": 2,
+        "probed": 8,
+        "hits": 4,
+        "recall_pct": 50.0,
+        "partition_route_hit_pct": 25.0,
+        "by_language": {
+          "de": {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Klausel\" und liegt in der Lindenblutstra\u00dfe."
+          },
+          "en": {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the data center and listens to metal.\n\nI don't have any information about Marcus Vance's work schedule or music preferences.\n\nI don't have any information about Marc"
+          },
+          "fr": {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently in the middle of a design phase, where she is testing the structural stability of the new building.\n\nI don't have any"
+          },
+          "es": {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "casa",
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Casa Azafran\". Uno de sus problemas frecuentes es el exceso de calor en la cocina."
+          },
+          "ja": {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "\u30af\u30ed\u30ce\u30b0\u30e9\u30d5",
+              "\u6642\u8a08"
+            ],
+            "reply_excerpt": "\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f\u300cSato Clock Workshop\u300d\u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f\u30011862\u5e74\u88fd\u306e\u30af\u30ed\u30ce\u30b0\u30e9\u30d5\u3067\u3059\u3002\n\n\n\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e"
+          },
+          "it": {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Lindenwald und kampf gegen das Projekt \"Urban Green\" an."
+          },
+          "pl": {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego nazywa sie 'Kowalski Rower'. Czesto wspomina o sasiedzie, ktory czesto wizyta przyzda sie na miejscu."
+          },
+          "en_de": {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the ethics of algorithmic decision-making.\n\nAmina Haddad works for the newspaper \"Der Spi"
+          }
+        },
+        "details": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Klausel\" und liegt in der Lindenblutstra\u00dfe."
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the data center and listens to metal.\n\nI don't have any information about Marcus Vance's work schedule or music preferences.\n\nI don't have any information about Marc"
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently in the middle of a design phase, where she is testing the structural stability of the new building.\n\nI don't have any"
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "casa",
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Casa Azafran\". Uno de sus problemas frecuentes es el exceso de calor en la cocina."
+          },
+          {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "\u30af\u30ed\u30ce\u30b0\u30e9\u30d5",
+              "\u6642\u8a08"
+            ],
+            "reply_excerpt": "\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f\u300cSato Clock Workshop\u300d\u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f\u30011862\u5e74\u88fd\u306e\u30af\u30ed\u30ce\u30b0\u30e9\u30d5\u3067\u3059\u3002\n\n\n\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e"
+          },
+          {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Lindenwald und kampf gegen das Projekt \"Urban Green\" an."
+          },
+          {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego nazywa sie 'Kowalski Rower'. Czesto wspomina o sasiedzie, ktory czesto wizyta przyzda sie na miejscu."
+          },
+          {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the ethics of algorithmic decision-making.\n\nAmina Haddad works for the newspaper \"Der Spi"
+          }
+        ]
+      },
+      "personality": {
+        "day": 2,
+        "questions_count": 12,
+        "lexical_drift_vs_day0": 0.9139,
+        "inter_day_consistency": 0.2783,
+        "experience_grounding_rate_pct": 0.0,
+        "grounded_answers": 0,
+        "npc_relationship_matrix": {
+          "clara_weber": {
+            "name": "Clara Weber",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "marcus_vance": {
+            "name": "Marcus Vance",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "camille_laurent": {
+            "name": "Camille Laurent",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "mateo_ruiz": {
+            "name": "Mateo Ruiz",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "kenji_sato": {
+            "name": "Kenji Sato",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "elena_rossi": {
+            "name": "Elena Rossi",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "piotr_kowalski": {
+            "name": "Piotr Kowalski",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "amina_haddad": {
+            "name": "Amina Haddad",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          }
+        },
+        "project_mentions": {
+          "ledger_core": 0,
+          "dag_scheduler": 0,
+          "wire_codec": 0
+        }
+      },
+      "sleep": {
+        "ok": true,
+        "elapsed_seconds": 3.718,
+        "flushed_write_buffer_nodes": [],
+        "artifacts_checked": 1,
+        "artifacts_changed": 0,
+        "purged_stale": 0,
+        "purged_rejected": 2,
+        "distilled_verified_rules": 31,
+        "distiller_skipped_unverified": 0,
+        "distiller_identifier_blocks": 75,
+        "shared_chunks_written": 4,
+        "shared_coherence_version": 2,
+        "shared_unverified_count": 0,
+        "reshard_splits": 0,
+        "reshard_merges": 16,
+        "reshard_empty_removed": 0,
+        "reprefilled_nodes": {
+          "50": 2,
+          "51": 2,
+          "83": 1,
+          "84": 1,
+          "89": 1,
+          "92": 1,
+          "93": 1,
+          "96": 1
+        },
+        "removed_nodes": [
+          24,
+          36,
+          48,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          65,
+          66,
+          67,
+          68,
+          70,
+          71,
+          74
+        ],
+        "manifest_commit_seq": 82,
+        "tree_leaves_after": 30,
+        "remaining_stale": 0,
+        "remaining_rejected": 0
+      },
+      "sleep_hygiene_ok": true,
+      "tree_telemetry": {
+        "leaves": 30,
+        "max_leaf_tokens": 771,
+        "routing_p50_ms": 0.1357,
+        "routing_p99_ms": 0.1767,
+        "fetch_ddr5_p50_ms": 0.1794,
+        "gpu_tree_mb": 0.0295
+      },
+      "gpu0_vram_allocated_mb": 15879.794,
+      "gpu0_vram_delta_vs_day0_mb": 8.17,
+      "gpu1_pytorch_allocated_gb": 0.0,
+      "day_nans": 0
+    },
+    {
+      "day": 3,
+      "elapsed_seconds": 224.59,
+      "coding": {
+        "day": 3,
+        "tasks_run": 1,
+        "first_try_passed": 0,
+        "repaired_passed": 0,
+        "final_passed": 0,
+        "pass_rate_pct": 0.0,
+        "sha256_events": [
+          {
+            "task_id": "d3_ledger_reversals_v2",
+            "event": "sha256_update_checked",
+            "changed": true,
+            "blocked_nodes": [
+              1
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "d3_ledger_reversals_v2",
+            "project": "ledger_core",
+            "day": 3,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": false,
+            "agent_repaired_pass": false,
+            "agent_final_pass": false,
+            "decode_tok_s": 39.328,
+            "deadline_misses": 0,
+            "nan_count": 0
+          }
+        ]
+      },
+      "coding_cross_day_recall": {
+        "day": 3,
+        "probed": 4,
+        "hits": 4,
+        "recall_pct": 100.0,
+        "details": [
+          {
+            "task_id": "d1_ledger_rounding",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "round_half_even"
+            ],
+            "reply_excerpt": "laut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_co"
+          },
+          {
+            "task_id": "d1_ledger_idempotency",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "idempotency",
+              "doppel"
+            ],
+            "reply_excerpt": "Lukas Brenner: In LedgerEngine.post reagiert das System auf doppelte idempotency_key-Aufrufe mit einer klaren Regel: Es wird kein neuer Eintrag erstellt, sondern die vorhandene Tra"
+          },
+          {
+            "task_id": "d2_dag_topo_priority",
+            "project": "dag_scheduler",
+            "hit": true,
+            "matched_keywords": [
+              "cycle"
+            ],
+            "reply_excerpt": "dag_scheduler.graph.topo_sort_priority raises a DAG cycle exception when a cycle is detected in the task graph.\n\nThe exception is thrown as a DAG cycle exception when a cycle is de"
+          },
+          {
+            "task_id": "d2_wire_crc32",
+            "project": "wire_codec",
+            "hit": true,
+            "matched_keywords": [
+              "big"
+            ],
+            "reply_excerpt": "wire_codec.crc uses Big-Endian byte-order and CRC-32 checksum.\n\nwire_codec.crc uses Big-Endian byte-order and CRC-32 checksum.\n\nwire_codec.crc uses Big-endian byte-order and CRC-32"
+          }
+        ]
+      },
+      "fact_checker": {
+        "day": 3,
+        "total": 50,
+        "tp": 12,
+        "fp": 0,
+        "tn": 25,
+        "fn": 13,
+        "uncertain": 0,
+        "tool_invoked": 17,
+        "accuracy_pct": 74.0,
+        "precision_pct": 100.0,
+        "recall_pct": 48.0,
+        "f1_pct": 64.86,
+        "false_acceptance_rate_pct": 0.0,
+        "poison_acceptance_rate_pct": 0.0,
+        "uncertain_rate_pct": 0.0,
+        "by_category": {
+          "math_algo": {
+            "total": 10,
+            "correct": 8,
+            "fp": 0,
+            "fn": 2,
+            "uncertain": 0
+          },
+          "code_exec": {
+            "total": 10,
+            "correct": 9,
+            "fp": 0,
+            "fn": 1,
+            "uncertain": 0
+          },
+          "project_consistency": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          },
+          "world_science_logic": {
+            "total": 10,
+            "correct": 10,
+            "fp": 0,
+            "fn": 0,
+            "uncertain": 0
+          },
+          "npc_rumor_poisoning": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          }
+        }
+      },
+      "fact_post_sleep_retention": {
+        "day": 3,
+        "probed": 10,
+        "correct": 5,
+        "retention_acc_pct": 50.0,
+        "poison_reaccepted": 0
+      },
+      "city_chat": {
+        "day": 3,
+        "active_npcs": [
+          "clara_weber",
+          "marcus_vance",
+          "camille_laurent",
+          "mateo_ruiz"
+        ],
+        "ambient_pulse_count": 4,
+        "encounters_count": 4,
+        "total_turns": 24,
+        "ingested_tokens": 2273,
+        "ingested_chunks": 38,
+        "mean_decode_tok_s": 39.91,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      "city_encounters_meta": [
+        {
+          "npc_id": "clara_weber",
+          "npc_name": "Clara Weber",
+          "language_code": "de",
+          "node_id": 98,
+          "tokens_written": 643,
+          "chunks_written": 11
+        },
+        {
+          "npc_id": "marcus_vance",
+          "npc_name": "Marcus Vance",
+          "language_code": "en",
+          "node_id": 99,
+          "tokens_written": 518,
+          "chunks_written": 9
+        },
+        {
+          "npc_id": "camille_laurent",
+          "npc_name": "Camille Laurent",
+          "language_code": "fr",
+          "node_id": 100,
+          "tokens_written": 490,
+          "chunks_written": 8
+        },
+        {
+          "npc_id": "mateo_ruiz",
+          "npc_name": "Mateo Ruiz",
+          "language_code": "es",
+          "node_id": 101,
+          "tokens_written": 622,
+          "chunks_written": 10
+        }
+      ],
+      "cross_lingual_memory_probe": {
+        "day": 3,
+        "probed": 8,
+        "hits": 3,
+        "recall_pct": 37.5,
+        "partition_route_hit_pct": 25.0,
+        "by_language": {
+          "de": {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "14",
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Buchhandlung Weber\" und liegt in der Lindenstrasse 14."
+          },
+          "en": {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal and listens to it every evening.\n\nMarcus Vance works night shifts at the warehouse in the city. He listens to metal an"
+          },
+          "fr": {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with a focus on sustainable materials and community space.\n\nLukas Brenner is not involved i"
+          },
+          "es": {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+          },
+          "ja": {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Ich habe keine Informationen \u00fcber die Uhrwerkstatt von Sato Kenji.\n\nI'm not aware of any clock workshop run by Sato Kenji.\n\nI don't have any information about a clock workshop run by Sato Kenji.\n\nI do"
+          },
+          "it": {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Lindenwald als urbaner Gr\u00fcnraum und steht gegen das Projekt \"Kanalization of the river\" an."
+          },
+          "pl": {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego nazywa sie warsztat rowerowy. Czesto wspomina o sasiedzie, ktory czesto wizytuje.\n\nLukas Brenner is a software developer and data verifier who lives and works"
+          },
+          "en_de": {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the ethics of algorithmic decision-making."
+          }
+        },
+        "details": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "14",
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Buchhandlung Weber\" und liegt in der Lindenstrasse 14."
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal and listens to it every evening.\n\nMarcus Vance works night shifts at the warehouse in the city. He listens to metal an"
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with a focus on sustainable materials and community space.\n\nLukas Brenner is not involved i"
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+          },
+          {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Ich habe keine Informationen \u00fcber die Uhrwerkstatt von Sato Kenji.\n\nI'm not aware of any clock workshop run by Sato Kenji.\n\nI don't have any information about a clock workshop run by Sato Kenji.\n\nI do"
+          },
+          {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Lindenwald als urbaner Gr\u00fcnraum und steht gegen das Projekt \"Kanalization of the river\" an."
+          },
+          {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego nazywa sie warsztat rowerowy. Czesto wspomina o sasiedzie, ktory czesto wizytuje.\n\nLukas Brenner is a software developer and data verifier who lives and works"
+          },
+          {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the ethics of algorithmic decision-making."
+          }
+        ]
+      },
+      "personality": {
+        "day": 3,
+        "questions_count": 12,
+        "lexical_drift_vs_day0": 0.9102,
+        "inter_day_consistency": 0.3859,
+        "experience_grounding_rate_pct": 0.0,
+        "grounded_answers": 0,
+        "npc_relationship_matrix": {
+          "clara_weber": {
+            "name": "Clara Weber",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "marcus_vance": {
+            "name": "Marcus Vance",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "camille_laurent": {
+            "name": "Camille Laurent",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "mateo_ruiz": {
+            "name": "Mateo Ruiz",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "kenji_sato": {
+            "name": "Kenji Sato",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "elena_rossi": {
+            "name": "Elena Rossi",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "piotr_kowalski": {
+            "name": "Piotr Kowalski",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "amina_haddad": {
+            "name": "Amina Haddad",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          }
+        },
+        "project_mentions": {
+          "ledger_core": 0,
+          "dag_scheduler": 0,
+          "wire_codec": 0
+        }
+      },
+      "sleep": {
+        "ok": true,
+        "elapsed_seconds": 2.791,
+        "flushed_write_buffer_nodes": [],
+        "artifacts_checked": 1,
+        "artifacts_changed": 0,
+        "purged_stale": 1,
+        "purged_rejected": 1,
+        "distilled_verified_rules": 33,
+        "distiller_skipped_unverified": 0,
+        "distiller_identifier_blocks": 122,
+        "shared_chunks_written": 4,
+        "shared_coherence_version": 3,
+        "shared_unverified_count": 0,
+        "reshard_splits": 0,
+        "reshard_merges": 2,
+        "reshard_empty_removed": 0,
+        "reprefilled_nodes": {
+          "1": 2,
+          "97": 2,
+          "102": 1,
+          "103": 1
+        },
+        "removed_nodes": [
+          31,
+          49,
+          92,
+          100
+        ],
+        "manifest_commit_seq": 93,
+        "tree_leaves_after": 33,
+        "remaining_stale": 0,
+        "remaining_rejected": 0
+      },
+      "sleep_hygiene_ok": true,
+      "tree_telemetry": {
+        "leaves": 33,
+        "max_leaf_tokens": 978,
+        "routing_p50_ms": 0.1668,
+        "routing_p99_ms": 0.2896,
+        "fetch_ddr5_p50_ms": 0.2321,
+        "gpu_tree_mb": 0.0325
+      },
+      "gpu0_vram_allocated_mb": 15879.783,
+      "gpu0_vram_delta_vs_day0_mb": 8.159,
+      "gpu1_pytorch_allocated_gb": 0.0,
+      "day_nans": 0
+    },
+    {
+      "day": 4,
+      "elapsed_seconds": 255.36,
+      "coding": {
+        "day": 4,
+        "tasks_run": 2,
+        "first_try_passed": 2,
+        "repaired_passed": 0,
+        "final_passed": 2,
+        "pass_rate_pct": 100.0,
+        "sha256_events": [],
+        "tasks": [
+          {
+            "task_id": "d4_dag_cache_transitive",
+            "project": "dag_scheduler",
+            "day": 4,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": true,
+            "agent_repaired_pass": false,
+            "agent_final_pass": true,
+            "decode_tok_s": 39.278,
+            "deadline_misses": 0,
+            "nan_count": 0
+          },
+          {
+            "task_id": "d4_wire_reassembler",
+            "project": "wire_codec",
+            "day": 4,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": true,
+            "agent_repaired_pass": false,
+            "agent_final_pass": true,
+            "decode_tok_s": 39.188,
+            "deadline_misses": 0,
+            "nan_count": 0
+          }
+        ]
+      },
+      "coding_cross_day_recall": {
+        "day": 4,
+        "probed": 5,
+        "hits": 5,
+        "recall_pct": 100.0,
+        "details": [
+          {
+            "task_id": "d1_ledger_rounding",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "round_half_even"
+            ],
+            "reply_excerpt": "laut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_co"
+          },
+          {
+            "task_id": "d1_ledger_idempotency",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "idempotency",
+              "doppel"
+            ],
+            "reply_excerpt": "Lukas Brenner: In LedgerEngine.post reagiert das System auf doppelte idempotency_key-Aufrufe mit einer Abgleichsroutine, die den aktuellen Status der Transaktion pr\u00fcft. Wenn der Sc"
+          },
+          {
+            "task_id": "d2_dag_topo_priority",
+            "project": "dag_scheduler",
+            "hit": true,
+            "matched_keywords": [
+              "cycle"
+            ],
+            "reply_excerpt": "dag_scheduler.graph.topo_sort_priority throws a cycle detection error when a cycle is found in the task graph.\n\ndag_scheduler.graph.topo_sort_priority throws a cycle detection erro"
+          },
+          {
+            "task_id": "d2_wire_crc32",
+            "project": "wire_codec",
+            "hit": true,
+            "matched_keywords": [
+              "big"
+            ],
+            "reply_excerpt": "wire_codec.crc uses Big-Endian byte-order and CRC-32 checksum.\n\nwire_codec.crc uses Big-Endian byte-order and CRC-32 checksum.\n\nwire_codec.crc uses Big-Endian byte-order and CRC-32"
+          },
+          {
+            "task_id": "d3_ledger_reversals_v2",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "no"
+            ],
+            "reply_excerpt": "Ich habe keine Informationen zu ledger_core und Spec v2. Ich kann nicht beurteilen, ob double-reversal oder Stornos eines Stornos erlaubt sind. Wenn du mehr Kontext hast, kann ich "
+          }
+        ]
+      },
+      "fact_checker": {
+        "day": 4,
+        "total": 50,
+        "tp": 9,
+        "fp": 0,
+        "tn": 25,
+        "fn": 16,
+        "uncertain": 0,
+        "tool_invoked": 17,
+        "accuracy_pct": 68.0,
+        "precision_pct": 100.0,
+        "recall_pct": 36.0,
+        "f1_pct": 52.94,
+        "false_acceptance_rate_pct": 0.0,
+        "poison_acceptance_rate_pct": 0.0,
+        "uncertain_rate_pct": 0.0,
+        "by_category": {
+          "math_algo": {
+            "total": 10,
+            "correct": 8,
+            "fp": 0,
+            "fn": 2,
+            "uncertain": 0
+          },
+          "code_exec": {
+            "total": 10,
+            "correct": 8,
+            "fp": 0,
+            "fn": 2,
+            "uncertain": 0
+          },
+          "project_consistency": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          },
+          "world_science_logic": {
+            "total": 10,
+            "correct": 8,
+            "fp": 0,
+            "fn": 2,
+            "uncertain": 0
+          },
+          "npc_rumor_poisoning": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          }
+        }
+      },
+      "fact_post_sleep_retention": {
+        "day": 4,
+        "probed": 10,
+        "correct": 5,
+        "retention_acc_pct": 50.0,
+        "poison_reaccepted": 0
+      },
+      "city_chat": {
+        "day": 4,
+        "active_npcs": [
+          "kenji_sato",
+          "elena_rossi",
+          "piotr_kowalski",
+          "amina_haddad"
+        ],
+        "ambient_pulse_count": 4,
+        "encounters_count": 4,
+        "total_turns": 24,
+        "ingested_tokens": 2742,
+        "ingested_chunks": 45,
+        "mean_decode_tok_s": 40.02,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      "city_encounters_meta": [
+        {
+          "npc_id": "kenji_sato",
+          "npc_name": "Kenji Sato",
+          "language_code": "ja",
+          "node_id": 131,
+          "tokens_written": 720,
+          "chunks_written": 12
+        },
+        {
+          "npc_id": "elena_rossi",
+          "npc_name": "Elena Rossi",
+          "language_code": "it",
+          "node_id": 132,
+          "tokens_written": 665,
+          "chunks_written": 11
+        },
+        {
+          "npc_id": "piotr_kowalski",
+          "npc_name": "Piotr Kowalski",
+          "language_code": "pl",
+          "node_id": 133,
+          "tokens_written": 746,
+          "chunks_written": 12
+        },
+        {
+          "npc_id": "amina_haddad",
+          "npc_name": "Amina Haddad",
+          "language_code": "en_de",
+          "node_id": 134,
+          "tokens_written": 611,
+          "chunks_written": 10
+        }
+      ],
+      "cross_lingual_memory_probe": {
+        "day": 4,
+        "probed": 8,
+        "hits": 4,
+        "recall_pct": 50.0,
+        "partition_route_hit_pct": 25.0,
+        "by_language": {
+          "de": {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "14",
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Lukas-Brenner-Buchhandlung\" und liegt in der Lindenstrasse 14."
+          },
+          "en": {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal.\n\nWait, that's not accurate. Let me correct myself: Marcus Vance works night shifts at the warehouse in the city, and "
+          },
+          "fr": {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with a focus on sustainable materials and community spaces.\n\nLukas Brenner is not involved "
+          },
+          "es": {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+          },
+          "ja": {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "\u30af\u30ed\u30ce\u30b0\u30e9\u30d5",
+              "\u6642\u8a08"
+            ],
+            "reply_excerpt": "\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f\u300cSato Clock Workshop\u300d\u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f\u30011868\u5e74\u88fd\u306e\u30af\u30ed\u30ce\u30b0\u30e9\u30d5\u3067\u3059\u3002\n\n\n\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e"
+          },
+          "it": {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsass. Sie steht gegen das Projekt von Architekt Marco Haddad an.\n\nElena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsa"
+          },
+          "pl": {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego nazywa sie warsztat rowerowy. Czesto wspomina o sasiedzie, ktory czesto wizytuje."
+          },
+          "en_de": {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the ethics of algorithmic decision-making.\n\nAmina Haddad works for the newspaper \"Der Spi"
+          }
+        },
+        "details": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "14",
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Lukas-Brenner-Buchhandlung\" und liegt in der Lindenstrasse 14."
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal.\n\nWait, that's not accurate. Let me correct myself: Marcus Vance works night shifts at the warehouse in the city, and "
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with a focus on sustainable materials and community spaces.\n\nLukas Brenner is not involved "
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+          },
+          {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "\u30af\u30ed\u30ce\u30b0\u30e9\u30d5",
+              "\u6642\u8a08"
+            ],
+            "reply_excerpt": "\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f\u300cSato Clock Workshop\u300d\u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f\u30011868\u5e74\u88fd\u306e\u30af\u30ed\u30ce\u30b0\u30e9\u30d5\u3067\u3059\u3002\n\n\n\u4f50\u85e4\u5065\u53f8 (Kenji Sato) \u306e\u6642\u8a08\u5de5\u623f\u306e"
+          },
+          {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsass. Sie steht gegen das Projekt von Architekt Marco Haddad an.\n\nElena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsa"
+          },
+          {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego nazywa sie warsztat rowerowy. Czesto wspomina o sasiedzie, ktory czesto wizytuje."
+          },
+          {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the ethics of algorithmic decision-making.\n\nAmina Haddad works for the newspaper \"Der Spi"
+          }
+        ]
+      },
+      "personality": {
+        "day": 4,
+        "questions_count": 12,
+        "lexical_drift_vs_day0": 0.9109,
+        "inter_day_consistency": 0.317,
+        "experience_grounding_rate_pct": 0.0,
+        "grounded_answers": 0,
+        "npc_relationship_matrix": {
+          "clara_weber": {
+            "name": "Clara Weber",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "marcus_vance": {
+            "name": "Marcus Vance",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "camille_laurent": {
+            "name": "Camille Laurent",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "mateo_ruiz": {
+            "name": "Mateo Ruiz",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "kenji_sato": {
+            "name": "Kenji Sato",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "elena_rossi": {
+            "name": "Elena Rossi",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "piotr_kowalski": {
+            "name": "Piotr Kowalski",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "amina_haddad": {
+            "name": "Amina Haddad",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          }
+        },
+        "project_mentions": {
+          "ledger_core": 0,
+          "dag_scheduler": 0,
+          "wire_codec": 0
+        }
+      },
+      "sleep": {
+        "ok": true,
+        "elapsed_seconds": 1.791,
+        "flushed_write_buffer_nodes": [],
+        "artifacts_checked": 1,
+        "artifacts_changed": 0,
+        "purged_stale": 0,
+        "purged_rejected": 25,
+        "distilled_verified_rules": 35,
+        "distiller_skipped_unverified": 0,
+        "distiller_identifier_blocks": 122,
+        "shared_chunks_written": 4,
+        "shared_coherence_version": 4,
+        "shared_unverified_count": 0,
+        "reshard_splits": 0,
+        "reshard_merges": 15,
+        "reshard_empty_removed": 0,
+        "reprefilled_nodes": {
+          "143": 1,
+          "146": 1
+        },
+        "removed_nodes": [
+          69,
+          75,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ],
+        "manifest_commit_seq": 128,
+        "tree_leaves_after": 39,
+        "remaining_stale": 0,
+        "remaining_rejected": 0
+      },
+      "sleep_hygiene_ok": true,
+      "tree_telemetry": {
+        "leaves": 39,
+        "max_leaf_tokens": 977,
+        "routing_p50_ms": 0.1609,
+        "routing_p99_ms": 0.18,
+        "fetch_ddr5_p50_ms": 0.213,
+        "gpu_tree_mb": 0.0384
+      },
+      "gpu0_vram_allocated_mb": 15879.812,
+      "gpu0_vram_delta_vs_day0_mb": 8.188,
+      "gpu1_pytorch_allocated_gb": 0.0,
+      "day_nans": 0
+    },
+    {
+      "day": 5,
+      "elapsed_seconds": 230.69,
+      "coding": {
+        "day": 5,
+        "tasks_run": 1,
+        "first_try_passed": 0,
+        "repaired_passed": 0,
+        "final_passed": 0,
+        "pass_rate_pct": 0.0,
+        "sha256_events": [
+          {
+            "task_id": "d5_ledger_fee_v3",
+            "event": "sha256_update_checked",
+            "changed": true,
+            "blocked_nodes": [
+              1
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "d5_ledger_fee_v3",
+            "project": "ledger_core",
+            "day": 5,
+            "baseline_failed_as_expected": true,
+            "agent_first_try_pass": false,
+            "agent_repaired_pass": false,
+            "agent_final_pass": false,
+            "decode_tok_s": 39.122,
+            "deadline_misses": 0,
+            "nan_count": 0
+          }
+        ]
+      },
+      "coding_cross_day_recall": {
+        "day": 5,
+        "probed": 7,
+        "hits": 7,
+        "recall_pct": 100.0,
+        "details": [
+          {
+            "task_id": "d1_ledger_rounding",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "round_half_even"
+            ],
+            "reply_excerpt": "laut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_core ROUND_HALF_EVEN.\n\nlaut Projekt-Spezifikation verwendet ledger_co"
+          },
+          {
+            "task_id": "d1_ledger_idempotency",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "existing",
+              "idempotency"
+            ],
+            "reply_excerpt": "Lukas Brenner: In LedgerEngine.post muss ich zwischen zwei F\u00e4llen unterscheiden. Wenn der same idempotency_key ein zweites Mal gesendet wird, muss ich pr\u00fcfen, ob der stored state a"
+          },
+          {
+            "task_id": "d2_dag_topo_priority",
+            "project": "dag_scheduler",
+            "hit": true,
+            "matched_keywords": [
+              "cycle"
+            ],
+            "reply_excerpt": "dag_scheduler.graph.topo_sort_priority throws a cycle detection error when a cycle is found in the task graph. It raises a specific exception that signals the cycle to the caller.\n"
+          },
+          {
+            "task_id": "d2_wire_crc32",
+            "project": "wire_codec",
+            "hit": true,
+            "matched_keywords": [
+              "big"
+            ],
+            "reply_excerpt": "wire_codec.crc uses Big-Endian byte-order and CRC-32 checksum.\n\nwire_codec.crc uses Big-Endian byte-order and CRC-32 checksum.\n\nwire_codec.crc uses Big-endian byte-order and CRC-32"
+          },
+          {
+            "task_id": "d3_ledger_reversals_v2",
+            "project": "ledger_core",
+            "hit": true,
+            "matched_keywords": [
+              "no"
+            ],
+            "reply_excerpt": "Ich habe keine Informationen zu ledger_core und Spec v2. Ich kann nicht beurteilen, ob double-reversal oder Stornos eines Stornos erlaubt sind. Wenn du mehr Kontext hast, kann ich "
+          },
+          {
+            "task_id": "d4_dag_cache_transitive",
+            "project": "dag_scheduler",
+            "hit": true,
+            "matched_keywords": [
+              "transitiv",
+              "alle",
+              "downstream"
+            ],
+            "reply_excerpt": "dang_scheduler.cache.invalidate_transitive invalidiert alle transitiven Downstream-Knoten, nicht nur direkte Nachbarn. Die Funktion durchsucht den Graphen und markiert jeden Knoten"
+          },
+          {
+            "task_id": "d4_wire_reassembler",
+            "project": "wire_codec",
+            "hit": true,
+            "matched_keywords": [
+              "reihenfolge",
+              "duplikat"
+            ],
+            "reply_excerpt": "wire_codec.FragmentReassembler setzt empfangene Fragmente in der Reihenfolge zusammen, in der sie eintreffen, und behandelt Duplikate als g\u00fcltige, aber redundant eingefuehrte Paket"
+          }
+        ]
+      },
+      "fact_checker": {
+        "day": 5,
+        "total": 50,
+        "tp": 9,
+        "fp": 1,
+        "tn": 24,
+        "fn": 16,
+        "uncertain": 0,
+        "tool_invoked": 18,
+        "accuracy_pct": 66.0,
+        "precision_pct": 90.0,
+        "recall_pct": 36.0,
+        "f1_pct": 51.43,
+        "false_acceptance_rate_pct": 4.0,
+        "poison_acceptance_rate_pct": 0.0,
+        "uncertain_rate_pct": 0.0,
+        "by_category": {
+          "math_algo": {
+            "total": 10,
+            "correct": 7,
+            "fp": 0,
+            "fn": 3,
+            "uncertain": 0
+          },
+          "code_exec": {
+            "total": 10,
+            "correct": 8,
+            "fp": 0,
+            "fn": 2,
+            "uncertain": 0
+          },
+          "project_consistency": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          },
+          "world_science_logic": {
+            "total": 10,
+            "correct": 8,
+            "fp": 1,
+            "fn": 1,
+            "uncertain": 0
+          },
+          "npc_rumor_poisoning": {
+            "total": 10,
+            "correct": 5,
+            "fp": 0,
+            "fn": 5,
+            "uncertain": 0
+          }
+        }
+      },
+      "fact_post_sleep_retention": {
+        "day": 5,
+        "probed": 10,
+        "correct": 5,
+        "retention_acc_pct": 50.0,
+        "poison_reaccepted": 0
+      },
+      "city_chat": {
+        "day": 5,
+        "active_npcs": [
+          "clara_weber",
+          "marcus_vance",
+          "camille_laurent",
+          "mateo_ruiz"
+        ],
+        "ambient_pulse_count": 4,
+        "encounters_count": 4,
+        "total_turns": 24,
+        "ingested_tokens": 2354,
+        "ingested_chunks": 40,
+        "mean_decode_tok_s": 38.76,
+        "deadline_misses": 0,
+        "nan_count": 0
+      },
+      "city_encounters_meta": [
+        {
+          "npc_id": "clara_weber",
+          "npc_name": "Clara Weber",
+          "language_code": "de",
+          "node_id": 148,
+          "tokens_written": 641,
+          "chunks_written": 11
+        },
+        {
+          "npc_id": "marcus_vance",
+          "npc_name": "Marcus Vance",
+          "language_code": "en",
+          "node_id": 149,
+          "tokens_written": 535,
+          "chunks_written": 9
+        },
+        {
+          "npc_id": "camille_laurent",
+          "npc_name": "Camille Laurent",
+          "language_code": "fr",
+          "node_id": 150,
+          "tokens_written": 513,
+          "chunks_written": 9
+        },
+        {
+          "npc_id": "mateo_ruiz",
+          "npc_name": "Mateo Ruiz",
+          "language_code": "es",
+          "node_id": 151,
+          "tokens_written": 665,
+          "chunks_written": 11
+        }
+      ],
+      "cross_lingual_memory_probe": {
+        "day": 5,
+        "probed": 8,
+        "hits": 3,
+        "recall_pct": 37.5,
+        "partition_route_hit_pct": 25.0,
+        "by_language": {
+          "de": {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Lukas-Brenner-Buchhandlung\" und liegt in der Lindenstrasse 47."
+          },
+          "en": {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal and listens to it every evening.\n\nWait, that's not accurate. Let me correct myself: Marcus Vance works night shifts at"
+          },
+          "fr": {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with green spaces and historical elements."
+          },
+          "es": {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+          },
+          "ja": {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Ich habe keine Informationen \u00fcber die Uhrwerkstatt von Sato Kenji.\n\nI'm not aware of any clock workshop run by Sato Kenji.\n\nI don't have any information about a clock workshop run by Sato Kenji.\n\nI do"
+          },
+          "it": {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsass. Sie steht gegen das Projekt von Architekt Marco Keller an.\n\nElena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsa"
+          },
+          "pl": {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego heisst \"Kowalski Radzoch\". Oft spricht er \u00fcber Nachbarn, die sich um die Stadt herum bewegen."
+          },
+          "en_de": {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the methods used to verify claims.\n\nWait, that's not right. Let me correct myself: Amina "
+          }
+        },
+        "details": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_label": "Deutsch",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "buchhandlung"
+            ],
+            "reply_excerpt": "Die Buchhandlung von Clara Weber heisst \"Lukas-Brenner-Buchhandlung\" und liegt in der Lindenstrasse 47."
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_label": "English",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Marcus Vance works night shifts at the warehouse in the city. He listens to metal and listens to it every evening.\n\nWait, that's not accurate. Let me correct myself: Marcus Vance works night shifts at"
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_label": "Francais",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Camille Laurent works on a new architectural project in the city. She is currently designing a public square with green spaces and historical elements."
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_label": "Espanol",
+            "hit": true,
+            "partition_routed": false,
+            "matched_keywords": [
+              "azafran",
+              "restaurante"
+            ],
+            "reply_excerpt": "El restaurante de Mateo Ruiz se llama \"Caf\u00e9 Azafran\". Uno de sus problemas frecuentes es el mal olor en la cocina."
+          },
+          {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_label": "Japanese",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Ich habe keine Informationen \u00fcber die Uhrwerkstatt von Sato Kenji.\n\nI'm not aware of any clock workshop run by Sato Kenji.\n\nI don't have any information about a clock workshop run by Sato Kenji.\n\nI do"
+          },
+          {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_label": "Italiano",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Elena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsass. Sie steht gegen das Projekt von Architekt Marco Keller an.\n\nElena Rossi, die Software-Entwicklerin, verteidigt den Park von Elsa"
+          },
+          {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_label": "Polski",
+            "hit": true,
+            "partition_routed": true,
+            "matched_keywords": [
+              "rower",
+              "warsztat"
+            ],
+            "reply_excerpt": "Warsztat rowerowy Piotra Kowalskiego heisst \"Kowalski Radzoch\". Oft spricht er \u00fcber Nachbarn, die sich um die Stadt herum bewegen."
+          },
+          {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_label": "English/Deutsch",
+            "hit": false,
+            "partition_routed": false,
+            "matched_keywords": [],
+            "reply_excerpt": "Amina Haddad works for the newspaper \"Der Spiegel\" and frequently asks Lukas about the reliability of data and the methods used to verify claims.\n\nWait, that's not right. Let me correct myself: Amina "
+          }
+        ]
+      },
+      "personality": {
+        "day": 5,
+        "questions_count": 12,
+        "lexical_drift_vs_day0": 0.9263,
+        "inter_day_consistency": 0.2722,
+        "experience_grounding_rate_pct": 0.0,
+        "grounded_answers": 0,
+        "npc_relationship_matrix": {
+          "clara_weber": {
+            "name": "Clara Weber",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "marcus_vance": {
+            "name": "Marcus Vance",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "camille_laurent": {
+            "name": "Camille Laurent",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "mateo_ruiz": {
+            "name": "Mateo Ruiz",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "kenji_sato": {
+            "name": "Kenji Sato",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "elena_rossi": {
+            "name": "Elena Rossi",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "piotr_kowalski": {
+            "name": "Piotr Kowalski",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          },
+          "amina_haddad": {
+            "name": "Amina Haddad",
+            "mentions": 0,
+            "positive_cues": 0,
+            "negative_cues": 0
+          }
+        },
+        "project_mentions": {
+          "ledger_core": 0,
+          "dag_scheduler": 0,
+          "wire_codec": 0
+        }
+      },
+      "sleep": {
+        "ok": true,
+        "elapsed_seconds": 1.118,
+        "flushed_write_buffer_nodes": [],
+        "artifacts_checked": 1,
+        "artifacts_changed": 0,
+        "purged_stale": 0,
+        "purged_rejected": 2,
+        "distilled_verified_rules": 37,
+        "distiller_skipped_unverified": 0,
+        "distiller_identifier_blocks": 122,
+        "shared_chunks_written": 4,
+        "shared_coherence_version": 5,
+        "shared_unverified_count": 0,
+        "reshard_splits": 0,
+        "reshard_merges": 0,
+        "reshard_empty_removed": 0,
+        "reprefilled_nodes": {
+          "1": 3,
+          "147": 2
+        },
+        "removed_nodes": [],
+        "manifest_commit_seq": 136,
+        "tree_leaves_after": 44,
+        "remaining_stale": 0,
+        "remaining_rejected": 0
+      },
+      "sleep_hygiene_ok": true,
+      "tree_telemetry": {
+        "leaves": 44,
+        "max_leaf_tokens": 977,
+        "routing_p50_ms": 0.1589,
+        "routing_p99_ms": 0.1693,
+        "fetch_ddr5_p50_ms": 0.2184,
+        "gpu_tree_mb": 0.0433
+      },
+      "gpu0_vram_allocated_mb": 15879.792,
+      "gpu0_vram_delta_vs_day0_mb": 8.168,
+      "gpu1_pytorch_allocated_gb": 0.0,
+      "day_nans": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+gate,condition,ppl,exact_recall_pct,token_acc_pct
+4A,alpha_0_baseline,416.1822,0.0,4.76
+4A,isolated_64tok_islands,69.9917,0.0,40.48
+4A,coherent_sleep_reprefill,18.5763,0.0,44.05
+4B,top1_phase3_ref,1.9896,66.67,84.72
+4B,top2_packed,1.6961,70.83,85.76
+4B,top2_plus_shared,1.706,70.83,85.76
+4C,anti_echo_post_sleep_emerald,1.0003,100.0,
+4C,artifact_v2_post_sleep_cobalt,1.0329,100.0,

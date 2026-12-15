@@ -1,0 +1,6 @@
+day,coding_pass_rate_pct,coding_cross_day_recall_pct,fact_accuracy_pct,fact_f1_pct,fact_false_accept_pct,fact_post_sleep_retention_pct,npc_cross_lingual_recall_pct,npc_partition_route_hit_pct,personality_drift_vs_day0,personality_consistency,personality_grounding_pct,tree_leaves,routing_p50_ms,fetch_ddr5_p50_ms,decode_tok_s,sleep_hygiene_ok,gpu0_vram_delta_mb
+1,50.0,0.0,76.0,68.42,0.0,0.0,50.0,25.0,0.9149,0.0,0.0,15,0.1774,0.1765,40.65,True,8.156
+2,0.0,100.0,76.0,68.42,0.0,50.0,50.0,25.0,0.9139,0.2783,0.0,30,0.1357,0.1794,40.33,True,8.17
+3,0.0,100.0,74.0,64.86,0.0,50.0,37.5,25.0,0.9102,0.3859,0.0,33,0.1668,0.2321,39.91,True,8.159
+4,100.0,100.0,68.0,52.94,0.0,50.0,50.0,25.0,0.9109,0.317,0.0,39,0.1609,0.213,40.02,True,8.188
+5,0.0,100.0,66.0,51.43,4.0,50.0,37.5,25.0,0.9263,0.2722,0.0,44,0.1589,0.2184,38.76,True,8.168

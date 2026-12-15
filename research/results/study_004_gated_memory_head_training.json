@@ -1,0 +1,477 @@
+{
+  "study_id": "STUDY-004",
+  "phase": 3,
+  "timestamp_utc": "2026-12-14T16:42:28Z",
+  "git_commit": "no-git",
+  "config_hash": "543d9acb947dfc0a",
+  "seed": 42,
+  "cli_command": "E:\\GAi\\scripts\\run_gates.py --phase 3",
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "transformers": "5.27.1",
+    "cpu_logical": 32,
+    "ram_total_gb": 63.22,
+    "ram_available_gb": 41.87,
+    "disk_path": "E:\\GAi",
+    "disk_free_gb": 252.06,
+    "disk_total_gb": 1907.71,
+    "torch_cuda": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_bytes": 16581553152,
+        "reserved_bytes": 16655581184,
+        "peak_allocated_bytes": 18690115584,
+        "allocated_gb": 15.4428,
+        "reserved_gb": 15.5117,
+        "peak_allocated_gb": 17.4065,
+        "free_gb": 6.9883,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0,
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "peak_allocated_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ],
+    "nvidia_smi": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "memory_used_mib": 18129,
+        "memory_free_mib": 6194,
+        "memory_total_mib": 24576,
+        "driver_version": "610.47"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_used_mib": 138,
+        "memory_free_mib": 22093,
+        "memory_total_mib": 22528,
+        "driver_version": "610.47"
+      }
+    ]
+  },
+  "ok": true,
+  "gates": {
+    "unit_tests_ok": true,
+    "zero_nans": true,
+    "weight_hash_unchanged": true,
+    "zero_leakage_verified": true,
+    "ppl_drop_vs_zero_ok": true,
+    "ppl_drop_vs_random_ok": true,
+    "exact_recall_ok": true,
+    "router_top1_ok": true,
+    "entropy_no_collapse_ok": true,
+    "jitter_reduced_ok": true,
+    "live_cuda_graph_ok": true,
+    "gpu1_zero_gb": true
+  },
+  "nan_count": 0,
+  "unit_tests": {
+    "ok": true,
+    "returncode": 0,
+    "passed": 32,
+    "failed": 0,
+    "seconds": 7.653,
+    "summary_tail": [
+      "tests\\test_tree_reshard.py ....                                          [100%]",
+      "",
+      "============================= 32 passed in 6.59s =============================="
+    ]
+  },
+  "dataset": {
+    "seed": 202603,
+    "domains": [
+      "api_config",
+      "deployment_ops",
+      "finance_ledger",
+      "hardware_regs",
+      "bio_protocol",
+      "network_sec"
+    ],
+    "train_episodes": 72,
+    "val_episodes": 18,
+    "test_episodes": 24,
+    "distractor_episodes": 12,
+    "held_out_pool_partitions": 36,
+    "zero_leakage": {
+      "zero_leakage_verified": true,
+      "episodes_checked": 126,
+      "entity_overlap": 0,
+      "answer_value_overlap": 0,
+      "prompt_injection_leaks": 0
+    },
+    "total_nvme_chunks": 126,
+    "total_nvme_bytes": 17031168
+  },
+  "training": {
+    "epochs_completed": 6,
+    "optimizer_steps": 108,
+    "nan_rollbacks": 0,
+    "collapse_blocks": 0,
+    "backbone_hash_before": "c5f98258032fa3e3b4283c0d69873b18",
+    "backbone_hash_after": "c5f98258032fa3e3b4283c0d69873b18",
+    "weight_hash_unchanged": true,
+    "final_alphas": {
+      "12": 0.21556,
+      "16": -0.00801,
+      "20": 0.31322,
+      "24": 0.42501
+    },
+    "final_tanh_alphas": {
+      "12": 0.21228,
+      "16": -0.00801,
+      "20": 0.30337,
+      "24": 0.40114
+    },
+    "best_val_ppl": 1.1072,
+    "checkpoint_saved": true,
+    "checkpoint_path": "E:\\GAi\\data\\prod\\checkpoints\\phase3_memory.pt",
+    "peak_gpu0_vram_gb": 17.0416,
+    "gpu1_allocated_gb": 0.0,
+    "train_seconds": 256.88,
+    "history": [
+      {
+        "epoch": 0,
+        "train_loss": 12.4366,
+        "train_lm_loss": 12.4366,
+        "train_route_loss": 0.0,
+        "val_ppl": 251856.1243,
+        "val_oracle_ppl": 257962.4137,
+        "val_exact_recall_pct": 0.0,
+        "val_oracle_recall_pct": 0.0,
+        "val_router_top1_acc": 0.7778,
+        "val_normalized_entropy": 0.8834,
+        "val_load_balance": 1.1016,
+        "alphas": {
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "24": 0.0
+        },
+        "tanh_alphas": {
+          "12": 0.0,
+          "16": 0.0,
+          "20": 0.0,
+          "24": 0.0
+        },
+        "nan_rollbacks": 0
+      },
+      {
+        "epoch": 1,
+        "train_loss": 8.2771,
+        "train_lm_loss": 5.247,
+        "train_route_loss": 1.5767,
+        "val_ppl": 1.2414,
+        "val_oracle_ppl": 1.2411,
+        "val_exact_recall_pct": 88.89,
+        "val_oracle_recall_pct": 88.89,
+        "val_router_top1_acc": 1.0,
+        "val_normalized_entropy": 1.0,
+        "val_load_balance": 1.0,
+        "alphas": {
+          "12": 0.2224,
+          "16": -0.16223,
+          "20": 0.30439,
+          "24": 0.26817
+        },
+        "tanh_alphas": {
+          "12": 0.21881,
+          "16": -0.16082,
+          "20": 0.29532,
+          "24": 0.26192
+        },
+        "nan_rollbacks": 0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6852,
+        "train_lm_loss": 0.176,
+        "train_route_loss": 0.2737,
+        "val_ppl": 1.1536,
+        "val_oracle_ppl": 1.1572,
+        "val_exact_recall_pct": 88.89,
+        "val_oracle_recall_pct": 88.89,
+        "val_router_top1_acc": 1.0,
+        "val_normalized_entropy": 1.0,
+        "val_load_balance": 1.0,
+        "alphas": {
+          "12": 0.266,
+          "16": -0.08511,
+          "20": 0.35782,
+          "24": 0.39816
+        },
+        "tanh_alphas": {
+          "12": 0.2599,
+          "16": -0.08491,
+          "20": 0.34329,
+          "24": 0.37837
+        },
+        "nan_rollbacks": 0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.413,
+        "train_lm_loss": 0.0159,
+        "train_route_loss": 0.1032,
+        "val_ppl": 1.1072,
+        "val_oracle_ppl": 1.1079,
+        "val_exact_recall_pct": 94.44,
+        "val_oracle_recall_pct": 94.44,
+        "val_router_top1_acc": 1.0,
+        "val_normalized_entropy": 1.0,
+        "val_load_balance": 1.0,
+        "alphas": {
+          "12": 0.21556,
+          "16": -0.00801,
+          "20": 0.31322,
+          "24": 0.42501
+        },
+        "tanh_alphas": {
+          "12": 0.21228,
+          "16": -0.00801,
+          "20": 0.30337,
+          "24": 0.40114
+        },
+        "nan_rollbacks": 0
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2633,
+        "train_lm_loss": 0.0013,
+        "train_route_loss": 0.0327,
+        "val_ppl": 1.2115,
+        "val_oracle_ppl": 1.211,
+        "val_exact_recall_pct": 94.44,
+        "val_oracle_recall_pct": 94.44,
+        "val_router_top1_acc": 1.0,
+        "val_normalized_entropy": 1.0,
+        "val_load_balance": 1.0,
+        "alphas": {
+          "12": 0.16787,
+          "16": 0.02541,
+          "20": 0.30032,
+          "24": 0.42767
+        },
+        "tanh_alphas": {
+          "12": 0.16631,
+          "16": 0.02541,
+          "20": 0.2916,
+          "24": 0.40337
+        },
+        "nan_rollbacks": 0
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2399,
+        "train_lm_loss": 0.0002,
+        "train_route_loss": 0.0181,
+        "val_ppl": 1.2104,
+        "val_oracle_ppl": 1.2117,
+        "val_exact_recall_pct": 94.44,
+        "val_oracle_recall_pct": 94.44,
+        "val_router_top1_acc": 1.0,
+        "val_normalized_entropy": 1.0,
+        "val_load_balance": 1.0,
+        "alphas": {
+          "12": 0.16211,
+          "16": 0.02855,
+          "20": 0.29907,
+          "24": 0.42794
+        },
+        "tanh_alphas": {
+          "12": 0.1607,
+          "16": 0.02854,
+          "20": 0.29046,
+          "24": 0.4036
+        },
+        "nan_rollbacks": 0
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.2366,
+        "train_lm_loss": 0.0002,
+        "train_route_loss": 0.0161,
+        "val_ppl": 1.2032,
+        "val_oracle_ppl": 1.2027,
+        "val_exact_recall_pct": 94.44,
+        "val_oracle_recall_pct": 94.44,
+        "val_router_top1_acc": 1.0,
+        "val_normalized_entropy": 1.0,
+        "val_load_balance": 1.0,
+        "alphas": {
+          "12": 0.1619,
+          "16": 0.02791,
+          "20": 0.29912,
+          "24": 0.42797
+        },
+        "tanh_alphas": {
+          "12": 0.1605,
+          "16": 0.0279,
+          "20": 0.29051,
+          "24": 0.40362
+        },
+        "nan_rollbacks": 0
+      }
+    ]
+  },
+  "ablation_4way": {
+    "A_zero_init": {
+      "mode": "zero_init",
+      "episodes": 24,
+      "mean_ce_loss": 9.4567,
+      "ppl": 12793.1257,
+      "token_accuracy_pct": 17.36,
+      "exact_recall_pct": 0.0,
+      "exact_recall_count": 0,
+      "by_fact_type": {
+        "semantic_word": {
+          "count": 12,
+          "exact_recall_pct": 0.0,
+          "mean_ppl": 1513736.734
+        },
+        "alnum_code": {
+          "count": 12,
+          "exact_recall_pct": 0.0,
+          "mean_ppl": 2448.03
+        }
+      },
+      "router_top1_acc": 0.9583,
+      "router_top3_acc": 1.0,
+      "jitter_switch_rate": 0.2495,
+      "entropy_nats": 3.1203,
+      "normalized_entropy": 0.8707,
+      "active_partitions": 23,
+      "total_partitions": 36,
+      "load_balance_factor": 1.3962
+    },
+    "B_oracle": {
+      "mode": "oracle",
+      "episodes": 24,
+      "mean_ce_loss": 0.3012,
+      "ppl": 1.3514,
+      "token_accuracy_pct": 86.81,
+      "exact_recall_pct": 70.83,
+      "exact_recall_count": 17,
+      "by_fact_type": {
+        "semantic_word": {
+          "count": 12,
+          "exact_recall_pct": 58.33,
+          "mean_ppl": 2.11
+        },
+        "alnum_code": {
+          "count": 12,
+          "exact_recall_pct": 83.33,
+          "mean_ppl": 1.114
+        }
+      },
+      "router_top1_acc": 0.9583,
+      "router_top3_acc": 1.0,
+      "jitter_switch_rate": 0.2495,
+      "entropy_nats": 3.1203,
+      "normalized_entropy": 0.8707,
+      "active_partitions": 23,
+      "total_partitions": 36,
+      "load_balance_factor": 1.3962
+    },
+    "C_end2end": {
+      "mode": "end2end",
+      "episodes": 24,
+      "mean_ce_loss": 0.7031,
+      "ppl": 2.0201,
+      "token_accuracy_pct": 84.72,
+      "exact_recall_pct": 66.67,
+      "exact_recall_count": 16,
+      "by_fact_type": {
+        "semantic_word": {
+          "count": 12,
+          "exact_recall_pct": 58.33,
+          "mean_ppl": 2.089
+        },
+        "alnum_code": {
+          "count": 12,
+          "exact_recall_pct": 75.0,
+          "mean_ppl": 1353.12
+        }
+      },
+      "router_top1_acc": 0.9583,
+      "router_top3_acc": 1.0,
+      "jitter_switch_rate": 0.2495,
+      "entropy_nats": 3.1203,
+      "normalized_entropy": 0.8707,
+      "active_partitions": 23,
+      "total_partitions": 36,
+      "load_balance_factor": 1.3962
+    },
+    "D_random": {
+      "mode": "random",
+      "episodes": 24,
+      "mean_ce_loss": 13.2327,
+      "ppl": 558307.5091,
+      "token_accuracy_pct": 13.89,
+      "exact_recall_pct": 0.0,
+      "exact_recall_count": 0,
+      "by_fact_type": {
+        "semantic_word": {
+          "count": 12,
+          "exact_recall_pct": 0.0,
+          "mean_ppl": 114712595.002
+        },
+        "alnum_code": {
+          "count": 12,
+          "exact_recall_pct": 0.0,
+          "mean_ppl": 416325.548
+        }
+      },
+      "router_top1_acc": 0.9583,
+      "router_top3_acc": 1.0,
+      "jitter_switch_rate": 0.2495,
+      "entropy_nats": 3.1203,
+      "normalized_entropy": 0.8707,
+      "active_partitions": 23,
+      "total_partitions": 36,
+      "load_balance_factor": 1.3962
+    },
+    "deltas": {
+      "ppl_drop_end2end_vs_zero_pct": 99.98,
+      "ppl_drop_end2end_vs_random_pct": 100.0,
+      "ppl_drop_oracle_vs_zero_pct": 99.99,
+      "untrained_router_jitter_rate": 0.7485,
+      "untrained_router_top1_acc": 0.0,
+      "trained_router_jitter_rate": 0.2495,
+      "jitter_reduction_pct": 66.67
+    }
+  },
+  "live_inference": {
+    "capture_seconds": 1.353,
+    "baseline_phase0_tok_s": 41.266,
+    "trained_bridge_tok_s": 40.044,
+    "overhead_vs_phase0_pct": 2.96,
+    "min_required_tok_s": 37.965,
+    "speed_generated_tokens": 64,
+    "deadline_misses": 0,
+    "nan_count": 0,
+    "gpu0_allocated_gb": 17.2114,
+    "gpu1_allocated_gb": 0.0,
+    "trained_live_tokens": 119,
+    "trained_live_switches": 6,
+    "trained_live_swaps": 7,
+    "trained_live_distinct_partitions": 5,
+    "trained_live_jitter_per_100tok": 5.04,
+    "phase2_untrained_switches": 74,
+    "phase2_untrained_tokens": 159,
+    "phase2_untrained_jitter_per_100tok": 46.54
+  }
+}

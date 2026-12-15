@@ -1,0 +1,29 @@
+{
+  "study_id": "STUDY-004",
+  "run_label": "run1_stale_centroid_collapse",
+  "phase": 3,
+  "timestamp_utc": "2026-12-14T16:34:24Z",
+  "cli_command": "E:\\GAi\\scripts\\run_gates.py --phase 3",
+  "ok": false,
+  "root_cause": "Stale detached epoch-start centroid bank (base_centroids) + single-episode load-balancing loss caused contrastive representation collapse of MoE2LibrarianRouter (train_route_loss -> 4.260 ~= ln(72), val normalized_entropy collapsed 0.493 -> 0.000..0.376). Collapse Guard correctly blocked all 8 checkpoint commits. Meanwhile 4x GatedMemoryHead converged cleanly without NaNs (train_lm 6.297 -> 0.346, val recall matched 100% of correctly routed partitions: 6/6 in E1, 3/3 in E4-E6, 2/2 in E8).",
+  "unit_tests_passed": 32,
+  "unit_tests_failed": 0,
+  "gpu0_load_gb": 15.359,
+  "gpu1_load_gb": 0.0,
+  "untrained_router_jitter_switch_rate": 0.7485,
+  "untrained_router_top1_acc": 0.0,
+  "collapse_blocks": 8,
+  "nan_rollbacks": 0,
+  "checkpoint_saved": false,
+  "epoch_history": [
+    {"epoch": 0, "val_ppl": 254361.091, "val_exact_recall_pct": 0.0, "val_router_top1_acc": 0.222, "val_normalized_entropy": 0.410},
+    {"epoch": 1, "train_lm_loss": 6.297, "train_route_loss": 2.576, "val_ppl": 3034.425, "val_exact_recall_pct": 33.33, "val_router_top1_acc": 0.3333, "val_normalized_entropy": 0.4932, "active_partitions": 6},
+    {"epoch": 2, "train_lm_loss": 1.669, "train_route_loss": 3.584, "val_ppl": 19536.639, "val_exact_recall_pct": 5.56, "val_router_top1_acc": 0.0556, "val_normalized_entropy": 0.1207, "active_partitions": 2},
+    {"epoch": 3, "train_lm_loss": 1.216, "train_route_loss": 3.813, "val_ppl": 2866.672, "val_exact_recall_pct": 0.0, "val_router_top1_acc": 0.0556, "val_normalized_entropy": 0.0, "active_partitions": 1},
+    {"epoch": 4, "train_lm_loss": 0.673, "train_route_loss": 3.882, "val_ppl": 14420.160, "val_exact_recall_pct": 16.67, "val_router_top1_acc": 0.1667, "val_normalized_entropy": 0.3761, "active_partitions": 4},
+    {"epoch": 5, "train_lm_loss": 0.727, "train_route_loss": 4.084, "val_ppl": 4405.634, "val_exact_recall_pct": 16.67, "val_router_top1_acc": 0.1667, "val_normalized_entropy": 0.3002, "active_partitions": 3},
+    {"epoch": 6, "train_lm_loss": 0.578, "train_route_loss": 4.160, "val_ppl": 6686.119, "val_exact_recall_pct": 16.67, "val_router_top1_acc": 0.1667, "val_normalized_entropy": 0.3499, "active_partitions": 3},
+    {"epoch": 7, "train_lm_loss": 0.695, "train_route_loss": 4.224, "val_ppl": 4362.425, "val_exact_recall_pct": 5.56, "val_router_top1_acc": 0.0556, "val_normalized_entropy": 0.2366, "active_partitions": 3},
+    {"epoch": 8, "train_lm_loss": 0.346, "train_route_loss": 4.260, "val_ppl": 8173.918, "val_exact_recall_pct": 11.11, "val_router_top1_acc": 0.1111, "val_normalized_entropy": 0.3231, "active_partitions": 3}
+  ]
+}

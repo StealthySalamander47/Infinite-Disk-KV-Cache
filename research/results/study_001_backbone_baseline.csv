@@ -1,0 +1,8 @@
+metric,value,unit,passed
+weight_load_seconds,7.448,s,True
+gpu1_allocated_gb,0.0,GiB,True
+decode_128_tok_s,41.266,tok/s,True
+decode_65488_tok_s,25.418,tok/s,True
+prefix_24k_gpu_hit_speedup,131.651,x,True
+prefix_24k_cpu_hit_speedup,104.459,x,True
+prefix_extra_vram_bytes,0,bytes,True

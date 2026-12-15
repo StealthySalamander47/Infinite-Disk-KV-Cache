@@ -1,0 +1,15 @@
+metric,before,after,passed
+10m_exact_recall_pct,85.0,85.0,True
+10m_router_r2_pct,100.0,100.0,True
+10m_live_decode_tok_s,41.633,40.179,True
+token_gate_recall_mean,1.0,0.8892,True
+token_gate_irrelevant_mean,1.0,0.137,True
+ja_echo_rate_pct,100.0,0.0,True
+npc_routing_day5_pct,25.0,75.0,True
+npc_text_recall_day5_pct,37.5,75.0,True
+fact_checker_f1_pct,61.54,79.19,True
+fact_checker_far_pct,0.8,0.0,True
+coding_first_try_pct,37.5,50.0,False
+coding_final_pass_pct,37.5,75.0,False
+personality_grounding_day5_pct,0.0,33.33,True
+personality_inter_day_pct,27.22,27.71,True

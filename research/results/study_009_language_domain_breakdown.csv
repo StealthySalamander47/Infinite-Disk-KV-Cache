@@ -1,0 +1,14 @@
+group,name,metric_a,metric_b,detail
+language,de:Clara Weber,1,1,buchhandlung
+language,en:Marcus Vance,0,0,
+language,fr:Camille Laurent,0,0,
+language,es:Mateo Ruiz,1,0,azafran;restaurante
+language,ja:Kenji Sato,0,0,
+language,it:Elena Rossi,0,0,
+language,pl:Piotr Kowalski,1,1,rower;warsztat
+language,en_de:Amina Haddad,0,0,
+fact_category,math_algo,82.0,0,correct=41/50
+fact_category,code_exec,90.0,0,correct=45/50
+fact_category,project_consistency,50.0,0,correct=25/50
+fact_category,world_science_logic,88.0,1,correct=44/50
+fact_category,npc_rumor_poisoning,50.0,0,correct=25/50

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you reference this technical report, methodology, or empirical study results, please cite it using the metadata below."
+type: dataset
+title: "Infinite-Disk-KV-Cache: MoE-Coupled Hierarchical 3-Tier Selective-Layer Disk-KV Memory for Frozen Sparse Language Models"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: Apache-2.0
+url: "https://github.com/StealthySalamander47/Infinite-Disk-KV-Cache"
+authors:
+  - name: "StealthySalamander47"
+abstract: >-
+  Infinite-Disk-KV-Cache decouples parametric reasoning in a frozen sparse
+  Mixture-of-Experts backbone (MiniCPM5-15B-A2.5B, moe8) from long-term KV
+  memory via a selective 4-layer INT8 3-tier Disk-KV hierarchy (GPU VRAM
+  centroid tree and fixed 8 MiB double-buffer, pinned DDR5 warm tier, and
+  crash-safe NVMe shards), early MoE-coupled lookahead routing, zero-initialized
+  GatedMemoryHead cross-attention with learned per-token relevance gating,
+  coherent offline sleep re-prefill, and quarantine-backed epistemic hygiene.
+  Verified across ten empirical gate studies (STUDY-001 through STUDY-010:
+  79/79 gates PASS across Phases 0-8, 15/16 gates PASS for Phase 9 RC,
+  94/95 total, 76/76 invariant tests, 0 NaNs).
+keywords:
+  - kv-cache
+  - disk-kv
+  - mixture-of-experts
+  - long-term-memory
+  - continual-learning
+  - sparse-language-models
+  - selective-layer-quantization
+  - epistemic-hygiene
+preferred-citation:
+  type: report
+  title: "Infinite-Disk-KV-Cache: MoE-Coupled Hierarchical 3-Tier Selective-Layer Disk-KV Memory for Frozen Sparse Language Models"
+  authors:
+    - name: "StealthySalamander47"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  url: "https://github.com/StealthySalamander47/Infinite-Disk-KV-Cache"
+  notes: "Git freeze tag v1.0-paper-freeze; all empirical metrics verified 1:1 against research/results/study_001..010*.json."

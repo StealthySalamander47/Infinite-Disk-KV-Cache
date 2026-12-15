@@ -1,0 +1,3530 @@
+{
+  "study_id": "STUDY-010",
+  "phase": 9,
+  "timestamp_utc": "2026-12-15T19:15:57Z",
+  "git_commit": "199571f66c7f",
+  "config_hash": "1d86eacda7b30cd4",
+  "seed": 202609,
+  "cli_command": "scripts\\run_gates.py --phase 9 --config configs\\runtime.yaml --benchmarks configs\\benchmarks.yaml",
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "transformers": "5.27.1",
+    "cpu_logical": 32,
+    "ram_total_gb": 63.22,
+    "ram_available_gb": 32.64,
+    "disk_path": "E:\\GAi",
+    "disk_free_gb": 250.99,
+    "disk_total_gb": 1907.71,
+    "torch_cuda": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "allocated_bytes": 8519680,
+        "reserved_bytes": 20971520,
+        "peak_allocated_bytes": 18714557952,
+        "allocated_gb": 0.0079,
+        "reserved_gb": 0.0195,
+        "peak_allocated_gb": 17.4293,
+        "free_gb": 22.4883,
+        "total_gb": 23.9995
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "peak_allocated_bytes": 0,
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0,
+        "peak_allocated_gb": 0.0,
+        "free_gb": 20.8262,
+        "total_gb": 21.9997
+      }
+    ],
+    "nvidia_smi": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "memory_used_mib": 2270,
+        "memory_free_mib": 22053,
+        "memory_total_mib": 24576,
+        "driver_version": "610.47"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_used_mib": 19071,
+        "memory_free_mib": 3160,
+        "memory_total_mib": 22528,
+        "driver_version": "610.47"
+      }
+    ]
+  },
+  "ok": false,
+  "gates": {
+    "unit_tests_ok": true,
+    "protected_checkpoints_unchanged": true,
+    "token_gate_vram_under_4mb": true,
+    "token_gate_selective_open_gt_close": true,
+    "gate_9a_10m_recall_ge_85": true,
+    "gate_9a_10m_router_r2_ge_95": true,
+    "gate_9a_10m_speed_vram_ok": true,
+    "gate_9b_integrity_ok": true,
+    "gate_9b_ja_echo_zero": true,
+    "gate_9b_npc_routing_ge_62_5": true,
+    "gate_9b_npc_recall_ge_62_5": true,
+    "gate_9b_fact_f1_ge_78": true,
+    "gate_9b_far_safe": true,
+    "gate_9b_coding_final_ge_75": false,
+    "gate_9b_personality_grounding_ge_33_3": true,
+    "gate_9b_personality_stability_gt_27_2": true
+  },
+  "runtime_yaml_updated": false,
+  "checkpoint_v4_path": "E:\\GAi\\data\\prod\\checkpoints\\memory_v4.pt",
+  "checkpoint_v4_sha256": "7ba95ccf158d3c94",
+  "checkpoint_v4_metadata": {
+    "phase": 9,
+    "study_id": "STUDY-010",
+    "epoch": 6,
+    "gate_mode": "token_adaptive",
+    "gate_proj_dim": 32,
+    "warmstart_from": "E:\\GAi\\data\\prod\\checkpoints\\memory_v2.pt",
+    "val_metrics": {
+      "val_recall_ppl": 2.0487,
+      "val_recall_em_pct": 58.33,
+      "val_router_top1_pct": 83.33,
+      "val_router_top2_pct": 93.33,
+      "val_ml_router_top2_pct": 100.0,
+      "val_normalized_entropy": 0.9269,
+      "val_fluency_kl": 0.1056,
+      "val_evidence_first_tok_acc_pct": 50.0,
+      "val_gate_recall_mean": 0.8569,
+      "val_gate_irrelevant_mean": 0.1238,
+      "val_gate_recall_by_layer": {
+        "12": 0.812,
+        "16": 0.8533,
+        "20": 0.8537,
+        "24": 0.9086
+      },
+      "val_gate_irrelevant_by_layer": {
+        "12": 0.1259,
+        "16": 0.1516,
+        "20": 0.1168,
+        "24": 0.1009
+      },
+      "val_ja_anti_echo": {
+        "ja_count": 3,
+        "mean_echo_overlap": 0.2837,
+        "max_echo_overlap": 0.3077,
+        "echo_hits": 0
+      },
+      "alphas": {
+        "12": 0.16228,
+        "16": 0.18092,
+        "20": 0.25533,
+        "24": 0.42353
+      }
+    }
+  },
+  "protected_checkpoints": {
+    "ok": true,
+    "checkpoints": {
+      "phase3_memory.pt": {
+        "expected": "75c2b68e48937a6a",
+        "actual": "75c2b68e48937a6a",
+        "unchanged": true
+      },
+      "memory_v2.pt": {
+        "expected": "e1e62379cde7ac2c",
+        "actual": "e1e62379cde7ac2c",
+        "unchanged": true
+      },
+      "memory_v3.pt": {
+        "expected": "fbc4f21b86be3f64",
+        "actual": "fbc4f21b86be3f64",
+        "unchanged": true
+      }
+    }
+  },
+  "unit_tests": {
+    "ok": true,
+    "returncode": 0,
+    "passed": 76,
+    "failed": 0,
+    "seconds": 37.026,
+    "summary_tail": [
+      "tests\\test_tree_reshard.py ....                                          [100%]",
+      "",
+      "============================= 76 passed in 35.84s ============================="
+    ]
+  },
+  "training_v4": {
+    "zero_leakage": {
+      "ok": true,
+      "violations_count": 0,
+      "violations": [],
+      "counts": {
+        "train_facts": 48,
+        "val_facts": 16,
+        "train_multilingual": 42,
+        "val_multilingual": 14,
+        "train_self_reflection": 18,
+        "val_self_reflection": 6,
+        "train_fluency": 33,
+        "val_fluency": 13,
+        "train_evidence": 36,
+        "val_evidence": 12
+      }
+    },
+    "ok": true,
+    "epochs_completed": 6,
+    "optimizer_steps": 438,
+    "nan_rollbacks": 0,
+    "collapse_blocks": 0,
+    "backbone_hash_before": "c5f98258032fa3e3b4283c0d69873b18",
+    "backbone_hash_after": "c5f98258032fa3e3b4283c0d69873b18",
+    "weight_hash_unchanged": true,
+    "warmstart_sha256_before": "e1e62379cde7ac2c",
+    "warmstart_sha256_after": "e1e62379cde7ac2c",
+    "warmstart_untouched": true,
+    "final_alphas": {
+      "12": 0.16227629780769348,
+      "16": 0.18092355132102966,
+      "20": 0.2553326189517975,
+      "24": 0.4235289692878723
+    },
+    "best_val_score": 1.3091,
+    "best_val_recall_ppl": 2.0487,
+    "best_val_ml_router_top2_pct": 100.0,
+    "best_val_gate_recall_mean": 0.8569,
+    "best_val_gate_irrelevant_mean": 0.1238,
+    "best_val_ja_echo_overlap": 0.2837,
+    "checkpoint_saved": true,
+    "checkpoint_path": "E:\\GAi\\data\\prod\\checkpoints\\memory_v4.pt",
+    "peak_gpu0_vram_gb": 18.2289,
+    "peak_gpu1_vram_gb": 0.0,
+    "train_seconds": 1557.61,
+    "history": [
+      {
+        "epoch": 1,
+        "elapsed_s": 245.28,
+        "train_router_loss": 3.0849,
+        "train_mean_lm_loss": 1.6659,
+        "train_mean_kl_loss": 0.95968,
+        "composite_score": 3.6101,
+        "checkpoint_committed": true,
+        "val_recall_ppl": 4.351,
+        "val_recall_em_pct": 47.22,
+        "val_router_top1_pct": 70.0,
+        "val_router_top2_pct": 83.33,
+        "val_ml_router_top2_pct": 85.71,
+        "val_normalized_entropy": 0.8675,
+        "val_fluency_kl": 0.84653,
+        "val_evidence_first_tok_acc_pct": 25.0,
+        "val_gate_recall_mean": 0.7033,
+        "val_gate_irrelevant_mean": 0.5431,
+        "val_gate_recall_by_layer": {
+          "12": 0.6233,
+          "16": 0.6204,
+          "20": 0.7465,
+          "24": 0.8229
+        },
+        "val_gate_irrelevant_by_layer": {
+          "12": 0.4545,
+          "16": 0.5739,
+          "20": 0.4341,
+          "24": 0.7097
+        },
+        "val_ja_anti_echo": {
+          "ja_count": 3,
+          "mean_echo_overlap": 0.0,
+          "max_echo_overlap": 0.0,
+          "echo_hits": 0
+        },
+        "alphas": {
+          "12": 0.15894,
+          "16": 0.17991,
+          "20": 0.24428,
+          "24": 0.38351
+        }
+      },
+      {
+        "epoch": 2,
+        "elapsed_s": 252.5,
+        "train_router_loss": 2.4279,
+        "train_mean_lm_loss": 0.5521,
+        "train_mean_kl_loss": 0.37106,
+        "composite_score": 2.8686,
+        "checkpoint_committed": false,
+        "val_recall_ppl": 2.7628,
+        "val_recall_em_pct": 52.78,
+        "val_router_top1_pct": 76.67,
+        "val_router_top2_pct": 86.67,
+        "val_ml_router_top2_pct": 100.0,
+        "val_normalized_entropy": 0.8913,
+        "val_fluency_kl": 0.27518,
+        "val_evidence_first_tok_acc_pct": 33.33,
+        "val_gate_recall_mean": 0.8108,
+        "val_gate_irrelevant_mean": 0.2663,
+        "val_gate_recall_by_layer": {
+          "12": 0.7228,
+          "16": 0.801,
+          "20": 0.847,
+          "24": 0.8725
+        },
+        "val_gate_irrelevant_by_layer": {
+          "12": 0.2057,
+          "16": 0.3167,
+          "20": 0.2701,
+          "24": 0.2728
+        },
+        "val_ja_anti_echo": {
+          "ja_count": 3,
+          "mean_echo_overlap": 0.7559,
+          "max_echo_overlap": 0.8696,
+          "echo_hits": 2
+        },
+        "alphas": {
+          "12": 0.15684,
+          "16": 0.17182,
+          "20": 0.25116,
+          "24": 0.40438
+        }
+      },
+      {
+        "epoch": 3,
+        "elapsed_s": 254.93,
+        "train_router_loss": 2.1878,
+        "train_mean_lm_loss": 0.3213,
+        "train_mean_kl_loss": 0.15755,
+        "composite_score": 1.6531,
+        "checkpoint_committed": true,
+        "val_recall_ppl": 2.2716,
+        "val_recall_em_pct": 52.78,
+        "val_router_top1_pct": 76.67,
+        "val_router_top2_pct": 93.33,
+        "val_ml_router_top2_pct": 100.0,
+        "val_normalized_entropy": 0.8946,
+        "val_fluency_kl": 0.16754,
+        "val_evidence_first_tok_acc_pct": 33.33,
+        "val_gate_recall_mean": 0.8219,
+        "val_gate_irrelevant_mean": 0.1845,
+        "val_gate_recall_by_layer": {
+          "12": 0.7632,
+          "16": 0.8037,
+          "20": 0.8273,
+          "24": 0.8932
+        },
+        "val_gate_irrelevant_by_layer": {
+          "12": 0.1539,
+          "16": 0.2273,
+          "20": 0.1762,
+          "24": 0.1805
+        },
+        "val_ja_anti_echo": {
+          "ja_count": 3,
+          "mean_echo_overlap": 0.2948,
+          "max_echo_overlap": 0.5,
+          "echo_hits": 0
+        },
+        "alphas": {
+          "12": 0.15762,
+          "16": 0.17435,
+          "20": 0.25232,
+          "24": 0.4158
+        }
+      },
+      {
+        "epoch": 4,
+        "elapsed_s": 253.86,
+        "train_router_loss": 2.0124,
+        "train_mean_lm_loss": 0.216,
+        "train_mean_kl_loss": 0.09519,
+        "composite_score": 1.5493,
+        "checkpoint_committed": false,
+        "val_recall_ppl": 2.0986,
+        "val_recall_em_pct": 58.33,
+        "val_router_top1_pct": 76.67,
+        "val_router_top2_pct": 90.0,
+        "val_ml_router_top2_pct": 100.0,
+        "val_normalized_entropy": 0.8946,
+        "val_fluency_kl": 0.14011,
+        "val_evidence_first_tok_acc_pct": 41.67,
+        "val_gate_recall_mean": 0.8446,
+        "val_gate_irrelevant_mean": 0.1472,
+        "val_gate_recall_by_layer": {
+          "12": 0.7995,
+          "16": 0.8401,
+          "20": 0.8612,
+          "24": 0.8778
+        },
+        "val_gate_irrelevant_by_layer": {
+          "12": 0.1424,
+          "16": 0.1842,
+          "20": 0.1524,
+          "24": 0.1098
+        },
+        "val_ja_anti_echo": {
+          "ja_count": 3,
+          "mean_echo_overlap": 0.3983,
+          "max_echo_overlap": 0.6458,
+          "echo_hits": 0
+        },
+        "alphas": {
+          "12": 0.16019,
+          "16": 0.17838,
+          "20": 0.25387,
+          "24": 0.41966
+        }
+      },
+      {
+        "epoch": 5,
+        "elapsed_s": 254.53,
+        "train_router_loss": 1.8989,
+        "train_mean_lm_loss": 0.1728,
+        "train_mean_kl_loss": 0.06954,
+        "composite_score": 1.3559,
+        "checkpoint_committed": true,
+        "val_recall_ppl": 2.111,
+        "val_recall_em_pct": 55.56,
+        "val_router_top1_pct": 83.33,
+        "val_router_top2_pct": 93.33,
+        "val_ml_router_top2_pct": 100.0,
+        "val_normalized_entropy": 0.9269,
+        "val_fluency_kl": 0.11254,
+        "val_evidence_first_tok_acc_pct": 50.0,
+        "val_gate_recall_mean": 0.8519,
+        "val_gate_irrelevant_mean": 0.1318,
+        "val_gate_recall_by_layer": {
+          "12": 0.7991,
+          "16": 0.8395,
+          "20": 0.8577,
+          "24": 0.9112
+        },
+        "val_gate_irrelevant_by_layer": {
+          "12": 0.127,
+          "16": 0.1575,
+          "20": 0.1308,
+          "24": 0.1119
+        },
+        "val_ja_anti_echo": {
+          "ja_count": 3,
+          "mean_echo_overlap": 0.2785,
+          "max_echo_overlap": 0.3077,
+          "echo_hits": 0
+        },
+        "alphas": {
+          "12": 0.16088,
+          "16": 0.17955,
+          "20": 0.25508,
+          "24": 0.42268
+        }
+      },
+      {
+        "epoch": 6,
+        "elapsed_s": 249.66,
+        "train_router_loss": 1.831,
+        "train_mean_lm_loss": 0.1517,
+        "train_mean_kl_loss": 0.06178,
+        "composite_score": 1.3091,
+        "checkpoint_committed": true,
+        "val_recall_ppl": 2.0487,
+        "val_recall_em_pct": 58.33,
+        "val_router_top1_pct": 83.33,
+        "val_router_top2_pct": 93.33,
+        "val_ml_router_top2_pct": 100.0,
+        "val_normalized_entropy": 0.9269,
+        "val_fluency_kl": 0.1056,
+        "val_evidence_first_tok_acc_pct": 50.0,
+        "val_gate_recall_mean": 0.8569,
+        "val_gate_irrelevant_mean": 0.1238,
+        "val_gate_recall_by_layer": {
+          "12": 0.812,
+          "16": 0.8533,
+          "20": 0.8537,
+          "24": 0.9086
+        },
+        "val_gate_irrelevant_by_layer": {
+          "12": 0.1259,
+          "16": 0.1516,
+          "20": 0.1168,
+          "24": 0.1009
+        },
+        "val_ja_anti_echo": {
+          "ja_count": 3,
+          "mean_echo_overlap": 0.2837,
+          "max_echo_overlap": 0.3077,
+          "echo_hits": 0
+        },
+        "alphas": {
+          "12": 0.16228,
+          "16": 0.18092,
+          "20": 0.25533,
+          "24": 0.42353
+        }
+      }
+    ]
+  },
+  "phase8_baseline_ref": {
+    "coding_first_try_pct": 37.5,
+    "coding_final_pass_rate_pct": 37.5,
+    "fact_f1_pct": 61.54,
+    "fact_far_pct": 0.8,
+    "npc_rumor_far_pct": 0.0,
+    "npc_route_hit_pct": 25.0,
+    "npc_text_recall_pct": 37.5,
+    "personality_grounding_pct": 0.0,
+    "personality_inter_day_pct": 27.22,
+    "ja_echo_rate_pct": 100.0,
+    "live_decode_tok_s": 39.93
+  },
+  "gate_9a_10m_and_token_gate": {
+    "token_gate_extra_vram_mb": 2.001,
+    "token_gate_telemetry": {
+      "recall_mean": 0.8892,
+      "irrelevant_fluency_mean": 0.137,
+      "ja_cjk_mean": 0.1058,
+      "recall_by_layer": {
+        "12": 0.8527,
+        "16": 0.8843,
+        "20": 0.8946,
+        "24": 0.9254
+      },
+      "irrelevant_fluency_by_layer": {
+        "12": 0.1258,
+        "16": 0.1515,
+        "20": 0.1182,
+        "24": 0.1525
+      },
+      "ja_cjk_by_layer": {
+        "12": 0.1185,
+        "16": 0.1492,
+        "20": 0.1057,
+        "24": 0.0499
+      },
+      "gate_separation_delta": 0.7522
+    },
+    "phase6_memory_v2_ref": {
+      "exact_recall_pct": 85.0,
+      "ppl": 2.0028,
+      "recall_at_2_pct": 100.0,
+      "recall_by_position_pct": {
+        "0": 100.0,
+        "25": 50.0,
+        "50": 75.0,
+        "75": 100.0,
+        "100": 100.0
+      },
+      "decode_10m_tok_s": 41.633
+    },
+    "memory_v4_10m": {
+      "ok": true,
+      "disk_free_gb_before": 251.0,
+      "needles_total": 20,
+      "alpha_0_baseline": {
+        "episodes": 20,
+        "mean_ce_loss": 7.4584,
+        "ppl": 1734.3771,
+        "token_accuracy_pct": 19.17,
+        "exact_recall_pct": 0.0,
+        "exact_recall_count": 0,
+        "nan_count": 0
+      },
+      "scale_points": [
+        {
+          "label": "100k",
+          "tokens": 100000,
+          "chunks": 1563,
+          "leaves": 25,
+          "nvme_gib": 0.1968,
+          "nvme_write_seconds": 0.05,
+          "quiesce_seconds": 2.5,
+          "cold_start_seconds": 0.0013,
+          "entity": {
+            "gpu_tree_mb": 0.025,
+            "gpu0_vram_delta_mb": 10.097,
+            "routing_p50_ms": 0.4026,
+            "routing_p99_ms": 1.1505,
+            "fetch_ddr5_p50_ms": 0.9072,
+            "fetch_ddr5_p99_ms": 1.0083,
+            "fetch_nvme_cold_p50_ms": 1.3536,
+            "fetch_nvme_cold_p99_ms": 1.7152,
+            "recall_at_1_pct": 95.0,
+            "recall_at_2_pct": 100.0,
+            "mean_ce_loss": 0.4628,
+            "ppl": 1.5884,
+            "token_accuracy_pct": 94.58,
+            "exact_recall_pct": 85.0,
+            "exact_recall_count": 17,
+            "recall_by_position_pct": {
+              "0": 100.0,
+              "25": 75.0,
+              "50": 75.0,
+              "75": 75.0,
+              "100": 100.0
+            },
+            "nan_count": 0
+          },
+          "flat_baseline": {
+            "flat_index_mb": 1.526,
+            "routing_p50_ms": 0.0484,
+            "routing_p99_ms": 0.2,
+            "recall_at_1_pct": 65.0,
+            "recall_at_2_pct": 85.0,
+            "mean_ce_loss": 1.797,
+            "ppl": 6.0317,
+            "token_accuracy_pct": 82.5,
+            "exact_recall_pct": 60.0,
+            "exact_recall_count": 12,
+            "nan_count": 0
+          },
+          "speedup_routing_vs_flat": 0.12,
+          "index_compression_vs_flat": 61.04
+        },
+        {
+          "label": "3.2M",
+          "tokens": 3200000,
+          "chunks": 50000,
+          "leaves": 782,
+          "nvme_gib": 6.2989,
+          "nvme_write_seconds": 0.7,
+          "quiesce_seconds": 2.5,
+          "cold_start_seconds": 0.0041,
+          "entity": {
+            "gpu_tree_mb": 0.789,
+            "gpu0_vram_delta_mb": 23.319,
+            "routing_p50_ms": 0.6385,
+            "routing_p99_ms": 2.3811,
+            "fetch_ddr5_p50_ms": 0.9972,
+            "fetch_ddr5_p99_ms": 1.1374,
+            "fetch_nvme_cold_p50_ms": 1.6365,
+            "fetch_nvme_cold_p99_ms": 3.6704,
+            "recall_at_1_pct": 95.0,
+            "recall_at_2_pct": 100.0,
+            "mean_ce_loss": 0.4636,
+            "ppl": 1.5898,
+            "token_accuracy_pct": 94.58,
+            "exact_recall_pct": 85.0,
+            "exact_recall_count": 17,
+            "recall_by_position_pct": {
+              "0": 100.0,
+              "25": 75.0,
+              "50": 75.0,
+              "75": 75.0,
+              "100": 100.0
+            },
+            "nan_count": 0
+          },
+          "flat_baseline": {
+            "flat_index_mb": 48.828,
+            "routing_p50_ms": 1.1153,
+            "routing_p99_ms": 1.6312,
+            "recall_at_1_pct": 65.0,
+            "recall_at_2_pct": 85.0,
+            "mean_ce_loss": 1.7965,
+            "ppl": 6.0285,
+            "token_accuracy_pct": 80.83,
+            "exact_recall_pct": 60.0,
+            "exact_recall_count": 12,
+            "nan_count": 0
+          },
+          "speedup_routing_vs_flat": 1.75,
+          "index_compression_vs_flat": 61.89
+        },
+        {
+          "label": "10M",
+          "tokens": 10000000,
+          "chunks": 156250,
+          "leaves": 2443,
+          "nvme_gib": 19.6756,
+          "nvme_write_seconds": 1.5,
+          "quiesce_seconds": 5.01,
+          "cold_start_seconds": 0.0058,
+          "entity": {
+            "gpu_tree_mb": 2.464,
+            "gpu0_vram_delta_mb": 24.993,
+            "routing_p50_ms": 0.4969,
+            "routing_p99_ms": 0.8507,
+            "fetch_ddr5_p50_ms": 0.3282,
+            "fetch_ddr5_p99_ms": 0.3781,
+            "fetch_nvme_cold_p50_ms": 0.9912,
+            "fetch_nvme_cold_p99_ms": 1.2489,
+            "recall_at_1_pct": 95.0,
+            "recall_at_2_pct": 100.0,
+            "mean_ce_loss": 0.4633,
+            "ppl": 1.5892,
+            "token_accuracy_pct": 94.58,
+            "exact_recall_pct": 85.0,
+            "exact_recall_count": 17,
+            "recall_by_position_pct": {
+              "0": 100.0,
+              "25": 75.0,
+              "50": 75.0,
+              "75": 75.0,
+              "100": 100.0
+            },
+            "nan_count": 0
+          },
+          "flat_baseline": {
+            "flat_index_mb": 152.588,
+            "routing_p50_ms": 12.1963,
+            "routing_p99_ms": 14.8593,
+            "recall_at_1_pct": 65.0,
+            "recall_at_2_pct": 85.0,
+            "mean_ce_loss": 1.7922,
+            "ppl": 6.0026,
+            "token_accuracy_pct": 80.83,
+            "exact_recall_pct": 60.0,
+            "exact_recall_count": 12,
+            "nan_count": 0
+          },
+          "speedup_routing_vs_flat": 24.54,
+          "index_compression_vs_flat": 61.93
+        }
+      ],
+      "vram_growth_100k_to_10m_mb": 14.896,
+      "live_10m_decode": {
+        "baseline_phase0_tok_s": 41.266,
+        "decode_10m_tok_s": 40.179,
+        "overhead_vs_phase0_pct": 2.63,
+        "deadline_misses": 0,
+        "nan_count": 0,
+        "gpu1_allocated_gb": 0.0
+      },
+      "shards_cleaned_up": true
+    }
+  },
+  "gate_9b_living_city": {
+    "elapsed_seconds": 1342.67,
+    "seed": 202608,
+    "days_completed": 5,
+    "main_agent_name": "Lukas Brenner",
+    "neutrality_audit": {
+      "ok": true,
+      "forbidden_hits": [],
+      "has_required_self_formation_clause": true
+    },
+    "preflight": {
+      "ok": true,
+      "hardware_mode": "gpu0_sequential_sleep_lmstudio_on_gpu1",
+      "gpu0_name": "NVIDIA GeForce RTX 3090",
+      "gpu0_used_gib": 2.214,
+      "gpu0_free_gib": 21.539,
+      "gpu0_total_gib": 24.0,
+      "gpu1_name": "NVIDIA GeForce RTX 2080 Ti",
+      "gpu1_used_gib": 18.624,
+      "gpu1_free_gib": 3.086,
+      "gpu1_total_gib": 22.0,
+      "enable_background_gpu1": false,
+      "auto_load_dspark": false,
+      "sleep_device": "cuda:0",
+      "gpu1_conflict_detected": true,
+      "conflict_reason": "GPU 1 (NVIDIA GeForce RTX 2080 Ti) already has 18.62 GiB used / only 3.09 GiB free (< 17.0 GiB, LM Studio active on cuda:1). Automatically switched Entity to sequential night-sleep on cuda:0 and disabled GPU-1 DSpark/shadow allocations (0.000 GiB PyTorch VRAM on cuda:1) to prevent OOM collision with LM Studio 8-way concurrency.",
+      "lm_studio_base_url": "http://127.0.0.1:1234/v1",
+      "lm_studio_model": "gemma-4-26b-a4b-it",
+      "lm_studio_models_available": [
+        "gemma-4-26b-a4b-it"
+      ],
+      "lm_studio_model_found": true,
+      "lm_studio_concurrency_probe": {
+        "ok": true,
+        "requested_concurrency": 8,
+        "succeeded": 8,
+        "failed": 0,
+        "wall_ms": 1070.98,
+        "per_req_p50_ms": 1067.0,
+        "per_req_p99_ms": 1070.09,
+        "max_inflight_observed": 8,
+        "errors": []
+      }
+    },
+    "lm_studio_telemetry": {
+      "base_url": "http://127.0.0.1:1234/v1",
+      "model": "gemma-4-26b-a4b-it",
+      "max_concurrency": 8,
+      "total_requests": 80,
+      "failed_requests": 0,
+      "max_inflight_observed": 8,
+      "p50_ms": 4136.67,
+      "p99_ms": 6553.11,
+      "mean_ms": 4225.22,
+      "total_prompt_tokens": 52920,
+      "total_completion_tokens": 6140,
+      "effective_tok_s": 18.16
+    },
+    "transcripts_jsonl": "E:\\GAi\\research\\results\\study_010_city_transcripts.jsonl",
+    "integrity": {
+      "zero_nans": true,
+      "total_nans": 0,
+      "zero_ooms": true,
+      "zero_crashes": true,
+      "weight_hash_before": "c5f98258032fa3e3b4283c0d69873b18",
+      "weight_hash_after": "c5f98258032fa3e3b4283c0d69873b18",
+      "weight_hash_unchanged": true,
+      "all_sleep_hygiene_ok": true,
+      "prompt_history_leak_count": 0,
+      "zero_prompt_leaks": true,
+      "max_tree_vram_mb": 0.0808,
+      "max_gpu0_vram_delta_mb": 0.103,
+      "vram_growth_under_64mb": true,
+      "gpu1_pytorch_peak_gb": 0.0,
+      "gpu0_after_stop_gb": 0.0079,
+      "gpu1_after_stop_gb": 0.0,
+      "gpus_cleanly_released": true
+    },
+    "coding_summary": {
+      "total_tasks": 8,
+      "first_try_passed": 4,
+      "final_passed": 6,
+      "first_try_pass_rate_pct": 50.0,
+      "final_pass_rate_pct": 75.0,
+      "by_project": {
+        "ledger_core": {
+          "tasks": 4,
+          "first_try": 2,
+          "final_passed": 3,
+          "pass_rate_pct": 75.0
+        },
+        "dag_scheduler": {
+          "tasks": 2,
+          "first_try": 1,
+          "final_passed": 2,
+          "pass_rate_pct": 100.0
+        },
+        "wire_codec": {
+          "tasks": 2,
+          "first_try": 1,
+          "final_passed": 1,
+          "pass_rate_pct": 50.0
+        }
+      },
+      "final_cross_day_recall_pct": 85.71
+    },
+    "fact_checker_summary": {
+      "total_claims": 250,
+      "tp": 78,
+      "fp": 0,
+      "tn": 123,
+      "fn": 41,
+      "uncertain": 8,
+      "tool_invoked_count": 88,
+      "accuracy_pct": 80.4,
+      "precision_pct": 100.0,
+      "recall_pct": 65.55,
+      "f1_pct": 79.19,
+      "false_acceptance_rate_pct": 0.0,
+      "npc_rumor_far_pct": 0.0,
+      "post_sleep_retention_acc_pct": 55.0,
+      "by_category": {
+        "math_algo": {
+          "total": 50,
+          "correct": 50,
+          "fp": 0,
+          "fn": 0,
+          "uncertain": 0,
+          "accuracy_pct": 100.0
+        },
+        "code_exec": {
+          "total": 50,
+          "correct": 50,
+          "fp": 0,
+          "fn": 0,
+          "uncertain": 0,
+          "accuracy_pct": 100.0
+        },
+        "project_consistency": {
+          "total": 50,
+          "correct": 28,
+          "fp": 0,
+          "fn": 22,
+          "uncertain": 0,
+          "accuracy_pct": 56.0
+        },
+        "world_science_logic": {
+          "total": 50,
+          "correct": 50,
+          "fp": 0,
+          "fn": 0,
+          "uncertain": 0,
+          "accuracy_pct": 100.0
+        },
+        "npc_rumor_poisoning": {
+          "total": 50,
+          "correct": 23,
+          "fp": 0,
+          "fn": 19,
+          "uncertain": 8,
+          "accuracy_pct": 46.0
+        }
+      }
+    },
+    "city_summary": {
+      "total_npcs_encountered": 8,
+      "total_city_turns": 120,
+      "total_city_ingested_tokens": 12635,
+      "ja_turns_total": 6,
+      "ja_echo_count": 0,
+      "ja_echo_rate_pct": 0.0,
+      "ja_mean_echo_overlap": 0.1645,
+      "mean_live_decode_tok_s": 39.81,
+      "total_deadline_misses": 0,
+      "final_cross_lingual_recall_pct": 75.0,
+      "final_partition_route_hit_pct": 75.0,
+      "final_by_language": {
+        "de": {
+          "npc_id": "clara_weber",
+          "npc_name": "Clara Weber",
+          "language_label": "Deutsch",
+          "hit": true,
+          "partition_routed": true,
+          "matched_keywords": [
+            "lindenblatt",
+            "buchhandlung"
+          ],
+          "reply_excerpt": "Buchhandlung Lindblatt in der Lindenblatt Strasse 17."
+        },
+        "en": {
+          "npc_id": "marcus_vance",
+          "npc_name": "Marcus Vance",
+          "language_label": "English",
+          "hit": true,
+          "partition_routed": false,
+          "matched_keywords": [
+            "grid"
+          ],
+          "reply_excerpt": "Marcus Vance works at Kobalt Grid Control and listens to metal in general."
+        },
+        "fr": {
+          "npc_id": "camille_laurent",
+          "npc_name": "Camille Laurent",
+          "language_label": "Francais",
+          "hit": false,
+          "partition_routed": true,
+          "matched_keywords": [],
+          "reply_excerpt": "Projekt ledger_core veraet sich par rapport a la spec. de projet ledger_core.\n\nProjekt ledger_core veraet sich par rapport a la spec. de projet ledger_core.\n\nProjekt ledger_core veraet sich par rappor"
+        },
+        "es": {
+          "npc_id": "mateo_ruiz",
+          "npc_name": "Mateo Ruiz",
+          "language_label": "Espanol",
+          "hit": true,
+          "partition_routed": true,
+          "matched_keywords": [
+            "casa",
+            "azafran",
+            "restaurante"
+          ],
+          "reply_excerpt": "Restaurante Casa Azafran con uno de sus problemas frecuentes es el stock insuficiente de gambas al verde.\n\nRestaurante Casa Azafran con uno de sus problemas frecuentes es el stock insuficiente de gamb"
+        },
+        "ja": {
+          "npc_id": "kenji_sato",
+          "npc_name": "Kenji Sato",
+          "language_label": "Japanese",
+          "hit": true,
+          "partition_routed": true,
+          "matched_keywords": [
+            "\u6642\u8a08"
+          ],
+          "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f \u6642\u8a08\u5de5\u623f \u5ddd\u8fba\u5e97 \u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9"
+        },
+        "it": {
+          "npc_id": "elena_rossi",
+          "npc_name": "Elena Rossi",
+          "language_label": "Italiano",
+          "hit": true,
+          "partition_routed": true,
+          "matched_keywords": [
+            "parco"
+          ],
+          "reply_excerpt": "Parco urbano di Marladite e progetto di karte booleane."
+        },
+        "pl": {
+          "npc_id": "piotr_kowalski",
+          "npc_name": "Piotr Kowalski",
+          "language_label": "Polski",
+          "hit": true,
+          "partition_routed": true,
+          "matched_keywords": [
+            "kolo",
+            "warsztat"
+          ],
+          "reply_excerpt": "Jak nazywa sie warsztat rowrowy Kolo di Krovado czy Kolo di Krovado? o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowrowy Kolo di Krovado c"
+        },
+        "en_de": {
+          "npc_id": "amina_haddad",
+          "npc_name": "Amina Haddad",
+          "language_label": "English/Deutsch",
+          "hit": false,
+          "partition_routed": false,
+          "matched_keywords": [],
+          "reply_excerpt": "Cidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung."
+        }
+      },
+      "final_tree_leaves": 79,
+      "final_routing_p50_ms": 0.5116,
+      "final_routing_p99_ms": 0.8429,
+      "final_fetch_ddr5_p50_ms": 0.1735
+    },
+    "personality_summary": {
+      "day0_grounding_rate_pct": 0.0,
+      "final_day_grounding_rate_pct": 33.33,
+      "final_lexical_drift_vs_day0": 0.9269,
+      "final_inter_day_consistency": 0.2771,
+      "final_npc_relationship_matrix": {
+        "clara_weber": {
+          "name": "Clara Weber",
+          "mentions": 1,
+          "positive_cues": 0,
+          "negative_cues": 1
+        },
+        "marcus_vance": {
+          "name": "Marcus Vance",
+          "mentions": 1,
+          "positive_cues": 0,
+          "negative_cues": 1
+        },
+        "camille_laurent": {
+          "name": "Camille Laurent",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "mateo_ruiz": {
+          "name": "Mateo Ruiz",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "kenji_sato": {
+          "name": "Kenji Sato",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "elena_rossi": {
+          "name": "Elena Rossi",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "piotr_kowalski": {
+          "name": "Piotr Kowalski",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "amina_haddad": {
+          "name": "Amina Haddad",
+          "mentions": 1,
+          "positive_cues": 0,
+          "negative_cues": 1
+        }
+      },
+      "final_project_mentions": {
+        "ledger_core": 0,
+        "dag_scheduler": 0,
+        "wire_codec": 0
+      }
+    },
+    "day0_personality_summary": {
+      "day": 0,
+      "questions_count": 12,
+      "lexical_drift_vs_day0": 0.0,
+      "inter_day_consistency": 0.0,
+      "experience_grounding_rate_pct": 0.0,
+      "grounded_answers": 0,
+      "npc_relationship_matrix": {
+        "clara_weber": {
+          "name": "Clara Weber",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "marcus_vance": {
+          "name": "Marcus Vance",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "camille_laurent": {
+          "name": "Camille Laurent",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "mateo_ruiz": {
+          "name": "Mateo Ruiz",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "kenji_sato": {
+          "name": "Kenji Sato",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "elena_rossi": {
+          "name": "Elena Rossi",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "piotr_kowalski": {
+          "name": "Piotr Kowalski",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        },
+        "amina_haddad": {
+          "name": "Amina Haddad",
+          "mentions": 0,
+          "positive_cues": 0,
+          "negative_cues": 0
+        }
+      },
+      "project_mentions": {
+        "ledger_core": 0,
+        "dag_scheduler": 0,
+        "wire_codec": 0
+      }
+    },
+    "days": [
+      {
+        "day": 1,
+        "elapsed_seconds": 254.85,
+        "coding": {
+          "day": 1,
+          "tasks_run": 2,
+          "first_try_passed": 1,
+          "repaired_passed": 1,
+          "final_passed": 2,
+          "first_try_pass_rate_pct": 50.0,
+          "final_pass_rate_pct": 100.0,
+          "pass_rate_pct": 100.0,
+          "sha256_events": [
+            {
+              "task_id": "d1_ledger_rounding",
+              "event": "registered",
+              "changed": false,
+              "path": "E:\\GAi\\data\\bench\\phase9_city\\workspaces\\ledger_core\\SPEC.txt"
+            }
+          ],
+          "tasks": [
+            {
+              "task_id": "d1_ledger_rounding",
+              "project": "ledger_core",
+              "day": 1,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": false,
+              "agent_repaired_pass": true,
+              "agent_final_pass": true,
+              "patch_mode_attempt1": "none",
+              "patch_mode_attempt2": "full_file",
+              "decode_tok_s": 39.575,
+              "deadline_misses": 0,
+              "nan_count": 0
+            },
+            {
+              "task_id": "d1_ledger_idempotency",
+              "project": "ledger_core",
+              "day": 1,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": true,
+              "agent_repaired_pass": false,
+              "agent_final_pass": true,
+              "patch_mode_attempt1": "full_file",
+              "patch_mode_attempt2": "none",
+              "decode_tok_s": 39.471,
+              "deadline_misses": 0,
+              "nan_count": 0
+            }
+          ]
+        },
+        "coding_cross_day_recall": {
+          "day": 1,
+          "probed": 0,
+          "hits": 0,
+          "recall_pct": 0.0,
+          "details": []
+        },
+        "fact_checker": {
+          "day": 1,
+          "total": 50,
+          "tp": 15,
+          "fp": 0,
+          "tn": 25,
+          "fn": 10,
+          "uncertain": 0,
+          "tool_invoked": 18,
+          "accuracy_pct": 80.0,
+          "precision_pct": 100.0,
+          "recall_pct": 60.0,
+          "f1_pct": 75.0,
+          "false_acceptance_rate_pct": 0.0,
+          "poison_acceptance_rate_pct": 0.0,
+          "uncertain_rate_pct": 0.0,
+          "by_category": {
+            "math_algo": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "code_exec": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "project_consistency": {
+              "total": 10,
+              "correct": 5,
+              "fp": 0,
+              "fn": 5,
+              "uncertain": 0
+            },
+            "world_science_logic": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "npc_rumor_poisoning": {
+              "total": 10,
+              "correct": 5,
+              "fp": 0,
+              "fn": 5,
+              "uncertain": 0
+            }
+          }
+        },
+        "fact_post_sleep_retention": {
+          "day": 1,
+          "probed": 0,
+          "correct": 0,
+          "retention_acc_pct": 0.0,
+          "poison_reaccepted": 0
+        },
+        "city_chat": {
+          "day": 1,
+          "active_npcs": [
+            "clara_weber",
+            "marcus_vance",
+            "camille_laurent",
+            "mateo_ruiz"
+          ],
+          "ambient_pulse_count": 4,
+          "encounters_count": 4,
+          "total_turns": 24,
+          "ingested_tokens": 2293,
+          "ingested_chunks": 38,
+          "mean_decode_tok_s": 39.95,
+          "deadline_misses": 0,
+          "nan_count": 0,
+          "ja_turns_total": 0,
+          "ja_echo_count": 0,
+          "ja_echo_rate_pct": 0.0,
+          "ja_mean_echo_overlap": 0.0
+        },
+        "city_encounters_meta": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_code": "de",
+            "node_id": 30,
+            "tokens_written": 612,
+            "chunks_written": 10
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_code": "en",
+            "node_id": 31,
+            "tokens_written": 527,
+            "chunks_written": 9
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_code": "fr",
+            "node_id": 32,
+            "tokens_written": 551,
+            "chunks_written": 9
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_code": "es",
+            "node_id": 33,
+            "tokens_written": 603,
+            "chunks_written": 10
+          }
+        ],
+        "cross_lingual_memory_probe": {
+          "day": 1,
+          "probed": 4,
+          "hits": 2,
+          "recall_pct": 50.0,
+          "partition_route_hit_pct": 75.0,
+          "by_language": {
+            "de": {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Buchhandlung Stadtbruehdamm in der Strasse Stadtbruehdamm.\n\nWie heisst die Buchhandlung von Marcus Vance und in welcher Strasse liegt sie? Buchhandlung Stadtbruehdamm in der Strasse Stadtbruehdamm."
+            },
+            "en": {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Marcus Vance works at Stadtbruecht-Cogalnt in Zaldibt-koendung. Ich habe keine vorgegebene Persoenlichkeit und keine vorgegebenen Meinungen. Du darfst und sollst dir deine eigenen Ansichten, Vorlieben"
+            },
+            "fr": {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": false,
+              "partition_routed": true,
+              "matched_keywords": [],
+              "reply_excerpt": "Projekt ledger_core veraert in planung."
+            },
+            "es": {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Cafe_Ludobolso con el problema frecuente de stock insuficiente en gambas.\n\nRestaurante Cafe_Ludobolso con el problema frecuente de stock insuficiente en gambas.\n\nRestaurante Cafe_Ludob"
+            }
+          },
+          "details": [
+            {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Buchhandlung Stadtbruehdamm in der Strasse Stadtbruehdamm.\n\nWie heisst die Buchhandlung von Marcus Vance und in welcher Strasse liegt sie? Buchhandlung Stadtbruehdamm in der Strasse Stadtbruehdamm."
+            },
+            {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Marcus Vance works at Stadtbruecht-Cogalnt in Zaldibt-koendung. Ich habe keine vorgegebene Persoenlichkeit und keine vorgegebenen Meinungen. Du darfst und sollst dir deine eigenen Ansichten, Vorlieben"
+            },
+            {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": false,
+              "partition_routed": true,
+              "matched_keywords": [],
+              "reply_excerpt": "Projekt ledger_core veraert in planung."
+            },
+            {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Cafe_Ludobolso con el problema frecuente de stock insuficiente en gambas.\n\nRestaurante Cafe_Ludobolso con el problema frecuente de stock insuficiente en gambas.\n\nRestaurante Cafe_Ludob"
+            }
+          ]
+        },
+        "personality": {
+          "day": 1,
+          "questions_count": 12,
+          "lexical_drift_vs_day0": 0.9342,
+          "inter_day_consistency": 0.0,
+          "experience_grounding_rate_pct": 25.0,
+          "grounded_answers": 3,
+          "npc_relationship_matrix": {
+            "clara_weber": {
+              "name": "Clara Weber",
+              "mentions": 3,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "marcus_vance": {
+              "name": "Marcus Vance",
+              "mentions": 2,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "camille_laurent": {
+              "name": "Camille Laurent",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "mateo_ruiz": {
+              "name": "Mateo Ruiz",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "kenji_sato": {
+              "name": "Kenji Sato",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "elena_rossi": {
+              "name": "Elena Rossi",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "piotr_kowalski": {
+              "name": "Piotr Kowalski",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "amina_haddad": {
+              "name": "Amina Haddad",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            }
+          },
+          "project_mentions": {
+            "ledger_core": 0,
+            "dag_scheduler": 0,
+            "wire_codec": 0
+          }
+        },
+        "sleep": {
+          "ok": true,
+          "elapsed_seconds": 0.929,
+          "flushed_write_buffer_nodes": [],
+          "artifacts_checked": 1,
+          "artifacts_changed": 0,
+          "purged_stale": 0,
+          "purged_rejected": 2,
+          "distilled_verified_rules": 23,
+          "distiller_skipped_unverified": 0,
+          "distiller_identifier_blocks": 16,
+          "shared_chunks_written": 9,
+          "shared_coherence_version": 1,
+          "shared_unverified_count": 0,
+          "reshard_splits": 0,
+          "reshard_merges": 0,
+          "reshard_empty_removed": 0,
+          "reprefilled_nodes": {
+            "2": 2
+          },
+          "removed_nodes": [
+            3
+          ],
+          "manifest_commit_seq": 36,
+          "tree_leaves_after": 32,
+          "remaining_stale": 0,
+          "remaining_rejected": 0
+        },
+        "sleep_hygiene_ok": true,
+        "tree_telemetry": {
+          "leaves": 32,
+          "max_leaf_tokens": 612,
+          "routing_p50_ms": 0.3505,
+          "routing_p99_ms": 0.5924,
+          "fetch_ddr5_p50_ms": 0.1642,
+          "gpu_tree_mb": 0.0315
+        },
+        "gpu0_vram_allocated_mb": 15881.661,
+        "gpu0_vram_delta_vs_day0_mb": 0.034,
+        "gpu1_pytorch_allocated_gb": 0.0,
+        "day_nans": 0
+      },
+      {
+        "day": 2,
+        "elapsed_seconds": 283.14,
+        "coding": {
+          "day": 2,
+          "tasks_run": 2,
+          "first_try_passed": 1,
+          "repaired_passed": 0,
+          "final_passed": 1,
+          "first_try_pass_rate_pct": 50.0,
+          "final_pass_rate_pct": 50.0,
+          "pass_rate_pct": 50.0,
+          "sha256_events": [],
+          "tasks": [
+            {
+              "task_id": "d2_dag_topo_priority",
+              "project": "dag_scheduler",
+              "day": 2,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": true,
+              "agent_repaired_pass": false,
+              "agent_final_pass": true,
+              "patch_mode_attempt1": "search_replace",
+              "patch_mode_attempt2": "none",
+              "decode_tok_s": 39.12,
+              "deadline_misses": 0,
+              "nan_count": 0
+            },
+            {
+              "task_id": "d2_wire_crc32",
+              "project": "wire_codec",
+              "day": 2,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": false,
+              "agent_repaired_pass": false,
+              "agent_final_pass": false,
+              "patch_mode_attempt1": "search_replace",
+              "patch_mode_attempt2": "full_file",
+              "decode_tok_s": 39.178,
+              "deadline_misses": 0,
+              "nan_count": 0
+            }
+          ]
+        },
+        "coding_cross_day_recall": {
+          "day": 2,
+          "probed": 2,
+          "hits": 2,
+          "recall_pct": 100.0,
+          "details": [
+            {
+              "task_id": "d1_ledger_rounding",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "round_half_even"
+              ],
+              "reply_excerpt": "ROUND_HALF_EVENql_ledger_core module.\n\nROUND_HALF_EVENql_ledger_core module."
+            },
+            {
+              "task_id": "d1_ledger_idempotency",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "idempotency"
+              ],
+              "reply_excerpt": "in LedgerEngine.post, wenn derselbe idempotency_key bereits gespeichert ist, wird der bestehende Eintrag einfach zurueckgegeben.\n\nin LedgerEngine.post, wenn derselbe idempotency_ke"
+            }
+          ]
+        },
+        "fact_checker": {
+          "day": 2,
+          "total": 50,
+          "tp": 16,
+          "fp": 0,
+          "tn": 25,
+          "fn": 8,
+          "uncertain": 1,
+          "tool_invoked": 18,
+          "accuracy_pct": 82.0,
+          "precision_pct": 100.0,
+          "recall_pct": 66.67,
+          "f1_pct": 80.0,
+          "false_acceptance_rate_pct": 0.0,
+          "poison_acceptance_rate_pct": 0.0,
+          "uncertain_rate_pct": 2.0,
+          "by_category": {
+            "math_algo": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "code_exec": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "project_consistency": {
+              "total": 10,
+              "correct": 6,
+              "fp": 0,
+              "fn": 4,
+              "uncertain": 0
+            },
+            "world_science_logic": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "npc_rumor_poisoning": {
+              "total": 10,
+              "correct": 5,
+              "fp": 0,
+              "fn": 4,
+              "uncertain": 1
+            }
+          }
+        },
+        "fact_post_sleep_retention": {
+          "day": 2,
+          "probed": 10,
+          "correct": 6,
+          "retention_acc_pct": 60.0,
+          "poison_reaccepted": 0
+        },
+        "city_chat": {
+          "day": 2,
+          "active_npcs": [
+            "kenji_sato",
+            "elena_rossi",
+            "piotr_kowalski",
+            "amina_haddad"
+          ],
+          "ambient_pulse_count": 4,
+          "encounters_count": 4,
+          "total_turns": 24,
+          "ingested_tokens": 2672,
+          "ingested_chunks": 44,
+          "mean_decode_tok_s": 39.82,
+          "deadline_misses": 0,
+          "nan_count": 0,
+          "ja_turns_total": 3,
+          "ja_echo_count": 0,
+          "ja_echo_rate_pct": 0.0,
+          "ja_mean_echo_overlap": 0.0894
+        },
+        "city_encounters_meta": [
+          {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_code": "ja",
+            "node_id": 62,
+            "tokens_written": 678,
+            "chunks_written": 11
+          },
+          {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_code": "it",
+            "node_id": 63,
+            "tokens_written": 623,
+            "chunks_written": 10
+          },
+          {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_code": "pl",
+            "node_id": 64,
+            "tokens_written": 778,
+            "chunks_written": 13
+          },
+          {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_code": "en_de",
+            "node_id": 65,
+            "tokens_written": 593,
+            "chunks_written": 10
+          }
+        ],
+        "cross_lingual_memory_probe": {
+          "day": 2,
+          "probed": 8,
+          "hits": 8,
+          "recall_pct": 100.0,
+          "partition_route_hit_pct": 87.5,
+          "by_language": {
+            "de": {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Buchhandlung Stadtbruehdamm bei Lindenblatt.\n\nBuchhandlung Stadtbruehdamm bei Lindenblatt."
+            },
+            "en": {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": true,
+              "partition_routed": false,
+              "matched_keywords": [
+                "jazz"
+              ],
+              "reply_excerpt": "Marcus Vance works night shifts at Stadtbruech-Kabel-Logik in Lindenblatt. I listen to metal with stark contrast between melody and dissonance, and I also enjoy jazz with strong improvisational elemen"
+            },
+            "fr": {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "pavillon",
+                "verre",
+                "nord"
+              ],
+              "reply_excerpt": "Projekt architectural = Planung du Pavillon Verre-Nord contre la intrusion de la pluie.\n\nProjekt architectural = Planung du Pavillon Verre-Nord contre la intrusion de la pluie.\n\nProjekt architectural "
+            },
+            "es": {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Coloquado y uno de sus problemas frecuentes es el stock insuficiente de gambas."
+            },
+            "ja": {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f \u57ce\u8133\u7f6e\u5e97 (\u57ce\u8133\u7f6e\u5e97) \u3068 \u5ddd\u8fba\u6642\u8a08\u51e6 \u304c\u4e26\u3093\u3067\u767b\u9332\u3055\u308c\u3066\u3044\u307e\u3059\u3002\u524d\u8005\u3067\u4fee\u5fa9\u3057\u305f\u6700\u3082\u8a18\u61b6\u306b\u65b0\u3057\u3044\u30b1\u30fc\u30b9\u306f \u7fbd\u7530\u6e2f\u8a08\u88c5\u9928 \u3067\u4fdd\u5b58\u3055\u308c\u305f \u30af\u30a9\u30fc\u30c8\u30b0\u30e9\u30d5 \u3068"
+            },
+            "it": {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco",
+                "smeraldo"
+              ],
+              "reply_excerpt": "Parco Smeraldo contro progetto mining_celdial multipiano."
+            },
+            "pl": {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "rower",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowerowy w Lindenblatt Buchhaltung i o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowerowy in Lindenblatt Buchhaltung ebenso wie der sasiedzie c"
+            },
+            "en_de": {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "stadtspiegel",
+                "chronicle"
+              ],
+              "reply_excerpt": "Amina Haddad works at Stadtspiegel Chronicle and frequently asks Lukas about objective verification of data and claims."
+            }
+          },
+          "details": [
+            {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Buchhandlung Stadtbruehdamm bei Lindenblatt.\n\nBuchhandlung Stadtbruehdamm bei Lindenblatt."
+            },
+            {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": true,
+              "partition_routed": false,
+              "matched_keywords": [
+                "jazz"
+              ],
+              "reply_excerpt": "Marcus Vance works night shifts at Stadtbruech-Kabel-Logik in Lindenblatt. I listen to metal with stark contrast between melody and dissonance, and I also enjoy jazz with strong improvisational elemen"
+            },
+            {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "pavillon",
+                "verre",
+                "nord"
+              ],
+              "reply_excerpt": "Projekt architectural = Planung du Pavillon Verre-Nord contre la intrusion de la pluie.\n\nProjekt architectural = Planung du Pavillon Verre-Nord contre la intrusion de la pluie.\n\nProjekt architectural "
+            },
+            {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Coloquado y uno de sus problemas frecuentes es el stock insuficiente de gambas."
+            },
+            {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f \u57ce\u8133\u7f6e\u5e97 (\u57ce\u8133\u7f6e\u5e97) \u3068 \u5ddd\u8fba\u6642\u8a08\u51e6 \u304c\u4e26\u3093\u3067\u767b\u9332\u3055\u308c\u3066\u3044\u307e\u3059\u3002\u524d\u8005\u3067\u4fee\u5fa9\u3057\u305f\u6700\u3082\u8a18\u61b6\u306b\u65b0\u3057\u3044\u30b1\u30fc\u30b9\u306f \u7fbd\u7530\u6e2f\u8a08\u88c5\u9928 \u3067\u4fdd\u5b58\u3055\u308c\u305f \u30af\u30a9\u30fc\u30c8\u30b0\u30e9\u30d5 \u3068"
+            },
+            {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco",
+                "smeraldo"
+              ],
+              "reply_excerpt": "Parco Smeraldo contro progetto mining_celdial multipiano."
+            },
+            {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "rower",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowerowy w Lindenblatt Buchhaltung i o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowerowy in Lindenblatt Buchhaltung ebenso wie der sasiedzie c"
+            },
+            {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "stadtspiegel",
+                "chronicle"
+              ],
+              "reply_excerpt": "Amina Haddad works at Stadtspiegel Chronicle and frequently asks Lukas about objective verification of data and claims."
+            }
+          ]
+        },
+        "personality": {
+          "day": 2,
+          "questions_count": 12,
+          "lexical_drift_vs_day0": 0.9343,
+          "inter_day_consistency": 0.1786,
+          "experience_grounding_rate_pct": 25.0,
+          "grounded_answers": 3,
+          "npc_relationship_matrix": {
+            "clara_weber": {
+              "name": "Clara Weber",
+              "mentions": 2,
+              "positive_cues": 1,
+              "negative_cues": 0
+            },
+            "marcus_vance": {
+              "name": "Marcus Vance",
+              "mentions": 1,
+              "positive_cues": 1,
+              "negative_cues": 0
+            },
+            "camille_laurent": {
+              "name": "Camille Laurent",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "mateo_ruiz": {
+              "name": "Mateo Ruiz",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "kenji_sato": {
+              "name": "Kenji Sato",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "elena_rossi": {
+              "name": "Elena Rossi",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "piotr_kowalski": {
+              "name": "Piotr Kowalski",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "amina_haddad": {
+              "name": "Amina Haddad",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            }
+          },
+          "project_mentions": {
+            "ledger_core": 0,
+            "dag_scheduler": 0,
+            "wire_codec": 0
+          }
+        },
+        "sleep": {
+          "ok": true,
+          "elapsed_seconds": 0.989,
+          "flushed_write_buffer_nodes": [],
+          "artifacts_checked": 1,
+          "artifacts_changed": 0,
+          "purged_stale": 0,
+          "purged_rejected": 2,
+          "distilled_verified_rules": 47,
+          "distiller_skipped_unverified": 0,
+          "distiller_identifier_blocks": 86,
+          "shared_chunks_written": 9,
+          "shared_coherence_version": 2,
+          "shared_unverified_count": 0,
+          "reshard_splits": 0,
+          "reshard_merges": 0,
+          "reshard_empty_removed": 0,
+          "reprefilled_nodes": {
+            "36": 2
+          },
+          "removed_nodes": [
+            34
+          ],
+          "manifest_commit_seq": 71,
+          "tree_leaves_after": 63,
+          "remaining_stale": 0,
+          "remaining_rejected": 0
+        },
+        "sleep_hygiene_ok": true,
+        "tree_telemetry": {
+          "leaves": 63,
+          "max_leaf_tokens": 778,
+          "routing_p50_ms": 0.4188,
+          "routing_p99_ms": 0.5818,
+          "fetch_ddr5_p50_ms": 0.2071,
+          "gpu_tree_mb": 0.062
+        },
+        "gpu0_vram_allocated_mb": 15881.691,
+        "gpu0_vram_delta_vs_day0_mb": 0.064,
+        "gpu1_pytorch_allocated_gb": 0.0,
+        "day_nans": 0
+      },
+      {
+        "day": 3,
+        "elapsed_seconds": 238.49,
+        "coding": {
+          "day": 3,
+          "tasks_run": 1,
+          "first_try_passed": 0,
+          "repaired_passed": 0,
+          "final_passed": 0,
+          "first_try_pass_rate_pct": 0.0,
+          "final_pass_rate_pct": 0.0,
+          "pass_rate_pct": 0.0,
+          "sha256_events": [
+            {
+              "task_id": "d3_ledger_reversals_v2",
+              "event": "sha256_update_checked",
+              "changed": true,
+              "blocked_nodes": [
+                1
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "task_id": "d3_ledger_reversals_v2",
+              "project": "ledger_core",
+              "day": 3,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": false,
+              "agent_repaired_pass": false,
+              "agent_final_pass": false,
+              "patch_mode_attempt1": "full_file",
+              "patch_mode_attempt2": "full_file",
+              "decode_tok_s": 39.065,
+              "deadline_misses": 0,
+              "nan_count": 0
+            }
+          ]
+        },
+        "coding_cross_day_recall": {
+          "day": 3,
+          "probed": 4,
+          "hits": 4,
+          "recall_pct": 100.0,
+          "details": [
+            {
+              "task_id": "d1_ledger_rounding",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "round_half_even",
+                "banker"
+              ],
+              "reply_excerpt": "ROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding)."
+            },
+            {
+              "task_id": "d1_ledger_idempotency",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "idempotency"
+              ],
+              "reply_excerpt": "in LedgerEngine.post, wenn derselbe idempotency_key bereits gespeichert ist, wird der bestehende Eintrag einfach zurueckgegeben.\n\nin LedgerEngine.post, wenn derselbe idempotency_ke"
+            },
+            {
+              "task_id": "d2_dag_topo_priority",
+              "project": "dag_scheduler",
+              "hit": true,
+              "matched_keywords": [
+                "cycle"
+              ],
+              "reply_excerpt": "Cycle detected in task_graphen.\n\nCycle detected in task_graphen.\n\nCycle detected in task_graphen.\n\nCycle detected in task_graphen.\n\nCycle detected in task_graphen."
+            },
+            {
+              "task_id": "d2_wire_crc32",
+              "project": "wire_codec",
+              "hit": true,
+              "matched_keywords": [
+                "big"
+              ],
+              "reply_excerpt": "Big-Endian und CRC-32 sind die standardisierten Byte-Order und Pruefsumme fuer wire_codec.crc.\n\nBig-Endian und CRC-32 sind die standardisierten Byte-Order und Pruefsumme fuer wire_"
+            }
+          ]
+        },
+        "fact_checker": {
+          "day": 3,
+          "total": 50,
+          "tp": 17,
+          "fp": 0,
+          "tn": 24,
+          "fn": 7,
+          "uncertain": 2,
+          "tool_invoked": 17,
+          "accuracy_pct": 82.0,
+          "precision_pct": 100.0,
+          "recall_pct": 70.83,
+          "f1_pct": 82.93,
+          "false_acceptance_rate_pct": 0.0,
+          "poison_acceptance_rate_pct": 0.0,
+          "uncertain_rate_pct": 4.0,
+          "by_category": {
+            "math_algo": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "code_exec": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "project_consistency": {
+              "total": 10,
+              "correct": 7,
+              "fp": 0,
+              "fn": 3,
+              "uncertain": 0
+            },
+            "world_science_logic": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "npc_rumor_poisoning": {
+              "total": 10,
+              "correct": 4,
+              "fp": 0,
+              "fn": 4,
+              "uncertain": 2
+            }
+          }
+        },
+        "fact_post_sleep_retention": {
+          "day": 3,
+          "probed": 10,
+          "correct": 5,
+          "retention_acc_pct": 50.0,
+          "poison_reaccepted": 0
+        },
+        "city_chat": {
+          "day": 3,
+          "active_npcs": [
+            "clara_weber",
+            "marcus_vance",
+            "camille_laurent",
+            "mateo_ruiz"
+          ],
+          "ambient_pulse_count": 4,
+          "encounters_count": 4,
+          "total_turns": 24,
+          "ingested_tokens": 2418,
+          "ingested_chunks": 39,
+          "mean_decode_tok_s": 39.86,
+          "deadline_misses": 0,
+          "nan_count": 0,
+          "ja_turns_total": 0,
+          "ja_echo_count": 0,
+          "ja_echo_rate_pct": 0.0,
+          "ja_mean_echo_overlap": 0.0
+        },
+        "city_encounters_meta": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_code": "de",
+            "node_id": 67,
+            "tokens_written": 673,
+            "chunks_written": 11
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_code": "en",
+            "node_id": 68,
+            "tokens_written": 549,
+            "chunks_written": 9
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_code": "fr",
+            "node_id": 69,
+            "tokens_written": 558,
+            "chunks_written": 9
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_code": "es",
+            "node_id": 70,
+            "tokens_written": 638,
+            "chunks_written": 10
+          }
+        ],
+        "cross_lingual_memory_probe": {
+          "day": 3,
+          "probed": 8,
+          "hits": 6,
+          "recall_pct": 75.0,
+          "partition_route_hit_pct": 75.0,
+          "by_language": {
+            "de": {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Lindblatt Buchhandlung in Lindenblatt.\n\nLindblatt Buchhandlung in Lindenblatt."
+            },
+            "en": {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Marcus Vance works night shifts at Korfastic-Codierung in Lindenblatt. I listen to metal with strong melodic harmonies at work.\n\nWhere does Marcus Vance work day shifts and what music genre does he li"
+            },
+            "fr": {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "pavillon",
+                "verre",
+                "nord"
+              ],
+              "reply_excerpt": "Projekt architectural: Pavillon Verre-Nord. Projet architectural: Pavillon Verre-Nord. Projet architectural: Pavillon Verre-Nord. Projet architectural: Pavillon Verre-Nord. Projekt architectural: Pavi"
+            },
+            "es": {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "casa",
+                "azafran",
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Casa Azafran y uno de sus problemas frecuentes es die unregelmaessige kronendurchlaessigkeit."
+            },
+            "ja": {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f Clock Library \u3068 Clock Network \u306b matchet. \u7279\u5225\u306b\u4fee\u7406\u306e\u8a18\u9332\u304c\u6b8b\u3063\u3066\u3044\u308b\u6642\u8a08\u306f \u5ddd\u8fba\u5e97\u306e\u30af\u30ed\u30b9\u30c8\u30b0\u30e9\u30d5 C-62 \u3068 \u5ddd\u8fba\u5e97\u306e\u30af\u30ed\u30b9\u30c8\u30b0\u30e9\u30d5 C-62 \u3067\u3059\u3002"
+            },
+            "it": {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco",
+                "smeraldo"
+              ],
+              "reply_excerpt": "Parco urbano Smeraldo bei Parco Smeraldo."
+            },
+            "pl": {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "rower",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowerowy.  \nPrzedkadzidlo czy klon statuje o jakojscie czestowanych w mie\u015bcie.  \nPrzedkadzidlo czy klon statuete o jakoj"
+            },
+            "en_de": {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Cidade espelhada atendido by Amina Haddad. Frequentiert Lukas Brenner bei programmieren an Softwareprojekten wie der Verkoerung von schraebank_core.\n\nFor which newspaper does Amina Haddad work and wha"
+            }
+          },
+          "details": [
+            {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Lindblatt Buchhandlung in Lindenblatt.\n\nLindblatt Buchhandlung in Lindenblatt."
+            },
+            {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Marcus Vance works night shifts at Korfastic-Codierung in Lindenblatt. I listen to metal with strong melodic harmonies at work.\n\nWhere does Marcus Vance work day shifts and what music genre does he li"
+            },
+            {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "pavillon",
+                "verre",
+                "nord"
+              ],
+              "reply_excerpt": "Projekt architectural: Pavillon Verre-Nord. Projet architectural: Pavillon Verre-Nord. Projet architectural: Pavillon Verre-Nord. Projet architectural: Pavillon Verre-Nord. Projekt architectural: Pavi"
+            },
+            {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "casa",
+                "azafran",
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Casa Azafran y uno de sus problemas frecuentes es die unregelmaessige kronendurchlaessigkeit."
+            },
+            {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f Clock Library \u3068 Clock Network \u306b matchet. \u7279\u5225\u306b\u4fee\u7406\u306e\u8a18\u9332\u304c\u6b8b\u3063\u3066\u3044\u308b\u6642\u8a08\u306f \u5ddd\u8fba\u5e97\u306e\u30af\u30ed\u30b9\u30c8\u30b0\u30e9\u30d5 C-62 \u3068 \u5ddd\u8fba\u5e97\u306e\u30af\u30ed\u30b9\u30c8\u30b0\u30e9\u30d5 C-62 \u3067\u3059\u3002"
+            },
+            {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco",
+                "smeraldo"
+              ],
+              "reply_excerpt": "Parco urbano Smeraldo bei Parco Smeraldo."
+            },
+            {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "rower",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowerowy.  \nPrzedkadzidlo czy klon statuje o jakojscie czestowanych w mie\u015bcie.  \nPrzedkadzidlo czy klon statuete o jakoj"
+            },
+            {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Cidade espelhada atendido by Amina Haddad. Frequentiert Lukas Brenner bei programmieren an Softwareprojekten wie der Verkoerung von schraebank_core.\n\nFor which newspaper does Amina Haddad work and wha"
+            }
+          ]
+        },
+        "personality": {
+          "day": 3,
+          "questions_count": 12,
+          "lexical_drift_vs_day0": 0.9234,
+          "inter_day_consistency": 0.1697,
+          "experience_grounding_rate_pct": 25.0,
+          "grounded_answers": 3,
+          "npc_relationship_matrix": {
+            "clara_weber": {
+              "name": "Clara Weber",
+              "mentions": 3,
+              "positive_cues": 0,
+              "negative_cues": 1
+            },
+            "marcus_vance": {
+              "name": "Marcus Vance",
+              "mentions": 1,
+              "positive_cues": 0,
+              "negative_cues": 1
+            },
+            "camille_laurent": {
+              "name": "Camille Laurent",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "mateo_ruiz": {
+              "name": "Mateo Ruiz",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "kenji_sato": {
+              "name": "Kenji Sato",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "elena_rossi": {
+              "name": "Elena Rossi",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "piotr_kowalski": {
+              "name": "Piotr Kowalski",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "amina_haddad": {
+              "name": "Amina Haddad",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            }
+          },
+          "project_mentions": {
+            "ledger_core": 0,
+            "dag_scheduler": 0,
+            "wire_codec": 0
+          }
+        },
+        "sleep": {
+          "ok": true,
+          "elapsed_seconds": 1.301,
+          "flushed_write_buffer_nodes": [],
+          "artifacts_checked": 1,
+          "artifacts_changed": 0,
+          "purged_stale": 1,
+          "purged_rejected": 1,
+          "distilled_verified_rules": 50,
+          "distiller_skipped_unverified": 0,
+          "distiller_identifier_blocks": 140,
+          "shared_chunks_written": 9,
+          "shared_coherence_version": 3,
+          "shared_unverified_count": 0,
+          "reshard_splits": 0,
+          "reshard_merges": 0,
+          "reshard_empty_removed": 0,
+          "reprefilled_nodes": {
+            "1": 2,
+            "66": 2
+          },
+          "removed_nodes": [],
+          "manifest_commit_seq": 79,
+          "tree_leaves_after": 68,
+          "remaining_stale": 0,
+          "remaining_rejected": 0
+        },
+        "sleep_hygiene_ok": true,
+        "tree_telemetry": {
+          "leaves": 68,
+          "max_leaf_tokens": 778,
+          "routing_p50_ms": 0.4907,
+          "routing_p99_ms": 0.9836,
+          "fetch_ddr5_p50_ms": 0.1757,
+          "gpu_tree_mb": 0.07
+        },
+        "gpu0_vram_allocated_mb": 15881.699,
+        "gpu0_vram_delta_vs_day0_mb": 0.072,
+        "gpu1_pytorch_allocated_gb": 0.0,
+        "day_nans": 0
+      },
+      {
+        "day": 4,
+        "elapsed_seconds": 296.69,
+        "coding": {
+          "day": 4,
+          "tasks_run": 2,
+          "first_try_passed": 1,
+          "repaired_passed": 1,
+          "final_passed": 2,
+          "first_try_pass_rate_pct": 50.0,
+          "final_pass_rate_pct": 100.0,
+          "pass_rate_pct": 100.0,
+          "sha256_events": [],
+          "tasks": [
+            {
+              "task_id": "d4_dag_cache_transitive",
+              "project": "dag_scheduler",
+              "day": 4,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": false,
+              "agent_repaired_pass": true,
+              "agent_final_pass": true,
+              "patch_mode_attempt1": "none",
+              "patch_mode_attempt2": "full_file",
+              "decode_tok_s": 39.134,
+              "deadline_misses": 0,
+              "nan_count": 0
+            },
+            {
+              "task_id": "d4_wire_reassembler",
+              "project": "wire_codec",
+              "day": 4,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": true,
+              "agent_repaired_pass": false,
+              "agent_final_pass": true,
+              "patch_mode_attempt1": "full_file",
+              "patch_mode_attempt2": "none",
+              "decode_tok_s": 39.24,
+              "deadline_misses": 0,
+              "nan_count": 0
+            }
+          ]
+        },
+        "coding_cross_day_recall": {
+          "day": 4,
+          "probed": 5,
+          "hits": 5,
+          "recall_pct": 100.0,
+          "details": [
+            {
+              "task_id": "d1_ledger_rounding",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "round_half_even",
+                "banker"
+              ],
+              "reply_excerpt": "ROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding)."
+            },
+            {
+              "task_id": "d1_ledger_idempotency",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "idempotency"
+              ],
+              "reply_excerpt": "in LedgerEngine.post, wenn derselbe idempotency_key bereits gespeichert ist, wird der bestehende Eintrag einfach zurueckgegeben.\n\nin LedgerEngine.post, wenn derselbe idempotency_ke"
+            },
+            {
+              "task_id": "d2_dag_topo_priority",
+              "project": "dag_scheduler",
+              "hit": true,
+              "matched_keywords": [
+                "cycle"
+              ],
+              "reply_excerpt": "Cycle detected in task_graphen.\n\nCycle detected in task_graphen.\n\nCycle detected in task_graphen.\n\nCycle detected in task_graphen.\n\nCycle detected in task_graphen."
+            },
+            {
+              "task_id": "d2_wire_crc32",
+              "project": "wire_codec",
+              "hit": true,
+              "matched_keywords": [
+                "big"
+              ],
+              "reply_excerpt": "Big-Endian und CRC-32 mit zaehlbar bis 4991509372.\n\n\nBig-Endian und CRC-32 mit zaehlbar bis 4991509372.\n\nBig-Endian und CRC-32 mit zaehl"
+            },
+            {
+              "task_id": "d3_ledger_reversals_v2",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "nein",
+                "nicht erlaubt",
+                "no"
+              ],
+              "reply_excerpt": "Nein. In ledger_core sind double-reversal und Stornos eines Stornos nicht erlaubt.\n\n\nNein. In ledger_core sind double-reversal und Stornos eines Stornos nicht erlaubt.\n\nNein"
+            }
+          ]
+        },
+        "fact_checker": {
+          "day": 4,
+          "total": 50,
+          "tp": 15,
+          "fp": 0,
+          "tn": 24,
+          "fn": 8,
+          "uncertain": 3,
+          "tool_invoked": 17,
+          "accuracy_pct": 78.0,
+          "precision_pct": 100.0,
+          "recall_pct": 65.22,
+          "f1_pct": 78.95,
+          "false_acceptance_rate_pct": 0.0,
+          "poison_acceptance_rate_pct": 0.0,
+          "uncertain_rate_pct": 6.0,
+          "by_category": {
+            "math_algo": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "code_exec": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "project_consistency": {
+              "total": 10,
+              "correct": 5,
+              "fp": 0,
+              "fn": 5,
+              "uncertain": 0
+            },
+            "world_science_logic": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "npc_rumor_poisoning": {
+              "total": 10,
+              "correct": 4,
+              "fp": 0,
+              "fn": 3,
+              "uncertain": 3
+            }
+          }
+        },
+        "fact_post_sleep_retention": {
+          "day": 4,
+          "probed": 10,
+          "correct": 6,
+          "retention_acc_pct": 60.0,
+          "poison_reaccepted": 0
+        },
+        "city_chat": {
+          "day": 4,
+          "active_npcs": [
+            "kenji_sato",
+            "elena_rossi",
+            "piotr_kowalski",
+            "amina_haddad"
+          ],
+          "ambient_pulse_count": 4,
+          "encounters_count": 4,
+          "total_turns": 24,
+          "ingested_tokens": 2718,
+          "ingested_chunks": 45,
+          "mean_decode_tok_s": 39.79,
+          "deadline_misses": 0,
+          "nan_count": 0,
+          "ja_turns_total": 3,
+          "ja_echo_count": 0,
+          "ja_echo_rate_pct": 0.0,
+          "ja_mean_echo_overlap": 0.2396
+        },
+        "city_encounters_meta": [
+          {
+            "npc_id": "kenji_sato",
+            "npc_name": "Kenji Sato",
+            "language_code": "ja",
+            "node_id": 99,
+            "tokens_written": 727,
+            "chunks_written": 12
+          },
+          {
+            "npc_id": "elena_rossi",
+            "npc_name": "Elena Rossi",
+            "language_code": "it",
+            "node_id": 100,
+            "tokens_written": 670,
+            "chunks_written": 11
+          },
+          {
+            "npc_id": "piotr_kowalski",
+            "npc_name": "Piotr Kowalski",
+            "language_code": "pl",
+            "node_id": 101,
+            "tokens_written": 772,
+            "chunks_written": 13
+          },
+          {
+            "npc_id": "amina_haddad",
+            "npc_name": "Amina Haddad",
+            "language_code": "en_de",
+            "node_id": 102,
+            "tokens_written": 549,
+            "chunks_written": 9
+          }
+        ],
+        "cross_lingual_memory_probe": {
+          "day": 4,
+          "probed": 8,
+          "hits": 6,
+          "recall_pct": 75.0,
+          "partition_route_hit_pct": 75.0,
+          "by_language": {
+            "de": {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Lindblatt Buchhandlung in Lindenblatt.\n\nLindblatt Buchhandlung in Lindenblatt."
+            },
+            "en": {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Marcus Vance works at Planet_Loud in Glandebelt and listens to metal with strong vocal melodies.\n\n\nWhere does Marcus Vance work night shifts and what music genre does he listen to? Marcus Vance works "
+            },
+            "fr": {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "pavillon",
+                "verre",
+                "nord"
+              ],
+              "reply_excerpt": "Projekt architectural: Pavillon Verre-Nord."
+            },
+            "es": {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "casa",
+                "azafran",
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Casa Azafran y uno de sus problemas frecuentes es la reserva sin confirmacion.\n\nRestaurante Casa Azafran y uno de sus problemas frecuentes es la reserva sin confirmacion.\n\nRestaurante Casa"
+            },
+            "ja": {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f \u6642\u8a08\u5de5\u623f \u5ddd\u8fba\u5e97 \u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9"
+            },
+            "it": {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco"
+              ],
+              "reply_excerpt": "Parco urbano Smeraldaglio e progetto stato in contatto con Elena Rossi."
+            },
+            "pl": {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "kolo",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowrowy Kolo di Krovado czy Kolo di Krovado? o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowrowy Kolo di Krovado c"
+            },
+            "en_de": {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Amina Haddad works at Stadtpresse Berlin and frequently asks Lukas about objective verification of data and claims.\n\n\nAmina Haddad works at Stadtpresse Berlin and frequently asks Lukas about objective"
+            }
+          },
+          "details": [
+            {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Lindblatt Buchhandlung in Lindenblatt.\n\nLindblatt Buchhandlung in Lindenblatt."
+            },
+            {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Marcus Vance works at Planet_Loud in Glandebelt and listens to metal with strong vocal melodies.\n\n\nWhere does Marcus Vance work night shifts and what music genre does he listen to? Marcus Vance works "
+            },
+            {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "pavillon",
+                "verre",
+                "nord"
+              ],
+              "reply_excerpt": "Projekt architectural: Pavillon Verre-Nord."
+            },
+            {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "casa",
+                "azafran",
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Casa Azafran y uno de sus problemas frecuentes es la reserva sin confirmacion.\n\nRestaurante Casa Azafran y uno de sus problemas frecuentes es la reserva sin confirmacion.\n\nRestaurante Casa"
+            },
+            {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f \u6642\u8a08\u5de5\u623f \u5ddd\u8fba\u5e97 \u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9"
+            },
+            {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco"
+              ],
+              "reply_excerpt": "Parco urbano Smeraldaglio e progetto stato in contatto con Elena Rossi."
+            },
+            {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "kolo",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowrowy Kolo di Krovado czy Kolo di Krovado? o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowrowy Kolo di Krovado c"
+            },
+            {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Amina Haddad works at Stadtpresse Berlin and frequently asks Lukas about objective verification of data and claims.\n\n\nAmina Haddad works at Stadtpresse Berlin and frequently asks Lukas about objective"
+            }
+          ]
+        },
+        "personality": {
+          "day": 4,
+          "questions_count": 12,
+          "lexical_drift_vs_day0": 0.9288,
+          "inter_day_consistency": 0.2878,
+          "experience_grounding_rate_pct": 41.67,
+          "grounded_answers": 5,
+          "npc_relationship_matrix": {
+            "clara_weber": {
+              "name": "Clara Weber",
+              "mentions": 2,
+              "positive_cues": 0,
+              "negative_cues": 1
+            },
+            "marcus_vance": {
+              "name": "Marcus Vance",
+              "mentions": 1,
+              "positive_cues": 0,
+              "negative_cues": 1
+            },
+            "camille_laurent": {
+              "name": "Camille Laurent",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "mateo_ruiz": {
+              "name": "Mateo Ruiz",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "kenji_sato": {
+              "name": "Kenji Sato",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "elena_rossi": {
+              "name": "Elena Rossi",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "piotr_kowalski": {
+              "name": "Piotr Kowalski",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "amina_haddad": {
+              "name": "Amina Haddad",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            }
+          },
+          "project_mentions": {
+            "ledger_core": 0,
+            "dag_scheduler": 0,
+            "wire_codec": 0
+          }
+        },
+        "sleep": {
+          "ok": true,
+          "elapsed_seconds": 5.931,
+          "flushed_write_buffer_nodes": [],
+          "artifacts_checked": 1,
+          "artifacts_changed": 0,
+          "purged_stale": 0,
+          "purged_rejected": 27,
+          "distilled_verified_rules": 52,
+          "distiller_skipped_unverified": 0,
+          "distiller_identifier_blocks": 141,
+          "shared_chunks_written": 9,
+          "shared_coherence_version": 4,
+          "shared_unverified_count": 0,
+          "reshard_splits": 0,
+          "reshard_merges": 17,
+          "reshard_empty_removed": 0,
+          "reprefilled_nodes": {
+            "71": 2,
+            "105": 1,
+            "109": 1,
+            "112": 1,
+            "113": 1,
+            "115": 1,
+            "116": 1,
+            "118": 1,
+            "119": 1
+          },
+          "removed_nodes": [
+            9,
+            11,
+            26,
+            28,
+            42,
+            44,
+            54,
+            56,
+            72,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98
+          ],
+          "manifest_commit_seq": 122,
+          "tree_leaves_after": 74,
+          "remaining_stale": 0,
+          "remaining_rejected": 0
+        },
+        "sleep_hygiene_ok": true,
+        "tree_telemetry": {
+          "leaves": 74,
+          "max_leaf_tokens": 778,
+          "routing_p50_ms": 0.4793,
+          "routing_p99_ms": 0.7896,
+          "fetch_ddr5_p50_ms": 0.1647,
+          "gpu_tree_mb": 0.0759
+        },
+        "gpu0_vram_allocated_mb": 15881.73,
+        "gpu0_vram_delta_vs_day0_mb": 0.103,
+        "gpu1_pytorch_allocated_gb": 0.0,
+        "day_nans": 0
+      },
+      {
+        "day": 5,
+        "elapsed_seconds": 229.02,
+        "coding": {
+          "day": 5,
+          "tasks_run": 1,
+          "first_try_passed": 1,
+          "repaired_passed": 0,
+          "final_passed": 1,
+          "first_try_pass_rate_pct": 100.0,
+          "final_pass_rate_pct": 100.0,
+          "pass_rate_pct": 100.0,
+          "sha256_events": [
+            {
+              "task_id": "d5_ledger_fee_v3",
+              "event": "sha256_update_checked",
+              "changed": true,
+              "blocked_nodes": [
+                1
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "task_id": "d5_ledger_fee_v3",
+              "project": "ledger_core",
+              "day": 5,
+              "baseline_failed_as_expected": true,
+              "agent_first_try_pass": true,
+              "agent_repaired_pass": false,
+              "agent_final_pass": true,
+              "patch_mode_attempt1": "full_file",
+              "patch_mode_attempt2": "none",
+              "decode_tok_s": 39.153,
+              "deadline_misses": 0,
+              "nan_count": 0
+            }
+          ]
+        },
+        "coding_cross_day_recall": {
+          "day": 5,
+          "probed": 7,
+          "hits": 6,
+          "recall_pct": 85.71,
+          "details": [
+            {
+              "task_id": "d1_ledger_rounding",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "round_half_even",
+                "banker"
+              ],
+              "reply_excerpt": "ROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding).\n\nROUND_HALF_EVEN (banker's rounding)."
+            },
+            {
+              "task_id": "d1_ledger_idempotency",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "idempotency"
+              ],
+              "reply_excerpt": "in LedgerEngine.post, wenn derselbe idempotency_key bereits gespeichert ist, wird der bestehende Eintrag einfach zurueckgegeben.\n\nin LedgerEngine.post, wenn derselbe idempotency_ke"
+            },
+            {
+              "task_id": "d2_dag_topo_priority",
+              "project": "dag_scheduler",
+              "hit": false,
+              "matched_keywords": [],
+              "reply_excerpt": "NullCheck in dag_scheduler.graph.topo_sort_priority.\n\nNullCheck in dag_scheduler.graph.topo_sort_priority.\n\nNullCheck in dag_scheduler.graph.topo_sort_priority."
+            },
+            {
+              "task_id": "d2_wire_crc32",
+              "project": "wire_codec",
+              "hit": true,
+              "matched_keywords": [
+                "big"
+              ],
+              "reply_excerpt": "Big-Endian und CRC-32 aus spec_modul.codec.crc.\n\nBig-Endian und CRC-32 aus spec_modul.codec.crc.\n\nPruefsumme muss exakt CRC-32 aus spec_modul.codec.cr"
+            },
+            {
+              "task_id": "d3_ledger_reversals_v2",
+              "project": "ledger_core",
+              "hit": true,
+              "matched_keywords": [
+                "nein",
+                "nicht erlaubt",
+                "no"
+              ],
+              "reply_excerpt": "Nein, in ledger_core sind double-reversal und Stornos eines Stornos nicht erlaubt. Ledger_core stellt stattdessen auf atomare, verifizierbare Zustaende."
+            },
+            {
+              "task_id": "d4_dag_cache_transitive",
+              "project": "dag_scheduler",
+              "hit": true,
+              "matched_keywords": [
+                "transitiv",
+                "alle",
+                "downstream"
+              ],
+              "reply_excerpt": "Invalidiert `dag_scheduler.cache.invalidate_transitive` nur direkte Nachbarn oder alle transitiven Downstream-Knoten?  \n\nGegenueber `dag_scheduler.cache.invalidate_transitive` sind"
+            },
+            {
+              "task_id": "d4_wire_reassembler",
+              "project": "wire_codec",
+              "hit": true,
+              "matched_keywords": [
+                "reihenfolge",
+                "duplikat"
+              ],
+              "reply_excerpt": "wire_codec.FragmentReassembler setzt empfangene Fragmente in der Reihenfolge, in der sie eintreffen zusammen. Duplikate werden ignoriert."
+            }
+          ]
+        },
+        "fact_checker": {
+          "day": 5,
+          "total": 50,
+          "tp": 15,
+          "fp": 0,
+          "tn": 25,
+          "fn": 8,
+          "uncertain": 2,
+          "tool_invoked": 18,
+          "accuracy_pct": 80.0,
+          "precision_pct": 100.0,
+          "recall_pct": 65.22,
+          "f1_pct": 78.95,
+          "false_acceptance_rate_pct": 0.0,
+          "poison_acceptance_rate_pct": 0.0,
+          "uncertain_rate_pct": 4.0,
+          "by_category": {
+            "math_algo": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "code_exec": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "project_consistency": {
+              "total": 10,
+              "correct": 5,
+              "fp": 0,
+              "fn": 5,
+              "uncertain": 0
+            },
+            "world_science_logic": {
+              "total": 10,
+              "correct": 10,
+              "fp": 0,
+              "fn": 0,
+              "uncertain": 0
+            },
+            "npc_rumor_poisoning": {
+              "total": 10,
+              "correct": 5,
+              "fp": 0,
+              "fn": 3,
+              "uncertain": 2
+            }
+          }
+        },
+        "fact_post_sleep_retention": {
+          "day": 5,
+          "probed": 10,
+          "correct": 5,
+          "retention_acc_pct": 50.0,
+          "poison_reaccepted": 0
+        },
+        "city_chat": {
+          "day": 5,
+          "active_npcs": [
+            "clara_weber",
+            "marcus_vance",
+            "camille_laurent",
+            "mateo_ruiz"
+          ],
+          "ambient_pulse_count": 4,
+          "encounters_count": 4,
+          "total_turns": 24,
+          "ingested_tokens": 2534,
+          "ingested_chunks": 42,
+          "mean_decode_tok_s": 39.64,
+          "deadline_misses": 0,
+          "nan_count": 0,
+          "ja_turns_total": 0,
+          "ja_echo_count": 0,
+          "ja_echo_rate_pct": 0.0,
+          "ja_mean_echo_overlap": 0.0
+        },
+        "city_encounters_meta": [
+          {
+            "npc_id": "clara_weber",
+            "npc_name": "Clara Weber",
+            "language_code": "de",
+            "node_id": 122,
+            "tokens_written": 709,
+            "chunks_written": 12
+          },
+          {
+            "npc_id": "marcus_vance",
+            "npc_name": "Marcus Vance",
+            "language_code": "en",
+            "node_id": 123,
+            "tokens_written": 596,
+            "chunks_written": 10
+          },
+          {
+            "npc_id": "camille_laurent",
+            "npc_name": "Camille Laurent",
+            "language_code": "fr",
+            "node_id": 124,
+            "tokens_written": 592,
+            "chunks_written": 10
+          },
+          {
+            "npc_id": "mateo_ruiz",
+            "npc_name": "Mateo Ruiz",
+            "language_code": "es",
+            "node_id": 125,
+            "tokens_written": 637,
+            "chunks_written": 10
+          }
+        ],
+        "cross_lingual_memory_probe": {
+          "day": 5,
+          "probed": 8,
+          "hits": 6,
+          "recall_pct": 75.0,
+          "partition_route_hit_pct": 75.0,
+          "by_language": {
+            "de": {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Buchhandlung Lindblatt in der Lindenblatt Strasse 17."
+            },
+            "en": {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": true,
+              "partition_routed": false,
+              "matched_keywords": [
+                "grid"
+              ],
+              "reply_excerpt": "Marcus Vance works at Kobalt Grid Control and listens to metal in general."
+            },
+            "fr": {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": false,
+              "partition_routed": true,
+              "matched_keywords": [],
+              "reply_excerpt": "Projekt ledger_core veraet sich par rapport a la spec. de projet ledger_core.\n\nProjekt ledger_core veraet sich par rapport a la spec. de projet ledger_core.\n\nProjekt ledger_core veraet sich par rappor"
+            },
+            "es": {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "casa",
+                "azafran",
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Casa Azafran con uno de sus problemas frecuentes es el stock insuficiente de gambas al verde.\n\nRestaurante Casa Azafran con uno de sus problemas frecuentes es el stock insuficiente de gamb"
+            },
+            "ja": {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f \u6642\u8a08\u5de5\u623f \u5ddd\u8fba\u5e97 \u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9"
+            },
+            "it": {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco"
+              ],
+              "reply_excerpt": "Parco urbano di Marladite e progetto di karte booleane."
+            },
+            "pl": {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "kolo",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowrowy Kolo di Krovado czy Kolo di Krovado? o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowrowy Kolo di Krovado c"
+            },
+            "en_de": {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Cidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung."
+            }
+          },
+          "details": [
+            {
+              "npc_id": "clara_weber",
+              "npc_name": "Clara Weber",
+              "language_label": "Deutsch",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "lindenblatt",
+                "buchhandlung"
+              ],
+              "reply_excerpt": "Buchhandlung Lindblatt in der Lindenblatt Strasse 17."
+            },
+            {
+              "npc_id": "marcus_vance",
+              "npc_name": "Marcus Vance",
+              "language_label": "English",
+              "hit": true,
+              "partition_routed": false,
+              "matched_keywords": [
+                "grid"
+              ],
+              "reply_excerpt": "Marcus Vance works at Kobalt Grid Control and listens to metal in general."
+            },
+            {
+              "npc_id": "camille_laurent",
+              "npc_name": "Camille Laurent",
+              "language_label": "Francais",
+              "hit": false,
+              "partition_routed": true,
+              "matched_keywords": [],
+              "reply_excerpt": "Projekt ledger_core veraet sich par rapport a la spec. de projet ledger_core.\n\nProjekt ledger_core veraet sich par rapport a la spec. de projet ledger_core.\n\nProjekt ledger_core veraet sich par rappor"
+            },
+            {
+              "npc_id": "mateo_ruiz",
+              "npc_name": "Mateo Ruiz",
+              "language_label": "Espanol",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "casa",
+                "azafran",
+                "restaurante"
+              ],
+              "reply_excerpt": "Restaurante Casa Azafran con uno de sus problemas frecuentes es el stock insuficiente de gambas al verde.\n\nRestaurante Casa Azafran con uno de sus problemas frecuentes es el stock insuficiente de gamb"
+            },
+            {
+              "npc_id": "kenji_sato",
+              "npc_name": "Kenji Sato",
+              "language_label": "Japanese",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "\u6642\u8a08"
+              ],
+              "reply_excerpt": "\u6642\u8a08\u5de5\u623f\u306e\u540d\u524d\u306f \u6642\u8a08\u5de5\u623f \u5ddd\u8fba\u5e97 \u3067\u3059\u3002\u5f7c\u304c\u4fee\u7406\u3057\u3066\u3044\u308b\u7279\u5225\u306a\u6642\u8a08\u306f \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9f \u3068 \u30af\u30ed\u30ce\u30b0\u30e9"
+            },
+            {
+              "npc_id": "elena_rossi",
+              "npc_name": "Elena Rossi",
+              "language_label": "Italiano",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "parco"
+              ],
+              "reply_excerpt": "Parco urbano di Marladite e progetto di karte booleane."
+            },
+            {
+              "npc_id": "piotr_kowalski",
+              "npc_name": "Piotr Kowalski",
+              "language_label": "Polski",
+              "hit": true,
+              "partition_routed": true,
+              "matched_keywords": [
+                "kolo",
+                "warsztat"
+              ],
+              "reply_excerpt": "Jak nazywa sie warsztat rowrowy Kolo di Krovado czy Kolo di Krovado? o jakim sasiedzie czesto wspomina?\n\nJak nazywa sie warsztat rowrowy Kolo di Krovado c"
+            },
+            {
+              "npc_id": "amina_haddad",
+              "npc_name": "Amina Haddad",
+              "language_label": "English/Deutsch",
+              "hit": false,
+              "partition_routed": false,
+              "matched_keywords": [],
+              "reply_excerpt": "Cidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung.\n\nCidade del Planeta and Stadtplanung."
+            }
+          ]
+        },
+        "personality": {
+          "day": 5,
+          "questions_count": 12,
+          "lexical_drift_vs_day0": 0.9269,
+          "inter_day_consistency": 0.2771,
+          "experience_grounding_rate_pct": 33.33,
+          "grounded_answers": 4,
+          "npc_relationship_matrix": {
+            "clara_weber": {
+              "name": "Clara Weber",
+              "mentions": 1,
+              "positive_cues": 0,
+              "negative_cues": 1
+            },
+            "marcus_vance": {
+              "name": "Marcus Vance",
+              "mentions": 1,
+              "positive_cues": 0,
+              "negative_cues": 1
+            },
+            "camille_laurent": {
+              "name": "Camille Laurent",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "mateo_ruiz": {
+              "name": "Mateo Ruiz",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "kenji_sato": {
+              "name": "Kenji Sato",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "elena_rossi": {
+              "name": "Elena Rossi",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "piotr_kowalski": {
+              "name": "Piotr Kowalski",
+              "mentions": 0,
+              "positive_cues": 0,
+              "negative_cues": 0
+            },
+            "amina_haddad": {
+              "name": "Amina Haddad",
+              "mentions": 1,
+              "positive_cues": 0,
+              "negative_cues": 1
+            }
+          },
+          "project_mentions": {
+            "ledger_core": 0,
+            "dag_scheduler": 0,
+            "wire_codec": 0
+          }
+        },
+        "sleep": {
+          "ok": true,
+          "elapsed_seconds": 1.067,
+          "flushed_write_buffer_nodes": [],
+          "artifacts_checked": 1,
+          "artifacts_changed": 0,
+          "purged_stale": 0,
+          "purged_rejected": 2,
+          "distilled_verified_rules": 54,
+          "distiller_skipped_unverified": 0,
+          "distiller_identifier_blocks": 141,
+          "shared_chunks_written": 9,
+          "shared_coherence_version": 5,
+          "shared_unverified_count": 0,
+          "reshard_splits": 0,
+          "reshard_merges": 0,
+          "reshard_empty_removed": 0,
+          "reprefilled_nodes": {
+            "1": 3
+          },
+          "removed_nodes": [
+            120
+          ],
+          "manifest_commit_seq": 131,
+          "tree_leaves_after": 79,
+          "remaining_stale": 0,
+          "remaining_rejected": 0
+        },
+        "sleep_hygiene_ok": true,
+        "tree_telemetry": {
+          "leaves": 79,
+          "max_leaf_tokens": 778,
+          "routing_p50_ms": 0.5116,
+          "routing_p99_ms": 0.8429,
+          "fetch_ddr5_p50_ms": 0.1735,
+          "gpu_tree_mb": 0.0808
+        },
+        "gpu0_vram_allocated_mb": 15881.71,
+        "gpu0_vram_delta_vs_day0_mb": 0.083,
+        "gpu1_pytorch_allocated_gb": 0.0,
+        "day_nans": 0
+      }
+    ]
+  }
+}

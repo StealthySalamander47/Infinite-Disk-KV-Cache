@@ -1,0 +1,4 @@
+scale,tokens,chunks,leaves,nvme_gib,gpu_centroid_tree_mb,gpu0_vram_delta_mb,cold_start_seconds,routing_p50_ms,routing_p99_ms,fetch_ddr5_p50_ms,fetch_nvme_cold_p50_ms
+10k,10240,160,3,0.0201,0.003,10.068,0.0667,0.1347,0.6081,0.3459,0.828
+3.2M,3200000,50000,782,6.2943,0.789,10.854,0.0101,0.3443,0.7207,0.327,0.9361
+10M,10000000,156250,2443,19.6695,2.464,12.852,0.021,0.3177,0.7716,0.3303,0.9786
